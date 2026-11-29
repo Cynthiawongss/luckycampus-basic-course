@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 小伙伴第3-5课</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+/* VOICE 儿童课堂·多巴胺：白底上蹦出来的高饱和色块，开心、清楚
+   IDEA 糖果贴纸墙：白纸上贴满亮色圆角贴纸，每个问题一张颜色不同的贴纸卡
+   PICTURE 每课一张高饱和插画卡（小聊和小码 / Agent 和插件 / 提示词积木塔），问题卡里是能动手的小装置
+   COLOUR 纯白底，深紫黑字；荧光粉、橙、太阳黄、青柠绿、天蓝、葡萄紫、湖水青轮流出现，彩色实心投影
+   TYPE 站酷快乐体做标题 + 系统黑体做正文
+   LAYOUT 顶部胶囊课程切换；白底主视觉左标题右插画，背后飘彩色圆斑；问题卡图左文右，手机上依次堆叠 */
+:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#1d1235;--soft:#5b5275;--line:#1d1235;--well:#f7f5ff;--dk:#1d1235;--pink:#ff3ea5;--orange:#ff7a1a;--lemon:#ffd21f;--lime:#9be22d;--blue:#2f6bff;--violet:#a46bff;--aqua:#14d3c0;--mint:#2fe0a0;--sky:#38bdff;--red:#ff4d5e;--c:var(--pink);--q:var(--pink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+.disp{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;letter-spacing:.01em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.top{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blur(8px);padding:10px max(5vw,16px);box-shadow:0 2px 0 #f0ecff}
+.topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.brand .t{font-family:"Fredoka",system-ui,sans-serif;font-weight:700;font-size:27px;letter-spacing:.005em;color:var(--ink);line-height:1}.brand .lk i{font-style:normal;display:inline-block}.brand .lk i:nth-child(1){color:var(--pink);transform:rotate(-6deg)}.brand .lk i:nth-child(2){color:var(--orange);transform:translateY(2px)}.brand .lk i:nth-child(3){color:#f5b800;transform:rotate(5deg)}.brand .lk i:nth-child(4){color:var(--lime);transform:translateY(-2px)}.brand .lk i:nth-child(5){color:var(--blue);transform:rotate(-5deg)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900}
+.mark{width:32px;height:32px;display:grid;grid-template-columns:1fr 1fr;gap:3px;transform:rotate(-8deg)}
+.mark i{border-radius:50%}.mark i:nth-child(1){background:var(--pink)}.mark i:nth-child(2){background:var(--lemon)}.mark i:nth-child(3){background:var(--blue)}.mark i:nth-child(4){background:var(--lime)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 18px 6px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--ink);text-decoration:none;font-weight:900;transition:transform .15s}
+.tab b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:var(--dk);font-size:14px}
+.tab[aria-current]{background:var(--c);color:var(--dk);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#1d1235)}
+.tab[aria-current] b{background:#fff}
+.tab:hover{transform:translateY(-2px) rotate(-1deg)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.view[hidden]{display:none}
+.hero{position:relative;overflow:hidden;background:#fff;background-image:radial-gradient(circle at 6% 14%,var(--lemon) 0 14px,transparent 15px),radial-gradient(circle at 46% 8%,var(--aqua) 0 9px,transparent 10px),radial-gradient(circle at 40% 92%,var(--pink) 0 11px,transparent 12px),radial-gradient(circle at 96% 90%,var(--blue) 0 8px,transparent 9px),radial-gradient(circle at 3% 70%,var(--orange) 0 7px,transparent 8px)}
+.hero:before{content:"";position:absolute;width:min(62vw,640px);aspect-ratio:1;right:-8vw;top:-14vw;border-radius:50%;background:color-mix(in srgb,var(--c) 35%,#fff)}
+.hero:after{content:"";position:absolute;width:260px;aspect-ratio:1;left:-90px;bottom:-120px;border-radius:50%;background:color-mix(in srgb,var(--lemon) 45%,#fff)}
+.herogrid{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:center}
+.chip{display:inline-block;border-radius:999px;padding:4px 14px;background:var(--dk);color:#fff;font-weight:800;font-size:14px}
+.hero .chip{background:var(--c);color:var(--dk)}
+.hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.08;margin:16px 0 14px;text-wrap:balance;color:var(--dk)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:32em;font-weight:600;color:var(--soft)}
+.art{border-radius:36px;overflow:hidden;aspect-ratio:5/4;transform:rotate(2deg);box-shadow:12px 12px 0 var(--c),-8px -8px 0 var(--lemon)}
+.art svg{display:block;width:100%;height:100%}
+.tl{position:relative;z-index:1;max-width:1240px;margin:28px auto 0}
+.tl h3{font-size:15px;margin-bottom:8px;font-weight:900;color:var(--soft)}
+.tlrow{display:flex;gap:8px;align-items:stretch}
+.seg{flex:var(--m) 1 0;min-height:56px;border:0;border-radius:18px;background:var(--s,var(--pink));color:var(--dk);font:inherit;font-size:13px;font-weight:800;line-height:1.25;padding:6px 9px;text-align:left;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--s,var(--pink)) 60%,#1d1235);transition:transform .15s}
+.seg:nth-child(8n+1){--s:var(--pink)}.seg:nth-child(8n+2){--s:var(--orange)}.seg:nth-child(8n+3){--s:var(--lemon)}.seg:nth-child(8n+4){--s:var(--lime)}.seg:nth-child(8n+6){--s:var(--sky)}.seg:nth-child(8n+7){--s:var(--violet)}.seg:nth-child(8n){--s:var(--aqua)}
+.seg span{display:block;font-size:16px;font-weight:900}
+.seg:hover{transform:translateY(-3px) rotate(-2deg)}
+.brk{flex:none;writing-mode:vertical-rl;font-size:12px;font-weight:800;padding:2px 0;color:var(--soft);align-self:center}
+.qs{max-width:1240px;margin:0 auto;display:grid;gap:clamp(26px,3.4vw,40px)}
+.q{background:#fff;border:3px solid var(--q);border-radius:32px;box-shadow:10px 10px 0 var(--q);overflow:hidden}
+.q:nth-child(7n+1){--q:var(--pink)}.q:nth-child(7n+2){--q:var(--orange)}.q:nth-child(7n+3){--q:var(--lemon)}.q:nth-child(7n+4){--q:var(--lime)}.q:nth-child(7n+5){--q:var(--sky)}.q:nth-child(7n+6){--q:var(--violet)}.q:nth-child(7n){--q:var(--aqua)}
+.qh{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,3vw,28px);background:var(--q);color:var(--dk)}
+.qh h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.no{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--dk);font-size:26px;transform:rotate(-8deg);box-shadow:3px 3px 0 var(--dk)}
+.min{margin-left:auto;flex:none;white-space:nowrap;border-radius:999px;padding:4px 14px;background:var(--dk);color:#fff;font-weight:800;font-size:14px}
+.qb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);padding:clamp(18px,3vw,30px)}
+.qb.one{grid-template-columns:minmax(0,1fr)}
+.kid{font-size:19px;line-height:1.7}
+.kid b{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--q) 55%,transparent) 0);padding:0 3px;border-radius:3px}
+.kid p+p{margin-top:10px}
+.big{font-size:clamp(22px,2.4vw,28px);line-height:1.3;margin:14px 0 4px;color:var(--dk);display:inline-block;background:var(--lemon);padding:4px 14px;border-radius:14px;transform:rotate(-1.5deg)}
+.box{border-radius:26px;background:color-mix(in srgb,var(--q) 14%,#fff);padding:18px;position:relative}
+.btn{font:inherit;font-weight:900;min-height:46px;padding:8px 20px;border:0;border-radius:999px;background:var(--b,#ece8ff);color:var(--dk);box-shadow:0 5px 0 color-mix(in srgb,var(--b,#ece8ff) 62%,#1d1235);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--b,#ece8ff) 62%,#1d1235)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.hot{--b:var(--pink)}.btn.blu{--b:var(--blue);color:#fff}.btn.lem{--b:var(--lemon)}.btn.mnt{--b:var(--lime)}
+.btn[aria-pressed=true]{--b:var(--q);transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--q) 62%,#1d1235)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chat{display:grid;gap:10px}
+.bub{max-width:88%;border-radius:22px;padding:11px 16px;font-size:17px;font-weight:600}
+.bub.me{justify-self:end;background:var(--lemon);color:var(--dk);border-bottom-right-radius:6px}
+.bub.ai{background:#fff;color:var(--dk);border-bottom-left-radius:6px;min-height:48px;box-shadow:4px 4px 0 var(--pink)}
+.who{display:flex;align-items:center;gap:8px;font-weight:900;font-size:14px}
+.who svg{width:38px;height:38px}
+.term{background:#1d1235;color:#efeaff;border-radius:22px;padding:16px 18px;font:15px/1.8 ui-monospace,Menlo,monospace;box-shadow:6px 6px 0 var(--blue)}
+.term .ok{color:#9be22d}.term .dim{color:#ff8fd0}
+.term div{display:none}.term div.on{display:block;animation:popIn .35s ease-out}.term .wait{display:block;margin:0;color:#a99fd0}.term.go .wait{display:none}.term .cur{display:inline-block;width:9px;height:1.1em;vertical-align:-3px;background:#efeaff;margin-left:4px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}@keyframes popIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.chat:not(.go) .who,.chat:not(.go) .bub.ai{display:none}.chat.go .who,.chat.go .bub.ai{animation:popIn .35s ease-out}
+.trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.side{border-radius:28px;padding:16px;text-align:center;color:var(--dk);font-weight:900;font-size:19px}
+.side svg{width:88px;height:100px;display:block;margin:0 auto 6px}
+.side ul,.mid ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;font-size:16px}
+.mid{border-radius:28px;padding:18px;background:linear-gradient(120deg,var(--pink),var(--orange) 50%,var(--blue));color:var(--dk)}
+.mid h3{font-size:24px;text-align:center;color:#fff}
+.mid li{background:#fff;border-radius:999px;padding:7px 14px;font-weight:800}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0 6px;width:100%;font-size:17px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top}
+tbody th{background:var(--lemon);border-radius:14px 0 0 14px}
+tbody td{background:#f7f5ff}
+tbody td:last-child{border-radius:0 14px 14px 0}
+thead th{font-size:16px}
+th:first-child{width:7.5em}
+.pk{color:#e0007f}.bl{color:#1d4fe0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tg{border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;color:var(--dk)}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;position:relative;margin:6px 0 16px}
+.route:before{content:"";position:absolute;left:6%;right:6%;top:34px;border-top:6px dotted var(--violet);z-index:0}
+.st{position:relative;z-index:1;text-align:center;font-size:14px;font-weight:800;color:var(--ink)}
+.st .dot{width:70px;height:70px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 4px #e9e3ff;transition:transform .25s}
+.st .dot svg{width:50px;height:50px}
+.st .dot.you{font-size:24px;color:var(--dk);background:var(--lemon)}
+.st.on .dot{transform:scale(1.2) rotate(-6deg);box-shadow:0 0 0 6px var(--pink)}
+.st.done .dot{box-shadow:0 0 0 4px var(--lime)}
+.say{border-radius:24px;padding:16px 18px;background:var(--lemon);color:var(--dk);font-size:19px;font-weight:700;min-height:84px}
+.check{display:grid;gap:10px}
+.check label{display:flex;gap:12px;align-items:center;border-radius:20px;padding:13px 16px;background:#fff;cursor:pointer;font-weight:800;font-size:17px;box-shadow:0 4px 0 color-mix(in srgb,var(--q) 50%,#fff)}
+.check input{width:26px;height:26px;accent-color:var(--pink);flex:none}
+.stamp{position:absolute;right:16px;bottom:16px;transform:rotate(-14deg) scale(0);border:5px solid var(--pink);color:var(--pink);border-radius:16px;padding:4px 16px;font-size:30px;background:#fff;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stamp.on{transform:rotate(-14deg) scale(1)}
+.loop{max-width:440px;margin:0 auto;color:var(--violet)}
+.loop svg{width:100%;height:auto;display:block}
+.steps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:17px}
+.steps i{flex:none;font-style:normal;font-weight:900;font-size:14px;border-radius:999px;padding:2px 10px;color:var(--dk)}
+.plugs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.plug{font:inherit;font-weight:900;font-size:15px;min-height:88px;border:0;border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;gap:2px;padding:6px;box-shadow:0 5px 0 #e2dcf7;transition:transform .15s}
+.plug svg{width:30px;height:30px}
+.plug:hover{transform:translateY(-3px)}
+.plug[aria-pressed=true]{background:var(--c);color:var(--dk);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#1d1235);transform:rotate(-3deg)}
+.skills{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;min-height:40px}
+.skills li{border-left:8px solid var(--blue);padding:2px 10px;font-weight:800;background:#fff;border-radius:6px}
+.task{margin-top:12px;border-radius:20px;padding:12px 16px;font-weight:800;background:#fff}
+.task.ok{background:var(--lime);color:var(--dk)}
+.perm{max-width:360px;margin:0 auto;background:#fff;color:var(--dk);border-radius:28px;box-shadow:8px 8px 0 var(--blue);padding:20px}
+.perm h3{font-size:20px;margin:8px 0}
+.perm ul{margin:6px 0 12px;padding-left:1.2em;font-size:16px}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lt{border-radius:28px;padding:16px;color:var(--dk)}
+.lt h3{font-size:21px;display:flex;align-items:center;gap:8px}
+.lt h3:before{content:"";width:24px;height:24px;border-radius:50%;background:var(--l);box-shadow:0 0 0 4px #fff}
+.lt ul{margin:8px 0 0;padding-left:1.1em;font-size:16px;font-weight:700}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-weight:900}
+.bar .tr{height:28px;border-radius:999px;background:#fff;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--pink);border-radius:999px}
+.bar .tr i.pick{background:var(--lime)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.sent{font-size:22px;font-weight:900;border-radius:20px;padding:14px 18px;background:#fff}
+.sent mark{background:var(--lime);color:var(--dk);border-radius:8px;padding:0 6px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.w{font:inherit;font-size:17px;font-weight:800;min-height:44px;border:3px solid transparent;border-radius:999px;background:#fff;color:var(--ink);padding:5px 14px;cursor:pointer;box-shadow:0 4px 0 #e2dcf7}
+.w.x{text-decoration:line-through;text-decoration-thickness:3px;opacity:.5}
+.w.r-p{border-color:var(--red)}
+.w.r-n{border-color:#b9b2cc;border-style:dashed}
+.w.r-k{background:var(--lime);color:var(--dk)}
+.res{margin-top:12px;font-weight:800;min-height:28px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pc{border-radius:26px;padding:16px;background:#f4f1ff}
+.pc h3{font-size:16px;margin-bottom:6px;color:var(--soft)}
+.pc .p{font-size:21px;font-weight:900}
+.pc .think{margin-top:10px;font-size:15px;color:var(--soft)}
+.pc.bad{background:#ffe1ec}
+.pc.good{background:var(--lime);color:var(--dk)}.pc.good .think,.pc.good h3{color:var(--dk)}
+.prompt{border-radius:20px;padding:13px 16px;background:var(--lemon);color:var(--dk);font-weight:800;font-size:17px;margin:10px 0}
+.prompt u{text-decoration:none;background:#fff;border-radius:999px;padding:0 10px}
+.ans{border-radius:20px;padding:13px 16px;background:#fff;font-size:17px;min-height:96px;box-shadow:4px 4px 0 var(--pink)}
+.ctl{display:grid;gap:8px;margin-bottom:8px}
+.ctl span{font-weight:900;font-size:15px}
+.fmt ul{margin:0;padding-left:1.3em}
+.fmt table{font-size:16px}
+.hl{display:grid;gap:8px}
+.sn{font:inherit;text-align:left;font-size:17px;border:0;border-radius:18px;background:#fff;color:var(--ink);padding:11px 16px;cursor:pointer;min-height:48px;box-shadow:0 4px 0 #e2dcf7}
+.sn[aria-pressed=true]{background:var(--lemon);color:var(--dk)}
+.sn small{display:none;font-weight:900;margin-top:4px}
+.shown .sn small{display:block}
+.shown .sn.need small{color:#d4006f}.shown .sn.nope small{color:#1f8a3a}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center}
+.rung .tr{height:30px;border-radius:999px;background:#fff;overflow:hidden;margin-top:4px}
+.rung .tr i{display:block;height:100%;border-radius:999px}
+.rung b{font-size:16px}
+.rung .chip{text-align:center;background:var(--dk);color:#fff}
+.det{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.clue{border-radius:22px;padding:14px;background:#fff}
+.clue h3{font-size:19px;color:#6b3df0}
+.clue p{font-size:16px;margin-top:4px}
+.game{max-width:1240px;margin:0 auto;border-radius:36px;overflow:hidden;background:#fff;border:4px solid var(--g);box-shadow:12px 12px 0 var(--g)}
+.gh{background:var(--g);color:var(--dk);padding:20px clamp(16px,3vw,30px);display:flex;gap:14px;align-items:center;flex-wrap:wrap;background-image:radial-gradient(circle,#ffffff55 0 5px,transparent 6px);background-size:28px 28px}
+.gh h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05}
+.gh p{font-weight:800;font-size:16px}
+.score{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.score span{background:#fff;border-radius:999px;padding:4px 14px;font-weight:900;white-space:nowrap}
+.gb{padding:clamp(16px,3vw,30px);display:grid;gap:16px}
+.card{border-radius:30px;padding:clamp(18px,3vw,30px);background:color-mix(in srgb,var(--g) 14%,#fff);text-align:center}
+.card .tx{font-size:clamp(22px,2.8vw,32px);font-weight:900;line-height:1.35;max-width:24em;margin:0 auto}
+.card .sub{margin-top:6px;color:var(--soft);font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px}
+.opt{font:inherit;font-weight:900;font-size:20px;min-height:76px;border:0;border-radius:26px;background:var(--o);color:var(--dk);cursor:pointer;box-shadow:0 6px 0 color-mix(in srgb,var(--o) 60%,#1d1235);display:flex;align-items:center;justify-content:center;gap:10px;padding:8px;transition:transform .12s}
+.opt:hover:not(:disabled){transform:translateY(-3px) rotate(-1deg)}
+.opt svg{width:46px;height:52px;flex:none}
+.opt:disabled{cursor:default;opacity:.45}
+.opt.right{opacity:1;outline:5px solid var(--dk);outline-offset:3px}
+.fb{border-radius:22px;padding:13px 18px;font-weight:800;font-size:17px;display:none}
+.fb.on{display:block}.fb.fy{background:var(--lime);color:var(--dk)}.fb.fn{background:#ffc2cf;color:var(--dk)}
+.prog{display:flex;gap:6px;flex-wrap:wrap}
+.prog i{width:24px;height:12px;border-radius:999px;background:#ece8ff}
+.prog i.y{background:var(--lime)}.prog i.n{background:var(--red)}.prog i.c{background:var(--g)}
+.end{text-align:center;display:grid;gap:10px;justify-items:center}
+.stars{font-size:56px;letter-spacing:6px;color:var(--lemon);-webkit-text-stroke:2px var(--orange)}
+.mis{display:flex;gap:8px;flex-wrap:wrap}
+.mis .btn{--b:#fff}
+.mis .btn[aria-pressed=true]{--b:var(--dk);color:#fff}
+.slots{display:grid;gap:12px}
+.slot{border-radius:24px;padding:12px 14px;background:color-mix(in srgb,var(--s) 16%,#fff)}
+.slot h3{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.slot h3 i{width:20px;height:20px;border-radius:6px;background:var(--s);transform:rotate(12deg)}
+.pieces{display:flex;flex-wrap:wrap;gap:8px}
+.pc2{font:inherit;font-size:16px;font-weight:800;min-height:44px;border:0;border-radius:16px;background:#fff;color:var(--ink);padding:7px 14px;cursor:pointer;text-align:left;box-shadow:0 4px 0 #e2dcf7}
+.pc2[aria-pressed=true]{background:var(--s);color:var(--dk);box-shadow:0 4px 0 color-mix(in srgb,var(--s) 60%,#1d1235);transform:rotate(-1.5deg)}
+.lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.out{position:sticky;top:90px;display:grid;gap:12px}
+.meter{height:30px;border-radius:999px;background:#ece8ff;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--lemon),var(--lime));transition:width .4s}
+.aib{border-radius:22px;padding:13px 16px;background:#fff;color:var(--dk);font-size:17px;min-height:120px;white-space:pre-line;box-shadow:5px 5px 0 var(--pink);border:3px solid var(--pink)}
+.note{font-size:14px;color:var(--soft)}
+.foot{max-width:1240px;margin:0 auto;font-size:15px;color:var(--soft);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){.qb,.lab{grid-template-columns:minmax(0,1fr)}.out{position:static}.plugs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.herogrid{grid-template-columns:minmax(0,1fr)}.art{transform:none;box-shadow:8px 8px 0 var(--c)}.trio,.lights,.det,.vs{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.route:before{display:none}.tlrow{flex-wrap:wrap}.seg{flex:1 1 30%}.brk{display:none}.rung{grid-template-columns:minmax(0,1fr) 7.5em}.q{box-shadow:6px 6px 0 var(--q)}.game{box-shadow:6px 6px 0 var(--g)}}
+@media(max-width:600px){.top{position:static}.brand{display:none}.tabs{flex-wrap:nowrap;width:100%}.tab{flex:1 1 0;font-size:13px;gap:4px;padding:5px 8px 5px 5px}.tab b{width:26px;height:26px;font-size:12px}body{font-size:16px}.kid{font-size:17px}.qh{flex-wrap:wrap}.min{margin-left:0}.no{width:44px;height:44px;font-size:22px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:6px}.stack td,.stack th{display:flex;flex-direction:column;padding:6px 12px;width:auto;border-radius:0}.stack tbody th{border-radius:14px 14px 0 0}.stack td:last-child{border-radius:0 0 14px 14px}.stack td::before{content:attr(data-l);font-size:13px;font-weight:900;color:var(--soft)}.plugs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bChat" viewBox="0 0 120 140"><line x1="60" y1="22" x2="60" y2="6" stroke="#1f1640" stroke-width="4"/><circle cx="60" cy="8" r="7" fill="#ffd93b" stroke="#1f1640" stroke-width="3"/><rect x="34" y="102" width="52" height="34" rx="14" fill="#ff4fa3" stroke="#1f1640" stroke-width="4"/><rect x="12" y="22" width="96" height="84" rx="34" fill="#ff7cbd" stroke="#1f1640" stroke-width="4"/><path d="M20 60 Q20 30 50 28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><rect x="26" y="40" width="68" height="50" rx="22" fill="#fff" stroke="#1f1640" stroke-width="3"/><ellipse cx="46" cy="62" rx="6" ry="8" fill="#1f1640"/><ellipse cx="74" cy="62" rx="6" ry="8" fill="#1f1640"/><circle cx="48" cy="59" r="2" fill="#fff"/><circle cx="76" cy="59" r="2" fill="#fff"/><path d="M50 76 Q60 84 70 76" stroke="#1f1640" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="34" cy="76" r="5" fill="#ff9fcd"/><circle cx="86" cy="76" r="5" fill="#ff9fcd"/></symbol>
+<symbol id="bCode" viewBox="0 0 120 140"><rect x="54" y="4" width="12" height="18" rx="3" fill="#35e0a1" stroke="#1f1640" stroke-width="3"/><rect x="32" y="102" width="56" height="34" rx="8" fill="#2c47e6" stroke="#1f1640" stroke-width="4"/><rect x="10" y="22" width="100" height="82" rx="18" fill="#5c76ff" stroke="#1f1640" stroke-width="4"/><path d="M18 50 V36 Q18 30 26 30 H44" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><rect x="22" y="40" width="76" height="44" rx="12" fill="#1f1640"/><rect x="34" y="52" width="14" height="10" rx="3" fill="#35e0a1"/><rect x="72" y="52" width="14" height="10" rx="3" fill="#35e0a1"/><path d="M50 74 L56 70 L50 66 M70 66 L64 70 L70 74" stroke="#ffd93b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="56" width="10" height="24" rx="4" fill="#ffd93b" stroke="#1f1640" stroke-width="3"/><rect x="108" y="56" width="10" height="24" rx="4" fill="#ffd93b" stroke="#1f1640" stroke-width="3"/></symbol>
+<symbol id="bAgent" viewBox="0 0 140 150"><rect x="8" y="40" width="34" height="60" rx="10" fill="#ff8a3d" stroke="#1f1640" stroke-width="4"/><rect x="14" y="58" width="22" height="14" rx="4" fill="#ffd93b" stroke="#1f1640" stroke-width="3"/><path d="M70 20 L74 8 L78 20 L90 22 L80 28 L84 40 L74 32 L64 40 L68 28 L58 22 Z" fill="#ffd93b" stroke="#1f1640" stroke-width="3" stroke-linejoin="round" transform="translate(0,-6)"/><rect x="48" y="110" width="56" height="34" rx="14" fill="#35e0a1" stroke="#1f1640" stroke-width="4"/><circle cx="76" cy="72" r="46" fill="#ffd93b" stroke="#1f1640" stroke-width="4"/><path d="M40 60 Q44 40 64 34" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><rect x="46" y="54" width="60" height="40" rx="18" fill="#fff" stroke="#1f1640" stroke-width="3"/><circle cx="64" cy="72" r="6" fill="#1f1640"/><circle cx="88" cy="72" r="6" fill="#1f1640"/><path d="M68 84 Q76 90 84 84" stroke="#1f1640" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="topin">
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></div>
+<nav class="tabs" aria-label="选择课次">
+<a class="tab" href="#lesson-3" style="--c:var(--lime)"><b>03</b>认识 Agent</a>
+<a class="tab" href="#lesson-4" style="--c:var(--sky)"><b>04</b>插件与判断</a>
+<a class="tab" href="#lesson-5" style="--c:var(--pink)"><b>05</b>提示词积木</a>
+</nav></div></header>
+
+<main>
+<!-- ================= 第 3 课 ================= -->
+<section class="view" data-key="lesson-3" style="--c:var(--lime)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 03 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">认识两位 AI 小伙伴：小聊和小码</h1>
+<p class="lead">一个会聊天、讲道理、写文字；一个会走进文件夹、写代码、动手修。今天我们弄清楚：什么事找谁，它们怎么一起干活，以及怎么检查它们干得对不对。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="粉色的小聊和蓝色的小码站在一起打招呼">
+<rect width="500" height="400" fill="#ffe14d"/><circle cx="420" cy="70" r="46" fill="#ff7a1a" stroke="#1f1640" stroke-width="4"/>
+<ellipse cx="250" cy="372" rx="230" ry="34" fill="#1f164022"/>
+<rect x="0" y="330" width="500" height="70" fill="#9be22d" stroke="#1f1640" stroke-width="4"/>
+<g><rect x="30" y="54" width="170" height="64" rx="22" fill="#fff" stroke="#1f1640" stroke-width="4"/><path d="M110 116 L124 140 L136 116" fill="#fff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/><rect x="104" y="112" width="34" height="8" fill="#fff"/><text x="115" y="96" text-anchor="middle" font-size="26" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">我来聊！</text></g>
+<g><rect x="296" y="128" width="170" height="64" rx="22" fill="#1f1640" stroke="#1f1640" stroke-width="4"/><path d="M360 190 L372 214 L386 190" fill="#1f1640"/><text x="381" y="170" text-anchor="middle" font-size="26" font-weight="900" fill="#35e0a1" font-family="PingFang SC,sans-serif">我来做！</text></g>
+<use href="#bChat" x="60" y="140" width="160" height="190"/>
+<use href="#bCode" x="270" y="196" width="130" height="152"/>
+<g fill="#ff4fa3" stroke="#1f1640" stroke-width="3"><rect x="236" y="70" width="18" height="18" rx="4" transform="rotate(20 245 79)"/><circle cx="460" cy="250" r="10"/><path d="M30 250 l10 -18 l10 18 z"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+<article class="q" id="q3-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">什么是 ChatGPT？</h2><span class="min">8 分钟</span></div>
+<div class="qb"><div class="box"><div class="chat">
+<div class="bub me">彩虹为什么是弯弯的？</div>
+<div class="who"><svg><use href="#bChat"/></svg>小聊（ChatGPT）</div>
+<div class="bub ai" id="typeOut"></div></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="typeBtn">问问小聊</button><span class="note">它是一个字一个字"想"出来的</span></div></div>
+<div class="kid"><p>ChatGPT 像一个<b>读过超级多书的聊天伙伴</b>。你打字问它，它用文字回答你。</p><p>它擅长：解释难懂的事、讲故事、出主意、帮你改句子。</p><p class="big disp">记住：小聊主要"动嘴"。</p>
+</div></div></article>
+
+<article class="q" id="q3-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">什么是 Codex？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div><div class="bub me" style="margin-bottom:10px">小码，帮我做一个会弹跳的小球网页！</div>
+<div class="term" id="term"><p class="wait"><span class="dim">$</span> 小码在等你派活…<span class="cur"></span></p><div><span class="dim">$</span> 打开项目文件夹 my-ball/</div><div><span class="ok">✓</span> 读了 3 个文件，看懂项目结构</div><div><span class="ok">✓</span> 新建 index.html，写好小球的代码</div><div><span class="ok">✓</span> 运行一遍：小球在弹跳</div><div><span class="ok">✓</span> 汇报：改了 1 个文件，请你打开看看</div></div>
+<div class="row" style="margin-top:12px"><button class="btn blu" id="termBtn">看小码干活</button></div></div>
+<div class="kid"><p>Codex 像一位<b>会动手的 AI 工程师</b>。它能走进你的项目文件夹，读代码、写代码、运行试一试，再告诉你它改了哪里。</p><p class="big disp">记住：小码主要"动手"。</p>
+</div></div></article>
+
+<article class="q" id="q3-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">两者有什么共同点？</h2><span class="min">10 分钟</span></div>
+<div class="qb one"><div class="trio">
+<div class="side" style="background:#ff9ad5"><svg><use href="#bChat"/></svg>小聊</div>
+<div class="mid"><h3 class="disp">它们俩都……</h3><ul><li>听得懂我们说的话</li><li>背后都是"大模型"在思考</li><li>说得越清楚，做得越好</li><li>也会犯错，需要我们检查</li></ul></div>
+<div class="side" style="background:#9db8ff"><svg><use href="#bCode"/></svg>小码</div></div>
+</div></article>
+
+<article class="q" id="q3-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">两者有什么差异？</h2><span class="min">12 分钟</span></div>
+<div class="qb one"><div class="scroll"><table class="stack"><thead><tr><th>比一比</th><th class="pk">小聊 ChatGPT</th><th class="bl">小码 Codex</th></tr></thead><tbody>
+<tr><th>在哪儿工作</th><td data-l="小聊">聊天窗口里</td><td data-l="小码">你的项目文件夹、电脑终端里</td></tr>
+<tr><th>交给你什么</th><td data-l="小聊">一段回答：文字、清单、表格</td><td data-l="小码">改好的文件，和一份"我改了哪里"的报告</td></tr>
+<tr><th>像谁</th><td data-l="小聊">博学的聊天伙伴</td><td data-l="小码">会写代码的小工程师</td></tr>
+<tr><th>会碰你的文件吗</th><td data-l="小聊">一般不会</td><td data-l="小码">会，所以要说清"只改哪里"</td></tr>
+<tr><th>怎么检查</th><td data-l="小聊">读一读，查一查对不对</td><td data-l="小码">打开网页、运行程序，亲手试一试</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">课间休息 · 下面进入第 2 课时</p></div></article>
+
+<article class="q" id="q3-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">各自能帮我们完成哪些任务？</h2><span class="min">12 分钟</span></div>
+<div class="qb"><div class="box"><h3 class="disp" style="font-size:22px">找小聊</h3><div class="tags">
+<span class="tg" style="background:#ff9ad5">解释一个科学问题</span><span class="tg" style="background:#ff9ad5">想故事的开头</span><span class="tg" style="background:#ff9ad5">帮作文找错别字</span><span class="tg" style="background:#ff9ad5">出 5 道练习题</span><span class="tg" style="background:#ff9ad5">把英文翻成中文</span></div>
+<h3 class="disp" style="font-size:22px;margin-top:16px">找小码</h3><div class="tags">
+<span class="tg" style="background:#9db8ff">做一个小网页</span><span class="tg" style="background:#9db8ff">修好打不开的程序</span><span class="tg" style="background:#9db8ff">给游戏加一个按钮</span><span class="tg" style="background:#9db8ff">一次改好很多文件</span><span class="tg" style="background:#9db8ff">运行测试找 bug</span></div></div>
+<div class="kid"><p>一个小窍门：问自己<b>"我要的是一段话，还是一个能打开的东西？"</b></p><p>要一段话 → 找小聊。<br>要改文件、做出能运行的东西 → 找小码。</p><p>想马上试试？课后玩<b>游戏 1 · 派活小队长</b>。</p></div></div></article>
+
+<article class="q" id="q3-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">它们怎样合做一个小任务？</h2><span class="min">18 分钟</span></div>
+<div class="qb one"><div class="route" id="route"></div><div class="say" id="routeSay"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="routePrev">上一步</button><button class="btn hot" id="routeNext">下一步</button><span class="note" id="routeN"></span></div>
+</div></article>
+
+<article class="q" id="q3-7"><div class="qh"><span class="no disp">7</span><h2 class="disp">怎么知道 AI 真的做对了？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box" style="padding-bottom:70px"><div class="check" id="chk">
+<label><input type="checkbox">亲手试一试：打开、点一点、算一算</label>
+<label><input type="checkbox">对照我的要求，一条一条打勾</label>
+<label><input type="checkbox">问它："你是怎么检查的？"</label></div>
+<span class="stamp disp" id="stamp">验收通过！</span></div>
+<div class="kid"><p>AI 说"做好了"，不等于真的做好了。</p><p>我们是<b>验收员</b>：三件事都做到，才能盖章。</p><p class="big disp">AI 交作业，我来验收。</p></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--orange)" id="g1"></div></div>
+</section>
+
+<!-- ================= 第 4 课 ================= -->
+<section class="view" data-key="lesson-4" style="--c:var(--sky)" hidden>
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 04 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">会自己干活的 Agent，和它的插件背包</h1>
+<p class="lead">Agent 不只回答问题，它会自己想、自己做、看结果。插件是它背包里的工具。可是工具越多，越要学会：什么能交给它，什么要先问大人。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="背着插件背包的黄色 Agent，周围飘着搜索、日历、地图工具">
+<rect width="500" height="400" fill="#2f6bff"/>
+<circle cx="250" cy="210" r="150" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/>
+<path d="M392 180 l14 18 l12 -22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="250" cy="372" rx="120" ry="18" fill="#1f164022"/>
+<use href="#bAgent" x="160" y="150" width="180" height="200"/>
+<g stroke="#1f1640" stroke-width="4"><rect x="70" y="70" width="80" height="70" rx="16" fill="#ff4fa3"/><circle cx="104" cy="100" r="15" fill="#fff"/><line x1="115" y1="111" x2="130" y2="126" stroke-linecap="round" stroke-width="6"/></g>
+<g stroke="#1f1640" stroke-width="4"><rect x="350" y="60" width="80" height="76" rx="16" fill="#ffd93b"/><rect x="364" y="80" width="52" height="42" rx="6" fill="#fff"/><line x1="364" y1="92" x2="416" y2="92"/><rect x="378" y="100" width="10" height="10" fill="#ff4fa3" stroke-width="2"/></g>
+<g stroke="#1f1640" stroke-width="4"><rect x="380" y="270" width="80" height="70" rx="16" fill="#35e0a1"/><path d="M420 284 c-12 0 -18 9 -18 17 c0 12 18 28 18 28 s18 -16 18 -28 c0 -8 -6 -17 -18 -17z" fill="#fff"/><circle cx="420" cy="301" r="5" fill="#1f1640"/></g>
+<g stroke="#1f1640" stroke-width="4"><rect x="40" y="264" width="80" height="70" rx="16" fill="#b28cff"/><path d="M60 316 l34 -34 l10 10 l-34 34 h-10z" fill="#fff"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+<article class="q" id="q4-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">什么是 Agent？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box"><div class="loop"><svg viewBox="0 0 420 380" role="img" aria-label="Agent 循环：想一想、做一做、看一看、完成了吗，再回到想一想">
+<circle cx="210" cy="190" r="128" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="10 10" id="ring"/>
+<path id="orbit" d="M210 62 A128 128 0 1 1 209.9 62" fill="none"/>
+<circle r="13" fill="#4561ff" stroke="#fff" stroke-width="3" id="tok"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
+<g font-family="PingFang SC,sans-serif" font-weight="900" text-anchor="middle">
+<g><circle cx="210" cy="62" r="48" fill="#ffd93b" stroke="#1f1640" stroke-width="4"/><text x="210" y="70" font-size="22" fill="#1f1640">想一想</text></g>
+<g><circle cx="338" cy="190" r="48" fill="#ff4fa3" stroke="#1f1640" stroke-width="4"/><text x="338" y="198" font-size="22" fill="#1f1640">做一做</text></g>
+<g><circle cx="210" cy="318" r="48" fill="#35e0a1" stroke="#1f1640" stroke-width="4"/><text x="210" y="326" font-size="22" fill="#1f1640">看一看</text></g>
+<g><circle cx="82" cy="190" r="48" fill="#b28cff" stroke="#1f1640" stroke-width="4"/><text x="82" y="186" font-size="19" fill="#1f1640">完成</text><text x="82" y="210" font-size="19" fill="#1f1640">了吗？</text></g>
+<rect x="150" y="164" width="120" height="52" rx="16" fill="#fff" stroke="#1f1640" stroke-width="3"/><text x="210" y="188" font-size="15" fill="#1f1640">目标</text><text x="210" y="207" font-size="15" fill="#1f1640">明天带伞吗</text></g>
+</svg></div></div>
+<div class="kid"><p>普通聊天：你问一句，它答一句。</p><p><b>Agent：你给它一个目标，它自己一步一步完成</b>，还会用工具，做完看看结果，不够好就再来一圈。</p>
+<ul class="steps"><li><i style="background:var(--lemon)">想</i>要知道明天的天气</li><li><i style="background:var(--pink)">做</i>用天气工具查一查</li><li><i style="background:var(--mint)">看</i>降雨可能 70%</li><li><i style="background:var(--violet)">判断</i>挺高，提醒你：带伞！</li></ul>
+</div></div></article>
+
+<article class="q" id="q4-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">插件给助手多了什么本领？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box"><p style="font-weight:800;margin-bottom:10px">点一点，给 Agent 的背包装插件：</p><div class="plugs" id="plugs"></div>
+<ul class="skills" id="skills"></ul><div class="task" id="ptask"></div></div>
+<div class="kid"><p>Agent 本来只会"想"和"说"。<b>插件就像背包里的工具</b>：装上搜索，它能查新消息；装上日历，它能帮你记事。</p><p>试试看：要完成"周六去科技馆"，需要装哪两个插件？</p>
+</div></div></article>
+
+<article class="q" id="q4-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">为什么插件会先问能不能访问？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box" style="background:var(--sky)"><div class="perm"><div class="who" style="color:var(--dk)"><svg><use href="#bAgent"/></svg>日历插件想要：</div>
+<h3 class="disp">查看并添加你的日程</h3><ul><li>读取：你这周的安排</li><li>添加：新的提醒</li></ul>
+<div class="row"><button class="btn mnt" data-perm="y">允许</button><button class="btn" data-perm="n">不允许</button></div>
+<p class="res" id="permRes" style="color:var(--dk)"></p></div></div>
+<div class="kid"><p>就像别人进你的房间前要<b>先敲门</b>。插件要碰你的日历、照片、文件前，也必须先问你。</p>
+<ul class="steps"><li><i style="background:var(--mint)">一</i>看清它要什么</li><li><i style="background:var(--lemon)">二</i>只给这件事需要的</li><li><i style="background:var(--pink)">三</i>拿不准？先问大人</li><li><i style="background:var(--violet)">四</i>不用了可以收回</li></ul>
+<p style="margin-top:10px">第 4 课结尾的<b>游戏 2 · 权限小门卫</b>就练这个。</p></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q4-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">哪些事适合请 AI 帮忙？</h2><span class="min">10 分钟</span></div>
+<div class="qb one"><div class="lights">
+<div class="lt" style="background:#c4f27a;--l:#2bb34a"><h3 class="disp">绿灯：放心请它帮</h3><ul><li>解释听不懂的概念</li><li>帮我出练习题</li><li>一起想故事点子</li><li>找出错别字</li></ul></div>
+<div class="lt" style="background:#ffe66b;--l:var(--orange)"><h3 class="disp">黄灯：一起做、要检查</h3><ul><li>写作业：让它讲思路，不直接抄答案</li><li>查事实和数字：要再核对</li><li>做网页：亲手试一遍</li></ul></div>
+<div class="lt" style="background:#ff9fb0;--l:#e8172f"><h3 class="disp">红灯：不交给 AI</h3><ul><li>告诉它密码、住址</li><li>身体不舒服只问 AI，不告诉大人</li><li>做危险或伤害别人的事</li></ul></div></div>
+</div></article>
+
+<article class="q" id="q4-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">AI 为什么会说得很像真的？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box"><p style="font-weight:800">AI 是个"词语接龙高手"。下一个词，它会选：</p>
+<div class="bars" id="bars"></div><div class="sent" id="sent">从前，月亮上住着一只……</div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="nextWord">让 AI 接龙</button><span class="note">多按几次，看看结果会不会变</span></div></div>
+<div class="kid"><p>AI 每次都挑一个<b>"听起来最顺"</b>的词接下去。它很会挑顺口的话，可它并没有每次都去查"是不是真的"。</p><p>所以它可能一本正经地编出一本不存在的书、一个不存在的作者。</p><p class="big disp">说得顺，不等于说得对。</p>
+</div></div></article>
+
+<article class="q" id="q4-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">提问时哪些信息可以省掉？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box"><p style="font-weight:800;margin-bottom:10px">这句提问太啰嗦，还说了秘密。点掉该省的词：</p><div class="words" id="words"></div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="wCheck">检查</button><button class="btn" id="wReset">重来</button></div><p class="res" id="wRes"></p></div>
+<div class="kid"><p>两种信息要省掉：</p><p><b>秘密</b>：全名、住址、学校、电话、密码、家人照片。AI 不需要，也不该知道。</p><p><b>无关的话</b>：和问题没关系的，删了答案更准。</p><p>要留下：<b>你几年级、你的问题、想要什么样的回答</b>。</p></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--violet)" id="g2"></div></div>
+</section>
+
+<!-- ================= 第 5 课 ================= -->
+<section class="view" data-key="lesson-5" style="--c:var(--pink)" hidden>
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 05 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">搭好提示词积木，再当一回小侦探</h1>
+<p class="lead">好问题像一座积木塔：目标、读者、限制、例子、格式，一块一块搭稳。AI 回答以后，我们还要当侦探，找出哪些话需要查证。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="五块彩色积木叠成一座塔：目标、读者、限制、例子、格式">
+<rect width="500" height="400" fill="#14d3c0"/><rect y="340" width="500" height="60" fill="#b28cff" stroke="#1f1640" stroke-width="4"/>
+<g font-family="PingFang SC,sans-serif" font-weight="900" font-size="28" text-anchor="middle" fill="#1f1640" stroke="#1f1640" stroke-width="4">
+<rect x="110" y="276" width="280" height="64" rx="12" fill="#ff4fa3"/><text x="250" y="318" stroke="none">目标 · 做什么</text>
+<rect x="130" y="212" width="240" height="64" rx="12" fill="#ffd93b" transform="rotate(-2 250 244)"/><text x="250" y="254" stroke="none">读者 · 给谁看</text>
+<rect x="150" y="148" width="200" height="64" rx="12" fill="#4cc9ff" transform="rotate(2 250 180)"/><text x="250" y="190" stroke="none">限制</text>
+<rect x="168" y="84" width="164" height="64" rx="12" fill="#35e0a1" transform="rotate(-3 250 116)"/><text x="250" y="126" stroke="none">例子</text>
+<rect x="186" y="20" width="128" height="64" rx="12" fill="#ff8a3d" transform="rotate(4 250 52)"/><text x="250" y="62" stroke="none">格式</text></g>
+<circle cx="70" cy="80" r="16" fill="#ffd93b" stroke="#1f1640" stroke-width="4"/><path d="M430 110 l12 -22 l12 22z" fill="#ff4fa3" stroke="#1f1640" stroke-width="4"/>
+<g transform="translate(396 236)"><circle r="34" fill="#fff" stroke="#1f1640" stroke-width="6"/><circle r="22" fill="#d6f3ff"/><line x1="24" y1="24" x2="54" y2="54" stroke="#1f1640" stroke-width="12" stroke-linecap="round"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+<article class="q" id="q5-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">一句话里要交代什么目标？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="vs"><div class="pc bad"><h3>模糊的提问</h3><p class="p">帮我写点东西。</p><p class="think">AI 心里：写什么？给谁？多长？我只能乱猜……</p></div>
+<div class="pc good"><h3>清楚的目标</h3><p class="p">帮我写一张给奶奶过 70 岁生日的贺卡。</p><p class="think">AI 心里：明白！是贺卡，送给奶奶，要祝福生日。</p></div></div>
+<div class="kid"><p>目标就是最底下那块积木：<b>要它做什么、做出来是什么东西</b>。</p><p>一个好办法：句子里要有一个<b>动作</b>（写、画、解释、列出）和一个<b>东西</b>（贺卡、清单、三句话）。</p></div></div></article>
+
+<article class="q" id="q5-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">读者和限制怎样影响回答？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box"><div class="ctl"><span>读者是谁？</span><div class="row" id="rdr"></div></div><div class="ctl"><span>有什么限制？</span><div class="row" id="lim"></div></div>
+<div class="prompt" id="rPrompt"></div><div class="who"><svg><use href="#bChat"/></svg>AI 的回答</div><div class="ans" id="rAns"></div></div>
+<div class="kid"><p>同一个问题，<b>说给谁听</b>不一样，答案就完全不同。</p><p><b>限制</b>是围栏：多长、用不用难词、不要什么。围栏越清楚，AI 越不会跑偏。</p><p>换几个按钮试试，看看答案怎么变。</p>
+</div></div></article>
+
+<article class="q" id="q5-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">举例和指定格式有什么用？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box"><div class="prompt">请列出春游要带的东西，<u>格式：<span id="fName">清单</span></u>，<u>例子：水壶——口渴时喝</u></div>
+<div class="row" id="fmtBtns" style="margin-bottom:10px"></div><div class="ans fmt" id="fmtOut"></div></div>
+<div class="kid"><p><b>格式</b>告诉 AI 交出来长什么样：一段话、打勾清单还是表格。</p><p><b>例子</b>像给 AI 看一份"样板作业"：你写"水壶——口渴时喝"，它就照这个样子一条一条写下去。</p></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q5-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">哪些句子需要查资料？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box"><p style="font-weight:800;margin-bottom:10px">AI 写了一段大熊猫介绍。用荧光笔点出你觉得要查的句子：</p><div class="hl" id="hl"></div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="hlShow">看答案</button><span class="res" id="hlRes"></span></div></div>
+<div class="kid"><p>侦探口诀：<b>有数字、有日期、有名字、有地点</b>的句子，要查。</p><p>"我觉得""好可爱""要是能……"是感受和愿望，不用查。</p></div></div></article>
+
+<article class="q" id="q5-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">怎么找到能回答问题的出处？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box"><p style="font-weight:800;margin-bottom:10px">出处靠谱度梯子</p><div class="ladder" id="ladder"></div></div>
+<div class="kid"><p>出处就是"这句话最早是谁说的"。找到它，看三样：</p><ul class="steps"><li><i style="background:var(--lemon)">谁</i>是谁写的？是专家或官方吗？</li><li><i style="background:var(--sky)">时</i>什么时候写的？会不会过时？</li><li><i style="background:var(--pink)">原</i>原文里真有这句话吗？</li></ul>
+</div></div></article>
+
+<article class="q" id="q5-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">两个答案不一样时听谁的？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box"><div class="vs"><div class="pc"><h3>答案 A</h3><p class="p">长城长约 2.1 万公里。</p></div><div class="pc"><h3>答案 B</h3><p class="p">长城长约 8800 公里。</p></div></div>
+<div class="det" style="margin-top:12px"><div class="clue"><h3 class="disp">线索 1 · 看出处</h3><p>两个数字都能在国家文物局 2012 年公布的测量结果里找到。</p></div>
+<div class="clue"><h3 class="disp">线索 2 · 看说的是什么</h3><p>2.1 万公里是历代所有长城加起来；8800 多公里只算明朝修的长城。</p></div>
+<div class="clue"><h3 class="disp">线索 3 · 找第三个来源</h3><p>百科、课本也这样区分，两边都对上了。</p></div>
+<div class="clue" style="background:var(--mint);color:var(--dk)"><h3 class="disp">结论</h3><p>两个都对，只是量的范围不一样！</p></div></div></div>
+<div class="kid"><p>答案打架时，别急着选一边。侦探四步：</p><ul class="steps"><li><i style="background:var(--lemon)">1</i>两边各自的出处是什么？</li><li><i style="background:var(--sky)">2</i>它们说的是同一件事吗？</li><li><i style="background:var(--pink)">3</i>找第三个靠谱来源</li><li><i style="background:var(--mint)">4</i>还拿不准，就说"我不确定"</li></ul></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--aqua)" id="g3"></div></div>
+</section>
+</main>
+
+<footer class="band"><div class="foot"><span>依据课程目录第 03–05 课提纲。8–12 岁由老师操作 AI，孩子口述与观察；13–15 岁使用 ChatGPT 需监护人同意。</span><span>页面里的对话和百分比是课堂示意。</span></div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rnd=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 路由 */
+const views=$$('.view'),tabs=$$('.tab');
+function show(){let k=location.hash.slice(1);if(!views.some(v=>v.dataset.key===k))k='lesson-3';views.forEach(v=>v.hidden=v.dataset.key!==k);tabs.forEach(t=>t.getAttribute('href')==='#'+k?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+
+/* 时间轴 */
+const TL={'lesson-3':[[8,'ChatGPT'],[10,'Codex'],[10,'共同点'],[12,'差异'],0,[12,'各自的任务'],[18,'合作'],[10,'验收']],
+'lesson-4':[[10,'Agent'],[15,'插件'],[15,'先问权限'],0,[10,'适合的事'],[15,'像真的'],[15,'省掉信息']],
+'lesson-5':[[10,'目标'],[15,'读者限制'],[15,'举例格式'],0,[10,'要查的句子'],[15,'找出处'],[15,'答案打架']]};
+views.forEach(v=>{const n=v.dataset.key.slice(-1);let i=0;$('[data-tl]',v).innerHTML=TL[v.dataset.key].map(s=>s?`<button class="seg" style="--m:${s[0]}" data-go="q${n}-${++i}"><span>${s[0]}′</span>${s[1]}</button>`:'<span class="brk">课间</span>').join('')});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)document.getElementById(g.dataset.go).scrollIntoView({behavior:calm?'auto':'smooth'})});
+
+if(calm)$$('animateMotion').forEach(a=>a.remove());
+/* 3-1 打字 */
+const ans=['阳光碰到空中的小水珠，会被折一下、分成七种颜色。','每个小水珠把光送回你眼睛的角度都差不多，','所以这些点连起来，就成了一道弯弯的弧！'];
+let tt;function typeIt(){clearInterval(tt);$('#q3-1 .chat').classList.add('go');$('#typeBtn').textContent='再问一次';const o=$('#typeOut'),s=ans.join('');if(calm){o.textContent=s;return}let i=0;o.textContent='';tt=setInterval(()=>{o.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(tt)},55)}
+$('#typeBtn').onclick=typeIt;
+
+/* 3-2 终端 */
+let tm;$('#termBtn').onclick=()=>{clearInterval(tm);$('#term').classList.add('go');$('#termBtn').textContent='再看一次';const ls=$$('#term div');ls.forEach(l=>l.classList.remove('on'));let i=0;tm=setInterval(()=>{ls[i++].classList.add('on');if(i>=ls.length)clearInterval(tm)},calm?1:700)};
+
+
+/* 3-6 合作路线 */
+const ST=[['你','说出想法','我想做一个网页：显示"离我生日还有几天"。'],['小聊','出主意、写文字','可以用气球当背景，标题写"再过 __ 天，就是我的生日啦！"'],['你','挑选、拍板','气球背景我喜欢，标题就用这个！把这些告诉小码。'],['小码','写代码、做网页','我新建了 index.html，写好倒数天数的代码，自己运行检查了一遍。'],['你','打开验收','咦，天数多算了一天！小码，请帮我修一下。'],['小码','修好再检查','找到了：把今天也算进去了。改好了，现在天数正确，请你再看一次。']];
+const icon=w=>w==='你'?'<div class="dot you disp">你</div>':`<div class="dot"><svg><use href="#${w==='小聊'?'bChat':'bCode'}"/></svg></div>`;
+let rs=0;function route(){$('#route').innerHTML=ST.map((s,i)=>`<div class="st ${i===rs?'on':i<rs?'done':''}">${icon(s[0])}${i+1}. ${s[1]}</div>`).join('');$('#routeSay').textContent=ST[rs][0]+'：'+ST[rs][2];$('#routeN').textContent=`第 ${rs+1} 步 / 共 ${ST.length} 步`;$('#routePrev').disabled=rs===0;$('#routeNext').textContent=rs===ST.length-1?'从头再演':'下一步'}
+$('#routeNext').onclick=()=>{rs=rs===ST.length-1?0:rs+1;route()};$('#routePrev').onclick=()=>{if(rs>0){rs--;route()}};route();
+
+/* 3-7 验收 */
+$('#chk').addEventListener('change',()=>$('#stamp').classList.toggle('on',$$('#chk input').every(c=>c.checked)));
+
+/* 通用问答游戏 */
+function quiz(el,cfg){let deck,i,score,log;
+function start(){deck=rnd(cfg.cards);i=0;score=0;log=[];draw()}
+function head(){return `<div class="gh"><div><h2 class="disp">${cfg.title}</h2><p>${cfg.sub}</p></div><div class="score"><span>第 ${Math.min(i+1,deck.length)} / ${deck.length} 张</span><span>得分 ${score}</span></div></div>`}
+function prog(){return `<div class="prog">${deck.map((c,k)=>`<i class="${k<log.length?(log[k]?'y':'n'):k===i?'c':''}"></i>`).join('')}</div>`}
+function draw(){if(i>=deck.length)return end();const c=deck[i];
+el.innerHTML=head()+`<div class="gb">${prog()}<div class="card"><p class="sub">${cfg.ask}</p><p class="tx">${c.q}</p></div><div class="opts">${cfg.opts.map(o=>`<button class="opt" style="--o:${o.c}" data-k="${o.k}">${o.icon||''}${o.t}</button>`).join('')}</div><div class="fb" role="status"></div><div class="row"><button class="btn hot" data-nx hidden>下一张</button></div></div>`;
+$$('.opt',el).forEach(b=>b.onclick=()=>pick(b,c))}
+function pick(b,c){const ok=b.dataset.k===c.a;if(ok)score++;log.push(ok);$$('.opt',el).forEach(x=>{x.disabled=true;if(x.dataset.k===c.a)x.classList.add('right')});
+const f=$('.fb',el);f.className='fb on '+(ok?'fy':'fn');f.textContent=(ok?'答对啦！':'差一点！正确答案是「'+cfg.opts.find(o=>o.k===c.a).t+'」。')+c.why;
+$('.score',el).innerHTML=`<span>第 ${i+1} / ${deck.length} 张</span><span>得分 ${score}</span>`;$('.prog',el).outerHTML=prog();i++;const n=$('[data-nx]',el);n.hidden=false;n.textContent=i>=deck.length?'看成绩':'下一张';n.focus();n.onclick=draw}
+function end(){const r=score/deck.length,st=r>=.9?3:r>=.6?2:1;
+el.innerHTML=head()+`<div class="gb"><div class="end card"><div class="stars" aria-label="${st} 颗星">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p class="tx">${cfg.badge[st-1]}</p><p class="sub">答对 ${score} / ${deck.length} 张</p><button class="btn hot" data-re>再玩一次</button></div></div>`;$('[data-re]',el).onclick=start}
+start()}
+
+const B=id=>`<svg viewBox="0 0 120 140"><use href="#${id}"/></svg>`;
+quiz($('#g1'),{title:'游戏 1 · 派活小队长',sub:'任务卡来了！这件事该交给谁？',ask:'这件事交给……',
+opts:[{k:'c',t:'小聊 ChatGPT',c:'#ff9ad5',icon:B('bChat')},{k:'x',t:'小码 Codex',c:'#9db8ff',icon:B('bCode')}],
+badge:['先回去看看第 4、5 题，再来挑战！','不错的队长，再细心一点就满分了！','金牌小队长！派活又快又准！'],
+cards:[{q:'给我讲讲恐龙为什么灭绝了',a:'c',why:'要的是一段解释，小聊最拿手。'},{q:'把我小游戏里的开始按钮改成蓝色',a:'x',why:'要改项目里的文件，交给会动手的小码。'},{q:'帮我想 5 个班级小报的标题',a:'c',why:'出主意、想文字，找小聊。'},{q:'我的网页打不开了，找出哪一行代码写错了',a:'x',why:'要读代码、运行检查，是小码的活。'},{q:'把这段英文翻译成中文',a:'c',why:'翻译是文字工作，小聊就行。'},{q:'在项目文件夹里新建一个"关于我"页面',a:'x',why:'新建文件、写网页，找小码。'},{q:'帮我写一首关于秋天的小诗',a:'c',why:'写诗是写文字，找小聊。'},{q:'运行测试，看看计算器算 2+2 对不对',a:'x',why:'运行程序和测试，小码会动手跑。'},{q:'用简单的话解释"变量"是什么意思',a:'c',why:'虽然和编程有关，但要的是解释，小聊来讲。'},{q:'把文件夹里 20 张图片的名字一次改好',a:'x',why:'批量改文件，小码一下就搞定。'}]});
+
+/* 4-2 插件 */
+const PL=[['搜',"搜索",'查最新的消息和资料','#ff4fa3','<circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 19l7 7" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>'],['日',"日历",'看日程、加提醒','#ffd93b','<rect x="4" y="6" width="22" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 12h22M10 3v6M20 3v6" stroke="currentColor" stroke-width="3"/>'],['图',"地图",'找路线、算要走多久','#35e0a1','<path d="M15 4c-6 0-9 4-9 8 0 6 9 14 9 14s9-8 9-14c0-4-3-8-9-8z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="15" cy="12" r="3" fill="currentColor"/>'],['画',"画图",'按你的描述画一张图','#b28cff','<path d="M5 25l3-8L21 4l5 5L13 22z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'],['文',"文件",'读、写你交给它的文件','#ff8a3d','<path d="M7 3h11l6 6v18H7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 15h9M11 20h9" stroke="currentColor" stroke-width="3"/>']];
+const on=new Set();function plugs(){$('#plugs').innerHTML=PL.map((p,k)=>`<button class="plug" style="--c:${p[3]}" aria-pressed="${on.has(k)}" data-p="${k}"><svg viewBox="0 0 30 30">${p[4]}</svg>${p[1]}</button>`).join('');
+$('#skills').innerHTML=on.size?[...on].sort().map(k=>`<li style="border-color:${PL[k][3]}">${PL[k][1]}：${PL[k][2]}</li>`).join(''):'<li style="border-color:var(--soft)">背包空空：现在只会想和说</li>';
+const ok=on.has(1)&&on.has(2),t=$('#ptask');t.className='task'+(ok?' ok':'');t.textContent=ok?'任务：周六去科技馆 —— 能完成！地图查路线，日历加提醒。':'任务：周六去科技馆（要查路线、加提醒） —— 还缺工具';
+$$('.plug').forEach(b=>b.onclick=()=>{const k=+b.dataset.p;on.has(k)?on.delete(k):on.add(k);plugs()})}plugs();
+
+/* 4-3 权限 */
+$$('[data-perm]').forEach(b=>b.onclick=()=>$('#permRes').textContent=b.dataset.perm==='y'?'允许了。如果这是你让它加的提醒，这样做没问题；以后不用了可以在设置里收回。':'拒绝了。它就碰不到你的日历，也没法帮你加提醒。拿不准时，拒绝也没关系。');
+
+/* 4-5 接龙 */
+const WD=[['玉兔',52],['小猫',21],['外星人',15],['恐龙',12]];
+function bars(p){$('#bars').innerHTML=WD.map((w,k)=>`<div class="bar"><span>${w[0]}</span><span class="tr"><i class="${k===p?'pick':''}" style="width:${w[1]}%"></i></span><em>${w[1]}%</em></div>`).join('')}
+bars(-1);$('#nextWord').onclick=()=>{let r=Math.random()*100,k=0;while(r>WD[k][1]){r-=WD[k][1];k++}bars(k);$('#sent').innerHTML=`从前，月亮上住着一只<mark>${WD[k][0]}</mark>。`};
+
+/* 4-6 省掉信息 */
+const WS=[['我叫王小明','p'],['家住幸福路 8 号','p'],['在阳光小学','p'],['读四年级','k'],['今天早餐吃了包子','n'],['我的密码是 xm2018','p'],['请用简单的话','k'],['讲讲分数为什么能比大小','k']];
+function words(){$('#words').innerHTML=WS.map((w,k)=>`<button class="w" data-w="${k}" aria-pressed="false">${w[0]}</button>`).join('');$('#wRes').textContent='';
+$$('.w').forEach(b=>b.onclick=()=>{b.classList.toggle('x');b.setAttribute('aria-pressed',b.classList.contains('x'))})}
+words();$('#wReset').onclick=words;
+$('#wCheck').onclick=()=>{let good=0;$$('.w').forEach(b=>{const t=WS[b.dataset.w][1],x=b.classList.contains('x');b.classList.add('r-'+t);if((t==='k')!==x)good++});$('#wRes').textContent=`你判断对了 ${good} / ${WS.length} 个。红框是秘密，虚线框是无关的话，绿色是要留下的。`};
+
+/* 游戏 2 */
+quiz($('#g2'),{title:'游戏 2 · 权限小门卫',sub:'插件来敲门了，你来决定开不开门。',ask:'插件请求：',
+opts:[{k:'y',t:'允许',c:'#9be22d'},{k:'n',t:'拒绝',c:'#ff8fa3'},{k:'a',t:'先问大人',c:'#ffd21f'}],
+badge:['门卫还要多练练，回去看看第 3 题的四条规则。','靠谱的门卫！个别情况再想一想。','超级门卫！你的数据被保护得好好的。'],
+cards:[{q:'天气插件想知道你在哪个城市，好告诉你明天下不下雨',a:'y',why:'查天气真的需要城市，而且只是城市，不是详细地址。'},{q:'计算器插件想读取你的通讯录',a:'n',why:'算数根本用不上通讯录，要得太多了。'},{q:'购物插件想用妈妈的银行卡买一套积木',a:'a',why:'花钱的事一定要先问大人，自己别点允许。'},{q:'日历插件想把"周六 10 点上课"加进你的日历，这是你刚让它做的',a:'y',why:'是你要求的，只加这一条，没问题。'},{q:'讲故事插件想知道你的家庭住址和学校',a:'n',why:'讲故事不需要住址和学校，这是秘密。'},{q:'学习插件想一直打开麦克风，"随时听你说话"',a:'n',why:'一直开着麦克风太多了，需要时再临时打开就好。'},{q:'画图插件想看你刚上传给它的那一张恐龙图',a:'y',why:'只看你自己给它的那一张，正是这件事需要的。'},{q:'地图插件想一直知道你的位置，关掉以后也要',a:'a',why:'位置很重要，"一直知道"更要请大人一起看看设置。'},{q:'一个没听过的插件说"点允许就送你游戏金币"',a:'n',why:'用奖励骗你点允许，是常见的陷阱。'}]});
+
+/* 5-2 读者与限制 */
+const RD=['七岁的弟弟','五年级的我','初中科学课'],LM=['只用一句话','三句话左右'];
+const RA=[['植物用阳光做饭，吃饱了就长大，还会吐出我们呼吸的氧气。','植物的叶子像一个小厨房。它用阳光当火，把水和空气做成糖，当作自己的饭。做饭的时候，它还会把氧气送给我们呼吸。'],
+['光合作用是植物利用阳光，把水和二氧化碳变成养分，同时放出氧气的过程。','光合作用发生在叶子里的叶绿体中。植物吸收阳光，把根吸上来的水和空气里的二氧化碳变成葡萄糖。这个过程还会放出氧气，所以植物多的地方空气更新鲜。'],
+['光合作用是绿色植物在叶绿体中利用光能，把二氧化碳和水合成有机物并释放氧气的过程。','光合作用的场所是叶绿体，条件是光照，原料是二氧化碳和水，产物是有机物（主要是葡萄糖）和氧气。它把光能转化为化学能，储存在有机物中。表达式：二氧化碳 + 水 →（光能、叶绿体）→ 有机物 + 氧气。']];
+let ri=0,li=0;function rl(){$('#rdr').innerHTML=RD.map((r,k)=>`<button class="btn" aria-pressed="${k===ri}" data-r="${k}">${r}</button>`).join('');$('#lim').innerHTML=LM.map((r,k)=>`<button class="btn" aria-pressed="${k===li}" data-l="${k}">${r}</button>`).join('');
+$('#rPrompt').innerHTML=`请给<u>${RD[ri]}</u>解释什么是光合作用，<u>${LM[li]}</u>。`;$('#rAns').textContent=RA[ri][li];
+$$('#rdr .btn').forEach(b=>b.onclick=()=>{ri=+b.dataset.r;rl()});$$('#lim .btn').forEach(b=>b.onclick=()=>{li=+b.dataset.l;rl()})}rl();
+
+/* 5-3 格式 */
+const IT=[['水壶','口渴时喝'],['帽子','挡太阳'],['零食','走累了补充力气'],['纸巾','擦手擦汗'],['薄外套','山上风大']];
+const FM={'一段话':()=>`<p>春游可以带上水壶，口渴时喝；带帽子挡太阳；带点零食，走累了补充力气；纸巾用来擦手擦汗；再带一件薄外套，因为山上风大。</p>`,'清单':()=>`<ul>${IT.map(i=>`<li>□ ${i[0]}——${i[1]}</li>`).join('')}</ul>`,'表格':()=>`<div class="scroll"><table><thead><tr><th>带什么</th><th>为什么</th></tr></thead><tbody>${IT.map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td></tr>`).join('')}</tbody></table></div>`};
+let fk='清单';function fmt(){$('#fmtBtns').innerHTML=Object.keys(FM).map(k=>`<button class="btn" aria-pressed="${k===fk}" data-f="${k}">${k}</button>`).join('');$('#fName').textContent=fk;$('#fmtOut').innerHTML=FM[fk]();$$('#fmtBtns .btn').forEach(b=>b.onclick=()=>{fk=b.dataset.f;fmt()})}fmt();
+
+/* 5-4 荧光笔 */
+const HS=[['大熊猫看起来圆滚滚的，特别可爱。',0,'感受，不用查'],['成年大熊猫每天要吃 12 到 38 公斤竹子。',1,'有数字，要查'],['大熊猫主要生活在中国的四川、陕西和甘肃。',1,'有地名，要查'],['我觉得大熊猫是世界上最好看的动物。',0,'观点，不用查'],['2016 年，大熊猫的保护等级从"濒危"降为"易危"。',1,'有日期，要查'],['要是我能养一只就好了！',0,'愿望，不用查']];
+$('#hl').innerHTML=HS.map((h,k)=>`<button class="sn ${h[1]?'need':'nope'}" aria-pressed="false" data-h="${k}">${h[0]}<small>${h[2]}</small></button>`).join('');
+$$('.sn').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+$('#hlShow').onclick=()=>{$('#hl').classList.add('shown');const g=$$('.sn').filter(b=>(b.getAttribute('aria-pressed')==='true')===!!HS[b.dataset.h][1]).length;$('#hlRes').textContent=`你判断对了 ${g} / ${HS.length} 句`};
+
+/* 5-5 梯子 */
+const LD=[['国家机构、博物馆、科研单位官网',95,'#35e0a1','很靠谱'],['课本、正规百科',85,'#4cc9ff','很靠谱'],['大型新闻网站',70,'#ffd93b','比较靠谱'],['个人博客、科普视频',45,'#ff8a3d','要再核对'],['没写来源的转发帖、聊天群',15,'#ff5a5a','别轻信']];
+$('#ladder').innerHTML=LD.map(l=>`<div class="rung"><div><b>${l[0]}</b><div class="tr"><i style="width:${l[1]}%;background:${l[2]}"></i></div></div><span class="chip" style="text-align:center">${l[3]}</span></div>`).join('');
+
+/* 游戏 3 · 提示词积木工坊 */
+const MS=[{n:'奶奶的生日卡',s:[['目标','#ff4fa3',['帮我写一张给奶奶 70 岁生日的贺卡',1],['帮我写点东西',0],['写一篇作文',0]],['读者','#ffd93b',['奶奶眼睛不太好，喜欢简单温暖的话',1],['给所有人看',0],['给老师打分用',0]],['限制','#4cc9ff',['不超过 50 个字，不用难懂的词',1],['越长越好',0],['随便',0]],['格式','#ff8a3d',['分成 3 句，最后一句是祝福',1],['做成表格',0],['不用管格式',0]]],
+a:['生日是人生中重要的日子。在这个特别的日子里，我们应该回顾过去、展望未来，感恩身边的每一个人，珍惜每一分每一秒，让生活更加美好……\n（太长、太空，不像写给奶奶的）','亲爱的奶奶，祝您生日快乐，身体健康，万事如意，福如东海，寿比南山，天天开心！\n（还行，但不太像我写的）','奶奶，七十岁生日快乐！\n谢谢您每天给我做好吃的饭。\n祝您身体棒棒，笑口常开！']},
+{n:'春游书包清单',s:[['目标','#ff4fa3',['列出春游要带的东西',1],['说说春游',0],['帮我准备',0]],['读者','#ffd93b',['10 岁的我自己装书包',1],['写给旅行社',0],['写给爸爸妈妈',0]],['限制','#4cc9ff',['书包很小，最多 6 件',1],['越多越好',0],['带上家里所有东西',0]],['格式','#ff8a3d',['打勾清单，每件后面写为什么',1],['写一篇游记',0],['一大段话',0]]],
+a:['春游是一项有益身心的户外活动，能让同学们亲近自然、增进友谊。春天万物复苏，天气渐暖……\n（根本没说要带什么！）','你可以带：水、食物、衣服、帽子、雨伞、相机、充电宝、防晒霜、野餐垫、药品、望远镜……\n（太多了，小书包装不下）','□ 水壶——口渴时喝\n□ 帽子——挡太阳\n□ 小零食——补充力气\n□ 纸巾——擦手擦汗\n□ 薄外套——山上风大\n□ 垃圾袋——不乱扔垃圾']},
+{n:'给弟弟讲火山',s:[['目标','#ff4fa3',['解释火山为什么会喷发',1],['讲讲火山',0],['火山',0]],['读者','#ffd93b',['讲给一年级的弟弟听',1],['给地质学家看',0],['给谁都行',0]],['限制','#4cc9ff',['3 句话以内，不用专业词',1],['越专业越好',0],['写满一页',0]],['例子','#35e0a1',['用"摇过的汽水瓶"来比喻',1],['不用举例',0],['举 10 个例子',0]]],
+a:['火山是地壳中的岩浆、碎屑和气体喷出地表时形成的地貌，按活动性可分为活火山、休眠火山和死火山，其喷发机制与板块运动、岩浆房压力密切相关……\n（弟弟听不懂）','地底下很热，石头会化成岩浆，岩浆太多了就会从火山口喷出来。\n（意思对了，但还不够好懂）','地底下特别热，石头都化成了红红的"岩浆汤"。\n汤里有很多气，就像摇过的汽水瓶。\n压力太大，"砰"地一下冲出山顶，这就是火山喷发！']}];
+let mi=0,ch;function lab(){const el=$('#g3'),m=MS[mi];
+el.innerHTML=`<div class="gh"><div><h2 class="disp">游戏 3 · 提示词积木工坊</h2><p>每一层选一块积木，搭出最清楚的提示词，再交给 AI。</p></div><div class="score mis">${MS.map((x,k)=>`<button class="btn" aria-pressed="${k===mi}" data-m="${k}" style="--c:#fff">${x.n}</button>`).join('')}</div></div>
+<div class="gb"><div class="lab"><div class="slots">${m.s.map((s,k)=>`<div class="slot" style="--s:${s[1]}"><h3><i></i>${s[0]}</h3><div class="pieces">${s.opt.map((o,j)=>`<button class="pc2" data-s="${k}" data-o="${j}" aria-pressed="${ch[k]===j}">${o[0]}</button>`).join('')}</div></div>`).join('')}</div>
+<div class="out"><div><p style="font-weight:800;margin-bottom:6px">清楚度</p><div class="meter"><i id="mt"></i></div></div><div class="prompt" id="pp"></div><button class="btn hot" id="send">交给 AI</button><div class="who"><svg><use href="#bChat"/></svg>AI 的回答</div><div class="aib" id="ai">先搭积木，再点"交给 AI"。</div><p class="note">AI 回答是课堂示意，真实回答会有变化。</p></div></div></div>`;
+$$('[data-m]',el).forEach(b=>b.onclick=()=>{mi=+b.dataset.m;init()});
+$$('.pc2',el).forEach(b=>b.onclick=()=>{ch[+b.dataset.s]=+b.dataset.o;$$(`.pc2[data-s="${b.dataset.s}"]`,el).forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
+$('#send').onclick=()=>{if(ch.some(c=>c<0)){$('#ai').textContent='还有积木没选哦！每一层都要放一块。';return}const g=good(),lv=g<=1?0:g<=3?1:2;$('#ai').textContent=m.a[lv]+(lv===2?'\n\n★★★ 四块积木都搭对了！':'')};upd()}
+function good(){const m=MS[mi];return ch.reduce((a,c,k)=>a+(c>=0&&m.s[k].opt[c][1]),0)}
+function upd(){const m=MS[mi];$('#mt').style.width=good()/m.s.length*100+'%';$('#pp').textContent=ch.every(c=>c<0)?'你的提示词会出现在这里':m.s.map((s,k)=>ch[k]<0?'……':s.opt[ch[k]][0]).join('；')+'。';$('#ai').textContent='先搭积木，再点"交给 AI"。'}
+function init(){MS[mi].s.forEach(s=>{if(!s.opt)s.opt=rnd(s.slice(2))});ch=MS[mi].s.map(()=>-1);lab()}init();
+}
+</script>
+</body></html>
