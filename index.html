@@ -1,13 +1,106 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lucky Campus 基础课</title>
-<meta http-equiv="refresh" content="0; url=lessons/03-05/">
-<style>body{font-family:system-ui,"PingFang SC",sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#1d1235}a{color:#ff3ea5;font-weight:700}</style>
-</head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Campus · 青少年 AI 基础课</title>
+<meta name="description" content="Lucky Campus 青少年 AI 基础课：20 节课 40 课时，从认识电脑到做出作品、上架发布。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lc.css">
+<style>
+.home-hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(24px,4vw,48px)}
+.home-hero:before{content:"";position:absolute;width:min(60vw,620px);aspect-ratio:1;right:-10vw;top:-16vw;border-radius:50%;background:color-mix(in srgb,var(--lemon) 45%,#fff)}
+.home-hero:after{content:"";position:absolute;width:240px;aspect-ratio:1;left:-90px;bottom:-130px;border-radius:50%;background:color-mix(in srgb,var(--aqua) 30%,#fff)}
+.hh{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,3vw,44px);align-items:center}
+.hh h1{font-size:clamp(40px,5.6vw,68px);line-height:1.06;margin:16px 0 14px;color:var(--dk)}
+.hh h1 em{font-style:normal;color:var(--pink)}
+.hh .lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:34em}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border-radius:22px;padding:10px 18px;background:var(--s);box-shadow:0 5px 0 color-mix(in srgb,var(--s) 60%,#1d1235);font-weight:900;color:var(--dk)}
+.stat b{font-family:"Fredoka",system-ui,sans-serif;font-size:28px;margin-right:4px}
+.hh .art{border-radius:32px;overflow:hidden;box-shadow:12px 12px 0 var(--pink)}
+.hh .art svg{display:block;width:100%;height:auto}
+.road{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 60px;display:grid;gap:clamp(22px,3vw,36px)}
+.stage{border-radius:32px;background:color-mix(in srgb,var(--c) 12%,#fff);padding:clamp(16px,2.4vw,28px)}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sh .tag{border-radius:999px;background:var(--c);color:var(--dk);font-weight:900;font-size:14px;padding:4px 14px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#1d1235)}
+.sh h2{font-size:clamp(24px,2.6vw,32px);color:var(--dk)}
+.sh p{color:var(--soft);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.lc{position:relative;display:flex;flex-direction:column;gap:10px;min-height:170px;padding:18px 18px 16px;border-radius:26px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:7px 7px 0 var(--c);transition:transform .15s,box-shadow .15s}
+.lc:hover{transform:translate(-2px,-3px) rotate(-.6deg);box-shadow:10px 10px 0 var(--c)}
+.lc .n{font-family:"Fredoka",system-ui,sans-serif;font-weight:700;font-size:34px;line-height:1;color:var(--c);-webkit-text-stroke:1.5px var(--dk)}
+.lc h3{font-size:19px;line-height:1.35;color:var(--dk)}
+.lc .ts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.lc .ts span{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--well);color:var(--soft)}
+.lc .go{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--dk);font-weight:900;font-size:18px}
+.note2{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 50px;color:var(--soft);font-size:14px}
+@media(max-width:820px){.hh{grid-template-columns:1fr}.hh .art{max-width:520px}}
+</style></head>
 <body>
-<p>正在打开课件… 没有跳转请点 <a href="lessons/03-05/">第 3–5 课</a></p>
-</body>
-</html>
+<header class="top"><div class="topin">
+<a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="快速跳转">
+<a class="tab nav" href="lessons/01/" style="--c:var(--lime)"><b>01</b>从第 1 课开始</a>
+</nav></div></header>
+
+<main>
+<section class="home-hero"><div class="hh">
+<div><span class="chip">青少年 AI 基础课 · 7–15 岁</span>
+<h1 class="disp">从会用电脑，到<em>做出作品</em>、发布上线</h1>
+<p class="lead">每节课 2 × 40 分钟。每道题都有能点、能玩的图解，每节课结尾还有一个小游戏。点一节课就能开始上课。</p>
+<div class="stats"><span class="stat" style="--s:var(--lemon)"><b>20</b>节课</span><span class="stat" style="--s:var(--sky)"><b>40</b>课时</span><span class="stat" style="--s:var(--lime)"><b>8</b>个阶段</span></div></div>
+<div class="art"><svg viewBox="0 0 500 380" role="img" aria-label="小聊、小码和 Agent 沿着彩色的路往前走，路边是电脑、3D 打印机和奖杯">
+<rect width="500" height="380" fill="#38bdff"/>
+<circle cx="420" cy="70" r="40" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<path d="M-10 330 C 120 250 200 360 300 290 S 460 230 520 250 L520 400 L-10 400 Z" fill="#9be22d" stroke="#1f1640" stroke-width="4"/>
+<path d="M20 352 C 140 286 210 372 310 306 S 450 262 510 270" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 26"/>
+<g stroke="#1f1640" stroke-width="4"><rect x="34" y="70" width="96" height="66" rx="10" fill="#fff"/><rect x="46" y="82" width="72" height="42" rx="4" fill="#ff3ea5"/><rect x="66" y="136" width="32" height="12" fill="#fff"/></g>
+<g stroke="#1f1640" stroke-width="4"><rect x="196" y="40" width="88" height="80" rx="10" fill="#ff7a1a"/><rect x="212" y="58" width="56" height="40" rx="4" fill="#fff"/><path d="M226 92 h28 v-10 h-6 v-8 h-16 v8 h-6 z" fill="#a46bff"/></g>
+<g stroke="#1f1640" stroke-width="4"><path d="M360 150 h50 v26 a25 25 0 0 1 -50 0 z" fill="#ffd21f"/><rect x="376" y="200" width="18" height="18" fill="#ffd21f"/><rect x="362" y="216" width="46" height="12" rx="4" fill="#ff3ea5"/></g>
+<use href="#bChat" x="70" y="200" width="100" height="118"/>
+<use href="#bCode" x="190" y="214" width="92" height="108"/>
+<use href="#bAgent" x="300" y="176" width="104" height="112"/>
+<g fill="#fff" stroke="#1f1640" stroke-width="3"><circle cx="160" cy="40" r="8"/><path d="M460 150 l8 -16 l8 16 z"/><rect x="300" y="110" width="14" height="14" rx="3" transform="rotate(20 307 117)"/></g>
+</svg></div>
+</div></section>
+
+<div class="road" id="road"></div>
+<p class="note2">8–12 岁的课由老师操作 AI，孩子口述和观察；13–15 岁使用 ChatGPT 需要监护人同意。</p>
+</main>
+
+<script src="assets/lc.js"></script>
+<script>
+{
+const S=[
+ ['入门','认识电脑和键盘','var(--lime)',[
+  ['01','系统使用说明 · 计算机基础',['课程系统','程序与文件','文件夹']],
+  ['02','打字练习',['光标','中英切换','成对符号']]]],
+ ['AI 小伙伴','认识 Agent，学会好好提问','var(--pink)',[
+  ['03','认识 Agent：小聊和小码',['ChatGPT','Codex','验收']],
+  ['04','认识 Agent / 提示词工程',['插件','权限','AI 判断']],
+  ['05','提示词工程：提示词积木',['目标读者','格式','查证']],
+  ['06','提示词工程：把想法变成项目',['发现题目','第一版','做好的标准']]]],
+ ['3D 建模与打印','从屏幕到手里的东西','var(--orange)',[
+  ['07','认识 3D 打印 & Bambu Studio',['耗材','支撑','切片']],
+  ['08','认识 Blender / 认识 Python',['坐标','点线面','循环']],
+  ['09','3D 建模最优解 / 成品',['看图建模','试印','控制变量']]]],
+ ['AIGC 生图','用提示词画画','var(--violet)',[
+  ['10','认识多模态 AIGC 生图',['主体场景','镜头画幅','参考图']]]],
+ ['发布与产品','把作品放上网','var(--sky)',[
+  ['11','Git / GitHub',['立项','仓库','提交与恢复']],
+  ['12','URL 发布 / 域名部署',['网址','部署','搜索与筛选']],
+  ['13','产品 UI/UX',['HTML+CSS','手机适配','好不好用']]]],
+ ['作品集','把作品讲清楚','var(--aqua)',[
+  ['14','作品集 1 · 讲清作品是什么',['一页介绍','标题','主图']],
+  ['15','作品集 2 · 讲清怎样做出来',['关键一步','前后对比','贡献']],
+  ['16','作品集 3 · 组织展览与讲解',['首页','讲解','反馈']]]],
+ ['工程化','看看幕后','var(--blue)',[
+  ['17','服务器 / 数据库',['请求','表与字段','增查改删']],
+  ['18','Java 后端 / 从网页到软件',['接口','校验','打包离线']]]],
+ ['上架交付','让更多人用上','var(--lemon)',[
+  ['19','认识 Xcode / App Store',['模拟器','商店页','隐私年龄']],
+  ['20','Steam / GitHub README',['Steamworks','发布','README']]]]];
+const url=n=>['03','04','05'].includes(n)?`lessons/03-05/#lesson-${+n}`:`lessons/${n}/`;
+LC.$('#road').innerHTML=S.map((s,k)=>`<section class="stage" style="--c:${s[2]}"><div class="sh"><span class="tag">阶段 ${k+1}</span><h2 class="disp">${s[0]}</h2><p>${s[1]}</p></div><div class="cards">${s[3].map(l=>`<a class="lc" href="${url(l[0])}"><span class="n">${l[0]}</span><h3>${l[1]}</h3><div class="ts">${l[2].map(t=>`<span>${t}</span>`).join('')}</div><span class="go" aria-hidden="true">→</span></a>`).join('')}</div></section>`).join('');
+}
+</script>
+</body></html>

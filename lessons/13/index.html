@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 13 课 · 产品 UI/UX · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 13 课：界面小设计师。迷你网页、手机电脑切换、按钮状态、好用体检 */
+.ansb{margin-top:10px}.ansb[hidden]{display:none}
+.think{font-weight:800;color:var(--soft)}
+.rv{margin-top:12px}
+.btn.sm{min-height:40px;padding:5px 14px;font-size:15px}
+.say2{margin-top:10px;border-radius:18px;padding:11px 15px;background:#fff;font-weight:800;min-height:50px}
+.win{background:#fff;border-radius:18px;box-shadow:5px 5px 0 var(--q);overflow:hidden;border:3px solid #1d1235}
+.win .bar{background:#1d1235;padding:7px 10px;display:flex;gap:6px;align-items:center;color:#fff;font-size:12px;font-weight:800}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:var(--pink)}.win .bar i:nth-child(2){background:var(--lemon)}.win .bar i:nth-child(3){background:var(--lime)}
+.pgw{padding:14px;min-height:220px}
+/* 13-1 奶茶小程序 */
+.fe{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:start}
+.phone{border:6px solid #1d1235;border-radius:28px;background:#fff;padding:10px;display:grid;gap:8px;box-shadow:5px 5px 0 var(--q)}
+.phone button{font:inherit;border:0;cursor:pointer;border-radius:12px;padding:8px;font-weight:900;color:var(--dk);text-align:center}
+.phone button[aria-pressed=true]{outline:4px dashed #1d1235;outline-offset:2px}
+.phone .p1{background:var(--pink)}.phone .p2{background:#fff3c4}.phone .p3{background:#fff;font-weight:800}.phone .p4{background:var(--lime);border-radius:999px}
+.phone .p2 svg{width:70px;height:70px;display:block;margin:0 auto}
+.back{border-radius:22px;background:#1d1235;color:#fff;padding:14px;margin-top:12px}
+.back[hidden]{display:none}
+.back svg{width:100%;height:auto;display:block}
+/* 13-2 HTML/CSS */
+.code{background:#1d1235;color:#efeaff;border-radius:18px;padding:12px 14px;font:13px/1.65 ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;margin-top:12px}
+.code .tg2{color:#ff8fd0}.code .pr{color:#9be22d}.code .cm{color:#a99fd0}
+.code[hidden]{display:none}
+.pg.raw,.pg.raw *{all:revert}
+.pg.css h1{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;font-size:28px;color:#e0007f;margin:0 0 4px}
+.pg.css p{color:#5b5275;margin:0 0 10px;font-weight:700}
+.pg.css ul{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pg.css li{background:var(--lemon);border-radius:14px;padding:12px 6px;text-align:center;font-weight:900;box-shadow:0 4px 0 #e0b800}
+.pg.css li:nth-child(2){background:var(--lime);box-shadow:0 4px 0 #6fa81c}.pg.css li:nth-child(3){background:var(--sky);box-shadow:0 4px 0 #1b8fc9}
+.pg.css button{font:inherit;font-weight:900;border:0;border-radius:999px;padding:10px 22px;background:var(--pink);color:#1d1235;box-shadow:0 5px 0 #b3006b;cursor:pointer}
+/* 13-3 响应式 */
+.dev{margin:12px auto 0;border:6px solid #1d1235;border-radius:22px;background:#fff;overflow:auto;height:290px;width:100%;transition:width .4s}
+.dev.ph{width:210px}.dev.tb{width:min(100%,360px)}
+.rp{container-type:inline-size}
+.rp.fixed{container-type:normal}
+.rp .in{padding:10px}
+.rp.fixed .in{width:560px}
+.rp nav{display:flex;gap:10px;align-items:center;background:var(--pink);padding:8px 10px;border-radius:12px;font-weight:900;font-size:14px;color:var(--dk)}
+.rp nav b{margin-right:auto}
+.rp .burger{display:none;font-size:18px}
+.rp .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.rp .cd{border-radius:12px;padding:10px;font-weight:800;font-size:14px;min-height:84px;color:var(--dk)}
+.rp .cd i{display:block;height:34px;border-radius:8px;background:#ffffff99;margin-bottom:6px}
+@container (max-width:420px){.rp .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:260px){.rp .cards{grid-template-columns:minmax(0,1fr)}.rp nav .lk{display:none}.rp .burger{display:inline}}
+.sw{display:flex;gap:10px;align-items:center;font-weight:900;margin-top:10px;cursor:pointer}
+.sw input{width:24px;height:24px;accent-color:var(--aqua)}
+/* 13-4 UI UX */
+.uu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.uu div{border-radius:22px;padding:10px;text-align:center;font-weight:900;color:var(--dk)}
+.uu svg{width:64px;height:74px;display:block;margin:0 auto}
+.sorts{display:grid;gap:8px}
+.so{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border-radius:18px;padding:8px 10px 8px 14px;font-weight:800;box-shadow:0 4px 0 #e2dcf7}
+.so .row{gap:6px}
+.so small{grid-column:1/-1;font-weight:800;font-size:14px}
+.so.y{background:#e2f9c4}.so.n{background:#ffe1ec}
+/* 13-5 按钮反馈 */
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.states span{border-radius:14px;padding:8px;text-align:center;font-weight:900;font-size:14px;background:#fff;color:var(--soft);transition:transform .2s}
+.states span.on{background:var(--q);color:var(--dk);transform:scale(1.06) rotate(-2deg)}
+.f5 label{display:grid;gap:4px;font-weight:800}
+.f5 input{font:inherit;padding:8px 12px;border-radius:12px;border:3px solid #cfc6ee}
+.sbtn{font:inherit;font-weight:900;margin-top:12px;min-height:46px;padding:8px 22px;border:0;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.sbtn.bad{background:#e9e6f0;color:#9a94ab;border-radius:4px;box-shadow:none}
+.sbtn.good{background:var(--pink);color:var(--dk);box-shadow:0 5px 0 #b3006b}
+.sbtn.good:hover:not(:disabled){transform:translateY(-2px)}
+.sbtn.good:disabled{background:#e9e6f0;color:#8a84a0;box-shadow:none;cursor:not-allowed}
+.spin{width:16px;height:16px;border-radius:50%;border:3px solid #1d1235;border-right-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.msg{margin-top:10px;font-weight:800;min-height:26px}
+.msg.ok{color:#1f8a3a}.msg.err{color:#d4006f}
+.hint{font-size:14px;color:var(--soft);font-weight:700;margin-top:6px}
+/* 13-6 体检 */
+.mock{position:relative}
+.hs{font:inherit;cursor:pointer;border:0;background:none;padding:0;position:relative}
+.hs.found{outline:4px solid var(--red);outline-offset:3px;border-radius:6px}
+.hs.found:after{content:attr(data-n);position:absolute;top:-14px;right:-14px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;outline:0}
+.bad6 .ic{display:flex;gap:4px}.bad6 .ic span{width:22px;height:22px;border:2px solid #bbb;display:grid;place-items:center;font-size:12px;color:#bbb}
+.bad6 .tiny{font-size:11px;color:#dcdcdc}
+.bad6 .x{font-size:10px;color:#999;width:14px;height:14px}
+.bad6 .b{font-size:11px;padding:1px 4px;background:#eee;border:1px solid #ccc;color:#666}
+.good6 .ic2{display:flex;gap:8px;flex-wrap:wrap}.good6 .ic2 span{border-radius:999px;padding:4px 12px;background:var(--lemon);font-weight:900;font-size:14px}
+.good6 .big2{font-size:16px;color:#1d1235;font-weight:800}
+.fl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.fl li{border-radius:14px;padding:7px 12px;background:#fff;font-weight:800;font-size:15px}
+.fl li i{font-style:normal;border-radius:999px;padding:1px 10px;margin-right:6px;background:var(--red);color:#fff;font-size:13px}
+@media(max-width:720px){.fe,.uu{grid-template-columns:minmax(0,1fr)}.phone{max-width:220px;margin:0 auto}.so{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../12/"><b>‹</b>第 12 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../14/"><b>›</b>第 14 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-13" style="--c:var(--aqua)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 13 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">当一回界面小设计师：好看，更要好用</h1>
+<p class="lead">每天点的网页和 App，都是有人设计出来的。今天我们看看网页由什么搭成、为什么换到手机上会变样，再学会判断：这个按钮、这个页面，到底好不好用。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="同一个网页同时显示在手机和笔记本电脑上，蓝色的小码站在前面，鼠标正在点一个按钮">
+<rect width="500" height="400" fill="#14d3c0"/>
+<circle cx="80" cy="60" r="60" fill="#fff" opacity=".25"/><circle cx="460" cy="350" r="80" fill="#ffd93b" opacity=".35"/>
+<rect x="0" y="346" width="500" height="54" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<rect x="186" y="44" width="286" height="186" rx="14" fill="#1f1640"/>
+<rect x="198" y="56" width="262" height="162" rx="6" fill="#fff"/>
+<path d="M164 230 H494 L476 252 H182 Z" fill="#b9b2cc"/></g>
+<rect x="208" y="66" width="242" height="24" rx="8" fill="#ff3ea5" stroke="#1f1640" stroke-width="3"/>
+<g stroke="#1f1640" stroke-width="3"><rect x="208" y="100" width="74" height="62" rx="8" fill="#ffd21f"/><rect x="292" y="100" width="74" height="62" rx="8" fill="#9be22d"/><rect x="376" y="100" width="74" height="62" rx="8" fill="#38bdff"/>
+<rect x="282" y="176" width="94" height="28" rx="14" fill="#ff7a1a"/></g>
+<g stroke="#1f1640" stroke-width="4"><rect x="34" y="108" width="122" height="222" rx="20" fill="#1f1640"/><rect x="44" y="124" width="102" height="190" rx="8" fill="#fff"/></g>
+<g stroke="#1f1640" stroke-width="3"><rect x="52" y="132" width="86" height="18" rx="6" fill="#ff3ea5"/><rect x="52" y="158" width="86" height="34" rx="6" fill="#ffd21f"/><rect x="52" y="198" width="86" height="34" rx="6" fill="#9be22d"/><rect x="52" y="238" width="86" height="34" rx="6" fill="#38bdff"/><rect x="66" y="280" width="58" height="20" rx="10" fill="#ff7a1a"/></g>
+<circle cx="332" cy="190" r="22" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/><circle cx="332" cy="190" r="36" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
+<path d="M336 192 L336 230 L346 220 L354 238 L362 234 L354 216 L368 216 Z" fill="#fff" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>
+<use href="#bCode" x="170" y="236" width="104" height="122"/>
+<g fill="#ff3ea5" stroke="#1f1640" stroke-width="3"><path d="M420 290 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 z"/><circle cx="20" cy="40" r="8"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+<article class="q" id="q13-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">什么叫前端？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">这是一个点奶茶的小程序。点点屏幕上的每一块：</p>
+<div class="fe"><div class="phone" id="feP">
+<button class="p1" data-fe="0">小码奶茶店</button>
+<button class="p2" data-fe="1"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M18 20 H52 L47 64 H23 Z" fill="#ffe0b8" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><line x1="40" y1="4" x2="34" y2="28" stroke="#1f1640" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="54" r="3.5" fill="#1f1640"/><circle cx="39" cy="56" r="3.5" fill="#1f1640"/><circle cx="35" cy="48" r="3.5" fill="#1f1640"/><rect x="14" y="16" width="42" height="7" rx="3" fill="#ff3ea5" stroke="#1f1640" stroke-width="3"/></svg></button>
+<button class="p3" data-fe="2">珍珠奶茶 · 12 元</button>
+<button class="p4" data-fe="3">下单</button></div>
+<div><div class="say2" id="feSay" style="margin-top:0">点左边手机屏幕上的任意一块。</div>
+<button class="btn blu" id="feBack" style="margin-top:12px">屏幕后面还有什么？</button></div></div>
+<div class="back" id="back" hidden><svg viewBox="0 0 460 150" role="img" aria-label="手机把订单发到服务器，服务器把订单存进数据库">
+<g font-family="PingFang SC,sans-serif" font-weight="900" text-anchor="middle">
+<rect x="10" y="30" width="90" height="90" rx="16" fill="#ff7cbd" stroke="#fff" stroke-width="3"/><text x="55" y="70" font-size="17" fill="#1f1640">手机屏幕</text><text x="55" y="94" font-size="15" fill="#1f1640">前端</text>
+<path d="M110 75 H170" stroke="#ffd93b" stroke-width="5" stroke-dasharray="8 8"/><path d="M166 66 l12 9 l-12 9" fill="#ffd93b"/><text x="140" y="60" font-size="13" fill="#ffd93b">订单</text>
+<rect x="186" y="22" width="100" height="106" rx="12" fill="#5c76ff" stroke="#fff" stroke-width="3"/><line x1="200" y1="50" x2="272" y2="50" stroke="#fff" stroke-width="3"/><line x1="200" y1="72" x2="272" y2="72" stroke="#fff" stroke-width="3"/><circle cx="272" cy="36" r="5" fill="#9be22d"/><text x="226" y="104" font-size="15" fill="#fff">服务器</text>
+<path d="M296 75 H346" stroke="#ffd93b" stroke-width="5" stroke-dasharray="8 8"/><path d="M342 66 l12 9 l-12 9" fill="#ffd93b"/>
+<ellipse cx="404" cy="36" rx="44" ry="13" fill="#35e0a1" stroke="#fff" stroke-width="3"/><path d="M360 36 V112 A44 13 0 0 0 448 112 V36" fill="#35e0a1" stroke="#fff" stroke-width="3"/><text x="404" y="84" font-size="15" fill="#1f1640">数据库</text>
+<text x="320" y="146" font-size="13" fill="#c9c2e0">后端：在看不见的地方，存订单、算价格</text></g></svg></div>
+</div>
+<div class="kid"><p class="think">想一想：打开点奶茶的小程序，哪些东西你能看见、能用手点到？</p>
+<button class="btn lem rv" data-rev="a1">揭晓答案</button>
+<div class="ansb" id="a1" hidden><p><b>前端</b>就是用户<b>看得见、点得到</b>的部分：文字、图片、按钮、输入框。它在你的浏览器或手机里运行。</p><p>屏幕后面看不见、负责存订单的叫<b>后端</b>（第 17 课再细学）。</p><p>像一家餐厅：前端是<b>前厅</b>，后端是<b>后厨</b>。</p><p class="big disp">记住：看得见、点得到的，就是前端。</p></div></div></div></article>
+
+<article class="q" id="q13-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">HTML 和 CSS 怎样分工？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row" id="hcBtns"><button class="btn sm" data-hc="0" aria-pressed="true">只有 HTML</button><button class="btn sm" data-hc="1" aria-pressed="false">HTML + CSS</button></div>
+<div class="win" style="margin-top:12px"><div class="bar"><i></i><i></i><i></i>&nbsp;pet-shop.html</div><div class="pgw"><div class="pg raw" id="pg">
+<h1>小码的宠物店</h1><p>今天新到了 3 只小动物，快来看看！</p><ul><li>小仓鼠</li><li>小乌龟</li><li>小金鱼</li></ul><button type="button">我要领养</button></div></div></div>
+<div class="code" id="cH"><span class="cm">&lt;!-- HTML：页面上有什么 --&gt;</span>
+<span class="tg2">&lt;h1&gt;</span>小码的宠物店<span class="tg2">&lt;/h1&gt;</span>
+<span class="tg2">&lt;p&gt;</span>今天新到了 3 只小动物…<span class="tg2">&lt;/p&gt;</span>
+<span class="tg2">&lt;ul&gt;</span> <span class="tg2">&lt;li&gt;</span>小仓鼠<span class="tg2">&lt;/li&gt;</span> … <span class="tg2">&lt;/ul&gt;</span>
+<span class="tg2">&lt;button&gt;</span>我要领养<span class="tg2">&lt;/button&gt;</span></div>
+<div class="code" id="cC" hidden><span class="cm">/* CSS：它们长什么样 */</span>
+h1     { <span class="pr">color</span>: 粉红; <span class="pr">font-size</span>: 28px; }
+li     { <span class="pr">background</span>: 黄色; <span class="pr">border-radius</span>: 14px; }
+ul     { <span class="pr">display</span>: grid; <span class="pr">grid-template-columns</span>: 3 列; }
+button { <span class="pr">background</span>: 粉红; <span class="pr">border-radius</span>: 999px; }</div>
+</div>
+<div class="kid"><p class="think">想一想：左边的网页现在丑丑的，可是字一个没少。缺的是什么？点“HTML + CSS”试试。</p>
+<button class="btn lem rv" data-rev="a2">揭晓答案</button>
+<div class="ansb" id="a2" hidden><p><b>HTML</b> 管“<b>有什么</b>”：标题、段落、列表、按钮，一样一样摆出来。</p><p><b>CSS</b> 管“<b>长什么样</b>”：颜色、大小、圆角、怎么排。</p><p>还有第三位 <b>JavaScript</b>，管“点了以后<b>会做什么</b>”。</p><p class="big disp">记住：HTML 搭骨架，CSS 穿衣服。</p></div></div></div></article>
+
+<article class="q" id="q13-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">为什么同一页在手机上会变样？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row" id="dvBtns"><button class="btn sm" data-dv="ph">手机</button><button class="btn sm" data-dv="tb">平板</button><button class="btn sm" data-dv="pc" aria-pressed="true">电脑</button></div>
+<label class="sw"><input type="checkbox" id="rOn" checked>打开“响应式”CSS</label>
+<div class="dev" id="dev"><div class="rp" id="rp"><div class="in"><nav><b>夏令营</b><span class="lk">介绍</span><span class="lk">日程</span><span class="lk">报名</span><span class="burger">☰</span></nav>
+<div class="cards"><div class="cd" style="background:var(--lemon)"><i></i>编程营</div><div class="cd" style="background:var(--lime)"><i></i>3D 打印营</div><div class="cd" style="background:var(--sky)"><i></i>画画营</div></div>
+<p style="font-weight:800;font-size:14px;margin-top:8px">7 月 10 日开营，每营 20 人。</p></div></div></div>
+<div class="say2" id="dvSay">点“手机”“平板”“电脑”，看看卡片怎么排。再关掉“响应式”试试。</div>
+</div>
+<div class="kid"><p class="think">想一想：手机屏幕和电脑屏幕，最大的不同是什么？</p>
+<button class="btn lem rv" data-rev="a3">揭晓答案</button>
+<div class="ansb" id="a3" hidden><p>手机<b>窄</b>，电脑<b>宽</b>。同一份 HTML，CSS 会看<b>屏幕有多宽</b>，重新排版：宽就并排，窄就上下叠，菜单收进“☰”。</p><p>这叫<b>响应式设计</b>。没做的话，页面在手机上要么挤出屏幕要左右拖，要么整页缩小，字小得看不清。</p><p class="big disp">记住：页面像水，装进什么杯子就变什么形状。</p></div></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q13-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">UI 和 UX 各在问什么？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="uu"><div style="background:#ff9ad5"><svg><use href="#bChat"/></svg>UI 用户界面</div><div style="background:#9db8ff"><svg><use href="#bCode"/></svg>UX 用户体验</div></div>
+<p style="font-weight:800;margin-bottom:8px">设计师在开会。这个问题，是 UI 在问，还是 UX 在问？</p>
+<div class="sorts" id="sorts"></div><p class="say2" id="soSay">一题一题选。</p>
+</div>
+<div class="kid"><p class="think">想一想：一件衣服“好看”和“穿着舒服”，是同一回事吗？</p>
+<button class="btn lem rv" data-rev="a4">揭晓答案</button>
+<div class="ansb" id="a4" hidden><p><b>UI（用户界面）</b>问：“它<b>长什么样</b>？”——颜色、文字、图标、按钮、排版。</p><p><b>UX（用户体验）</b>问：“用起来<b>感觉怎样</b>？”——顺不顺、快不快、会不会迷路、用完开不开心。</p><p>UI 像衣服好不好看，UX 像衣服穿着舒不舒服。两样都要！</p><p class="big disp">记住：UI 管颜值，UX 管好用。</p></div></div></div></article>
+
+<article class="q" id="q13-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">点击之前和之后要告诉用户什么？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row" id="fMode"><button class="btn sm" data-fm="0" aria-pressed="true">版本 A</button><button class="btn sm" data-fm="1" aria-pressed="false">版本 B</button></div>
+<label class="sw"><input type="checkbox" id="fErr">假装网络断了</label>
+<div class="win" style="margin-top:12px"><div class="bar"><i></i><i></i><i></i>&nbsp;交作品</div><div class="pgw f5" style="min-height:0">
+<label>作品名字<input id="fName" placeholder="比如：会弹跳的小球" autocomplete="off"></label>
+<button class="sbtn bad" id="fBtn" type="button">确定</button><p class="hint" id="fHint"></p><p class="msg" id="fMsg" role="status"></p></div></div>
+<div class="states"><span id="st0">点之前</span><span id="st1">点的那一刻</span><span id="st2">点之后</span></div>
+<div class="say2" id="fSay">先在版本 A 里点几下按钮，再换版本 B 试试。</div>
+</div>
+<div class="kid"><p class="think">想一想：你点了一个按钮，屏幕上什么都没变，你会怎么做？</p>
+<button class="btn lem rv" data-rev="a5">揭晓答案</button>
+<div class="ansb" id="a5" hidden><ul class="steps"><li><i style="background:var(--lemon)">之前</i><span>看得出<b>能点</b>；按钮上写清<b>点了会怎样</b>（“提交作品”比“确定”清楚）；还不能点时，说明为什么。</span></li><li><i style="background:var(--pink)">那一刻</i><span>马上有<b>反应</b>：变色、转圈、“上传中…”，还要防止连点。</span></li><li><i style="background:var(--lime)">之后</i><span>告诉<b>结果</b>：成功了还是失败了，接下来做什么。</span></li></ul><p class="big disp">记住：点前说“会怎样”，点后说“怎样了”。</p></div></div></div></article>
+
+<article class="q" id="q13-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">怎样判断一个界面好不好用？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">这个报名页藏着 5 个问题。点一点，把它们找出来：</p>
+<div class="win"><div class="bar"><i></i><i></i><i></i>&nbsp;夏令营报名</div><div class="pgw mock" id="mock" style="min-height:200px"></div></div>
+<ul class="fl" id="fl"></ul>
+<div class="row" style="margin-top:12px"><span class="note" id="hsN">找到 0 / 5</span><button class="btn mnt" id="fix" hidden>修好它</button></div>
+</div>
+<div class="kid"><p class="think">想一想：你觉得“好用”的 App，是怎样的？</p>
+<button class="btn lem rv" data-rev="a6">揭晓答案</button>
+<div class="ansb" id="a6" hidden><p>用这五句话给界面做体检：</p><ul class="steps"><li><i style="background:var(--lemon)">看得清</i><span>字够大，颜色对比够强</span></li><li><i style="background:var(--sky)">找得到</i><span>重要按钮显眼，图标配文字</span></li><li><i style="background:var(--pink)">点得准</i><span>按钮够大，不挤在一起</span></li><li><i style="background:var(--lime)">有反馈</i><span>点了马上有反应和结果</span></li><li><i style="background:var(--violet)">能后悔</i><span>删除前会确认，能撤销</span></li></ul><p>最好的办法：请一位<b>没用过的同学</b>来试，<b>你只看不说</b>。他卡在哪里，哪里就要改。</p><p class="big disp">记住：好不好用，让用户来试。</p></div></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--sky)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../12/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../14/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'什么是前端'],[15,'HTML 和 CSS'],[15,'手机变样'],0,[10,'UI 和 UX'],[15,'点击反馈'],[15,'好不好用']],'q13-');
+
+const reveal=id=>{const a=$('#'+id);if(!a)return;a.hidden=false;const b=$(`[data-rev="${id}"]`);if(b)b.hidden=true};
+$$('[data-rev]').forEach(b=>b.onclick=()=>reveal(b.dataset.rev));
+
+/* 13-1 前端 */
+const FE=['这是标题栏，告诉你在哪家店——前端。','这是商品图片——前端。','这是文字和价格——前端。','这是按钮，你能用手点——前端。点下去以后，订单去哪了？点右边的蓝按钮看看。'];
+$$('[data-fe]').forEach(b=>b.onclick=()=>{$$('[data-fe]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#feSay').textContent=FE[+b.dataset.fe]});
+$('#feBack').onclick=()=>{const bk=$('#back');bk.hidden=!bk.hidden;$('#feBack').textContent=bk.hidden?'屏幕后面还有什么？':'收起屏幕后面';if(!bk.hidden)$('#feSay').textContent='屏幕后面：服务器收下订单，存进数据库。这些用户看不见，叫后端。'};
+
+/* 13-2 HTML/CSS */
+$$('[data-hc]').forEach(b=>b.onclick=()=>{const css=b.dataset.hc==='1';$$('[data-hc]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#pg').className='pg '+(css?'css':'raw');$('#cC').hidden=!css});
+
+/* 13-3 响应式 */
+let dv='pc';
+const DVS={ph:'手机（窄）：卡片一张一张上下叠，菜单收进了“☰”。',tb:'平板（中等）：一排放两张卡片。',pc:'电脑（宽）：一排放三张卡片，菜单全摆出来。'};
+function dev(){$('#dev').className='dev '+dv;$$('[data-dv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.dv===dv));const on=$('#rOn').checked;$('#rp').classList.toggle('fixed',!on);
+ $('#dvSay').textContent=on?DVS[dv]:(dv==='pc'?'关掉响应式：电脑上看着还行……再换到手机试试！':'关掉响应式：页面还是按电脑的宽度排，挤出屏幕了，只能左右拖着看！')}
+$$('[data-dv]').forEach(b=>b.onclick=()=>{dv=b.dataset.dv;dev()});$('#rOn').onchange=dev;
+
+/* 13-4 UI or UX */
+const SO=[['按钮用什么颜色？','i','颜色是“长什么样”。'],['第一次来的人，能不能 1 分钟内找到“报名”？','x','找不找得到，是“用起来”的感受。'],['标题用多大的字？','i','字号是外观。'],['填错了，会不会告诉我错在哪？','x','出错时帮不帮你，是体验。'],['图片和文字怎样排列才整齐？','i','排版是外观。'],['买一样东西要点 8 步，能不能减到 3 步？','x','步骤多不多，是体验。'],['图标画成圆的还是方的？','i','图标样子是外观。'],['用完以后，用户觉得轻松还是心烦？','x','感觉，正是 UX 的“E”（体验）。']];
+let sRight=0,sDone=0;
+$('#sorts').innerHTML=SO.map((s,k)=>`<div class="so" data-so="${k}"><span>${s[0]}</span><div class="row"><button class="btn sm" data-k="i">UI</button><button class="btn sm" data-k="x">UX</button></div><small hidden></small></div>`).join('');
+$$('#sorts .so').forEach(el=>{const s=SO[+el.dataset.so];$$('.btn',el).forEach(b=>b.onclick=()=>{const ok=b.dataset.k===s[1];$$('.btn',el).forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');
+ el.classList.add(ok?'y':'n');const sm=$('small',el);sm.hidden=false;sm.textContent=(ok?'对！':'是 '+(s[1]==='i'?'UI':'UX')+'。')+s[2];if(ok)sRight++;sDone++;
+ $('#soSay').textContent=`已经分好 ${sDone} / ${SO.length} 题，对了 ${sRight} 题。`+(sDone===SO.length?' 全部分完！':'');if(sDone===SO.length)reveal('a4')})});
+
+/* 13-5 点击反馈 */
+let fm=0,bad=0,busy=false,tok=0;const fb=$('#fBtn'),st=n=>['st0','st1','st2'].forEach((id,k)=>$('#'+id).classList.toggle('on',k===n));
+function fset(){tok++;busy=false;bad=0;fb.className='sbtn '+(fm?'good':'bad');fb.innerHTML=fm?'提交作品':'确定';$('#fMsg').textContent='';$('#fMsg').className='msg';st(-1);
+ $$('[data-fm]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.fm===fm));fcheck();$('#fSay').textContent=fm?'版本 B：先看看按钮在你写名字之前和之后有什么不同，再点它。':'版本 A：写个名字，点几下按钮试试。'}
+function fcheck(){if(!fm){fb.disabled=false;$('#fHint').textContent='';return}if(busy)return;const ok=$('#fName').value.trim().length>0;fb.disabled=!ok;fb.innerHTML='提交作品';$('#fMsg').textContent='';$('#fHint').textContent=ok?'点了会把作品交给老师。':'先写作品名字，按钮才会亮起来。';if(fm)st(0)}
+$('#fName').oninput=fcheck;
+$$('[data-fm]').forEach(b=>b.onclick=()=>{fm=+b.dataset.fm;fset()});
+fb.onclick=()=>{if(!fm){bad++;$('#fSay').textContent=bad<3?`你点了 ${bad} 次……屏幕上什么都没变。到底交上去没有？`:`你点了 ${bad} 次！其实每点一次都交了一份，老师收到 ${bad} 份一样的作品。用户完全不知道发生了什么。`;return}
+ if(busy)return;busy=true;fb.disabled=true;fb.innerHTML='<span class="spin"></span>上传中…';$('#fHint').textContent='';st(1);$('#fSay').textContent='点的那一刻：按钮马上变了，转圈圈告诉你“正在交”，而且现在点不了第二次。';
+ const t0=tok;setTimeout(()=>{if(t0!==tok)return;busy=false;st(2);const err=$('#fErr').checked;const m=$('#fMsg');
+  if(err){m.className='msg err';m.textContent='✗ 网络断了，没交上去。别担心，你写的还在，连好网再点一次。';fb.disabled=false;fb.innerHTML='重新提交';$('#fSay').textContent='点之后：失败了也要说清楚——哪里出错、东西还在不在、接下来怎么办。'}
+  else{m.className='msg ok';m.textContent=`✓ 「${$('#fName').value.trim()}」交好啦！老师明天之前会看。`;fb.innerHTML='已提交 ✓';$('#fSay').textContent='点之后：告诉结果，还告诉接下来会发生什么。';reveal('a5')}},calm?300:1600)};
+fset();
+
+/* 13-6 好不好用体检 */
+const HS=[['看得清','字又小又浅，几乎看不见：截止日期和名额都读不出来。'],['找得到','三个图标没有文字，猜不出哪个是“报名”。'],['点得准','关闭按钮只有米粒那么大，手指很难点中。'],['有反馈','点“提交”以后，什么提示都没有。'],['能后悔','“清空”一点就全没了，不确认，也不能撤销。']];
+const found=new Set();let fixed=false;
+function mock(){const m=$('#mock');if(fixed){m.className='pgw mock good6';m.innerHTML=`<div class="ic2"><span>首页</span><span>报名</span><span>我的</span></div><p class="big2" style="margin:12px 0">报名截止：7 月 1 日 · 名额 30 人</p><div class="row"><button class="btn sm hot" id="mk1">提交报名</button><button class="btn sm" id="mk2">清空</button><button class="btn sm" id="mk3">✕ 关闭</button></div><p class="msg" id="mkMsg"></p>`;
+  $('#mk1').onclick=()=>{$('#mkMsg').className='msg ok';$('#mkMsg').textContent='✓ 报名成功！确认短信会发到家长手机上。'};$('#mk2').onclick=()=>{$('#mkMsg').className='msg';$('#mkMsg').textContent='真的要清空吗？已经填的内容会消失。（可以点“撤销”找回）'};$('#mk3').onclick=()=>{$('#mkMsg').className='msg';$('#mkMsg').textContent='按钮够大，一下就点中了。'};return}
+ m.className='pgw mock bad6';m.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><button class="hs ic" data-h="1"><span>◇</span><span>○</span><span>△</span></button><button class="hs x" data-h="2">x</button></div>
+<button class="hs tiny" data-h="0" style="display:block;margin:18px 0">报名截止：7 月 1 日 · 名额 30 人 · 请家长陪同填写</button>
+<div style="display:flex;gap:2px"><button class="hs b" data-h="3">提交</button><button class="hs b" data-h="4">清空</button></div>`;
+ $$('.hs',m).forEach(b=>{const k=+b.dataset.h;if(found.has(k)){b.classList.add('found');b.dataset.n=[...found].indexOf(k)+1}b.onclick=()=>{if(found.has(k))return;found.add(k);list();mock()}})}
+function list(){$('#fl').innerHTML=[...found].map((k,i)=>`<li><i>${i+1} ${HS[k][0]}</i>${HS[k][1]}</li>`).join('');$('#hsN').textContent=`找到 ${found.size} / 5`;if(found.size===5){$('#fix').hidden=false;reveal('a6')}}
+$('#fix').onclick=()=>{fixed=!fixed;$('#fix').textContent=fixed?'看回原来的':'修好它';mock()};
+mock();
+
+/* 游戏 · 界面体检医生 */
+quiz($('#game'),{title:'游戏 · 界面体检医生',sub:'每张病例卡里，界面都生了一种“病”。它违反了哪一条？',ask:'这个界面的毛病是……',
+opts:[{k:'q',t:'看得清',c:'#ffd21f'},{k:'z',t:'找得到',c:'#38bdff'},{k:'d',t:'点得准',c:'#ff8fd0'},{k:'f',t:'有反馈',c:'#9be22d'},{k:'h',t:'能后悔',c:'#c4a3ff'}],
+badge:['医生还要多实习！回去看看第 6 题的五句体检口诀。','靠谱的小医生！个别病例再想一想。','金牌体检医生！什么界面毛病都逃不过你的眼睛！'],
+cards:[{q:'浅灰色的小字印在浅黄色背景上，要眯着眼才看得见。',a:'q',why:'颜色对比太弱、字太小，看不清。'},
+{q:'手机上的“购买”按钮只有米粒那么大。',a:'d',why:'按钮太小，手指点不准。'},
+{q:'点了“发送”，屏幕没有任何变化，小明又连点了 5 次。',a:'f',why:'点了没反应，用户只好乱点。'},
+{q:'不小心删掉一张照片，没有“撤销”，也没有回收站。',a:'h',why:'误操作以后没法后悔。'},
+{q:'首页摆着 20 个一样大的按钮，怎么也找不到“登录”。',a:'z',why:'重要的按钮不显眼，找不到。'},
+{q:'游戏的“设置”藏在三层菜单里，图标还是一个看不懂的小方块。',a:'z',why:'藏太深、图标没文字，找不到。'},
+{q:'上传视频时一直白屏，不知道是在上传还是卡住了。',a:'f',why:'要有进度条或“上传中”，告诉用户正在发生什么。'},
+{q:'音量“加”和“减”两个按钮紧紧挨着，一按就按错。',a:'d',why:'按钮挤在一起，容易点错，要留出空隙。'},
+{q:'填了长长的表格，手一滑按了返回，全没了，也没有提醒。',a:'h',why:'离开前应该提醒，或者帮你保存草稿。'},
+{q:'晚上打开一个 App，雪白的屏幕上全是很细很淡的小字。',a:'q',why:'字太细太淡，看不清，还刺眼。'}]});
+}
+</script>
+</body></html>

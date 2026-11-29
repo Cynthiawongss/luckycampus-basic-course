@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 10 课 · 认识多模态 AIGC 生图 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 10 课：AI 小画室。生成图都由 pic() 用简单形状画出来 */
+.stage{display:grid;place-items:center;min-height:262px;background:#fff;border-radius:22px;padding:10px;box-shadow:inset 0 0 0 3px #ece8ff}
+.gen{display:block;max-width:100%;height:auto;border-radius:14px;outline:4px solid #1f1640;outline-offset:-2px;background:#fff}
+.ph{display:grid;place-items:center;width:100%;min-height:236px;border:4px dashed #cfc6ee;border-radius:18px;color:var(--soft);font-weight:900;text-align:center;padding:12px;font-size:16px}
+.ph.sm{min-height:120px;font-size:30px}
+.pk2{display:grid;gap:6px;margin-bottom:10px}
+.pk2>span{font-weight:900;font-size:15px}
+.btn.sm{min-height:40px;padding:5px 14px;font-size:15px}
+.prompt2{border-radius:18px;padding:11px 15px;background:var(--lemon);color:var(--dk);font-weight:800;font-size:17px;margin:4px 0 12px}
+.prompt2 u{text-decoration:none;background:#fff;border-radius:999px;padding:0 9px}
+.ansb{margin-top:10px}
+.ansb[hidden]{display:none}
+.think{font-weight:800;color:var(--soft)}
+.rv{margin-top:12px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto 64px auto minmax(0,1fr);align-items:center;gap:8px;margin-top:12px}
+.io{background:#fff;border-radius:20px;padding:10px;min-height:150px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;box-shadow:4px 4px 0 var(--q)}
+.io small{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
+.arr{font-size:26px;font-weight:900;color:var(--dk)}
+.aiw svg{width:64px;height:74px;display:block}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.md{border-radius:999px;padding:5px 14px;font-weight:900;font-size:15px;color:var(--dk)}
+.say2{margin-top:10px;border-radius:18px;padding:11px 15px;background:#fff;font-weight:800;min-height:50px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.th{background:#fff;border-radius:16px;padding:6px;text-align:center;font-size:13px;font-weight:800;color:var(--soft)}
+.th .gen{margin:0 auto 4px;outline-width:3px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ba h3{font-size:16px;margin-bottom:6px}
+.ba .stage{min-height:180px}
+.ba .ph{min-height:150px}
+.sw{display:flex;gap:10px;align-items:center;font-weight:900;margin-top:10px;cursor:pointer}
+.sw input{width:24px;height:24px;accent-color:var(--violet)}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.gl h3{font-size:19px;margin-bottom:8px}
+.cmp{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.cmp li{border-radius:14px;padding:6px 12px;font-weight:800;background:#ffe1ec}
+.cmp li.y{background:var(--lime)}
+@media(max-width:720px){.flow{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg);justify-self:center}.aiw{justify-self:center}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.ba,.gl{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../09/"><b>‹</b>第 09 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../11/"><b>›</b>第 11 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-10" style="--c:var(--violet)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 10 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">用一句话，请 AI 画一幅画</h1>
+<p class="lead">AI 不光会读字、写字，还能看图、画图。今天我们学会把脑子里的画面说清楚：画谁、在哪、离多远、什么形状的画框，再学会只改画里的那一处。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="粉色的小聊拿着画笔，画架上是一只橙色小猫坐在海边">
+<rect width="500" height="400" fill="#b28cff"/>
+<circle cx="440" cy="60" r="70" fill="#ffd93b" opacity=".35"/>
+<rect x="0" y="342" width="500" height="58" fill="#ff7cbd" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="6" stroke-linecap="round"><line x1="270" y1="270" x2="240" y2="350"/><line x1="410" y1="270" x2="440" y2="350"/><line x1="340" y1="270" x2="340" y2="346"/></g>
+<rect x="206" y="58" width="268" height="218" rx="14" fill="#fff" stroke="#1f1640" stroke-width="4"/>
+<rect x="220" y="72" width="240" height="190" rx="6" fill="#7fd8ff" stroke="#1f1640" stroke-width="3"/>
+<circle cx="420" cy="108" r="20" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/>
+<rect x="221" y="176" width="238" height="34" fill="#2f6bff" stroke="#1f1640" stroke-width="3"/>
+<line x1="230" y1="190" x2="450" y2="190" stroke="#fff" stroke-width="4" stroke-dasharray="14 18" stroke-linecap="round"/>
+<rect x="221" y="208" width="238" height="53" fill="#ffd98a" stroke="#1f1640" stroke-width="3"/>
+<g stroke="#1f1640" stroke-width="3" stroke-linejoin="round"><path d="M352 236 C382 232 386 206 376 196 C372 193 368 196 370 200 C378 212 372 228 348 230 Z" fill="#ff9a3c"/><ellipse cx="330" cy="226" rx="24" ry="19" fill="#ff9a3c"/><path d="M312 176 L314 156 L326 168 Z M348 176 L346 156 L334 168 Z" fill="#ff9a3c"/><circle cx="330" cy="188" r="20" fill="#ff9a3c"/></g>
+<circle cx="323" cy="186" r="3" fill="#1f1640"/><circle cx="337" cy="186" r="3" fill="#1f1640"/>
+<path d="M326 195 Q330 199 334 195" stroke="#1f1640" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g><rect x="14" y="26" width="212" height="88" rx="24" fill="#fff" stroke="#1f1640" stroke-width="4"/><path d="M90 112 L100 138 L114 112" fill="#fff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/><rect x="86" y="108" width="32" height="8" fill="#fff"/>
+<text x="120" y="64" text-anchor="middle" font-size="21" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">一只橙色小猫</text><text x="120" y="94" text-anchor="middle" font-size="21" font-weight="900" fill="#e0007f" font-family="PingFang SC,sans-serif">坐在海边</text></g>
+<use href="#bChat" x="24" y="150" width="160" height="190"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linecap="round"><line x1="160" y1="262" x2="214" y2="214"/></g><circle cx="218" cy="210" r="8" fill="#ff3ea5" stroke="#1f1640" stroke-width="3"/>
+<g stroke="#1f1640" stroke-width="3"><ellipse cx="420" cy="368" rx="54" ry="20" fill="#fff"/><circle cx="398" cy="364" r="6" fill="#ff3ea5"/><circle cx="418" cy="360" r="6" fill="#2f6bff"/><circle cx="438" cy="364" r="6" fill="#9be22d"/><circle cx="452" cy="374" r="5" fill="#ffd21f"/></g>
+<g fill="#ffd93b" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"><path d="M480 170 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 z"/><path d="M190 30 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+<article class="q" id="q10-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">什么叫“多模态”？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="modes"><span class="md" style="background:var(--lemon)">文字</span><span class="md" style="background:#ff9ad5">图片</span><span class="md" style="background:var(--sky)">声音</span><span class="md" style="background:var(--lime)">视频</span></div>
+<p style="font-weight:800">选一种玩法，看看 AI 收到什么、交出什么：</p>
+<div class="row" style="margin-top:8px" id="mmBtns"><button class="btn sm" data-mm="0">文字 → 图片</button><button class="btn sm" data-mm="1">图片 → 文字</button><button class="btn sm" data-mm="2">图片 + 文字 → 新图片</button></div>
+<div class="flow"><div class="io" id="mmIn"><span class="note">输入</span></div><span class="arr">→</span><div class="aiw"><svg><use href="#bAgent"/></svg></div><span class="arr">→</span><div class="io" id="mmOut"><span class="note">输出</span></div></div>
+</div>
+<div class="kid"><p class="think">想一想：你和朋友交流，除了打字，还能用什么？</p>
+<button class="btn lem rv" data-rev="a1">揭晓答案</button>
+<div class="ansb" id="a1" hidden><p><b>模态</b>就是信息的样子：文字、图片、声音、视频都是不同的模态。</p><p>只懂文字的 AI 是“单模态”。能看懂图片、听懂声音、还能画出图片的 AI，就是<b>多模态 AI</b>。</p><p><b>AIGC</b> 的意思是“AI 生成的内容”。今天只玩其中一种：<b>AI 生图</b>。</p><p class="big disp">记住：多模态 = 不止一种样子。</p></div></div></div></article>
+
+<article class="q" id="q10-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">提示词里的主体和场景怎么说？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="pk2"><span>主体：画谁？</span><div class="row" id="bS"></div></div>
+<div class="pk2"><span>细节：什么颜色？戴帽子吗？</span><div class="row" id="bC"></div></div>
+<div class="pk2"><span>场景：在哪里？</span><div class="row" id="bB"></div></div>
+<div class="prompt2" id="bP"></div>
+<div class="stage" id="bOut"></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="bGo">生成</button><span class="note">每改一处，都要重新生成</span></div>
+</div>
+<div class="kid"><p class="think">想一想：只说“画一只猫”，AI 知道猫是什么颜色、在哪里吗？</p>
+<button class="btn lem rv" data-rev="a2">揭晓答案</button>
+<div class="ansb" id="a2" hidden><p><b>主体</b>：画面里最重要的“谁”或“什么”。</p><p><b>场景</b>：它在哪里，周围有什么。</p><p>再加上<b>细节</b>（颜色、衣服、动作、表情），AI 就更懂你。好用的顺序：<b>谁 + 什么样 + 在哪里</b>。</p><p class="big disp">记住：先说“谁”，再说“在哪”。</p></div></div></div></article>
+
+<article class="q" id="q10-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">镜头远近和画幅改变什么？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="pk2"><span>镜头远近</span><div class="row" id="sD"></div></div>
+<div class="pk2"><span>画幅（画框的形状）</span><div class="row" id="sR"></div></div>
+<div class="stage" id="sOut"></div>
+<div class="say2" id="sSay">同一只小猫、同一片森林。点上面的按钮，看看画面怎么变。</div>
+</div>
+<div class="kid"><p class="think">想一想：拍全班合影和拍大头贴，相机离你一样远吗？</p>
+<button class="btn lem rv" data-rev="a3">揭晓答案</button>
+<div class="ansb" id="a3" hidden><p><b>远景</b>：主体小小的，看清它在哪儿。<b>中景</b>：看清全身和动作。<b>特写</b>：只看脸，看清表情，但看不到环境了。</p><p><b>画幅</b>是画框的形状：方形 1:1 适合头像，横幅 16:9 适合电脑屏幕和风景，竖幅 9:16 适合手机壁纸。</p><p class="big disp">记住：镜头管“看多少”，画幅管“框多宽”。</p></div></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q10-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">参考图可以告诉 AI 什么？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="ba"><div><h3 class="disp">参考图（我自己画的）</h3><div class="stage" id="rRef"></div></div><div><h3 class="disp">AI 画出来的</h3><div class="stage" id="rOut"></div></div></div>
+<div class="prompt2" id="rP" style="margin-top:12px"></div>
+<div class="pk2"><span>这张参考图，借它的什么？（可以多选）</span><div class="row" id="rT"></div></div>
+<div class="row"><button class="btn hot" id="rGo">生成</button></div>
+</div>
+<div class="kid"><p class="think">想一想：有些颜色和样子很难用文字讲清楚，怎么告诉 AI？</p>
+<button class="btn lem rv" data-rev="a4">揭晓答案</button>
+<div class="ansb" id="a4" hidden><p>参考图就是“给 AI 看一眼”。它能告诉 AI：<b>颜色</b>、<b>构图</b>（东西放在哪）、<b>角色长相</b>、<b>画风</b>。</p><p>但 AI 不知道你想借哪一样，所以要<b>用文字说清楚借什么</b>。</p><p>安全提醒：用<b>自己画的、自己拍的</b>，或允许使用的图。不上传带真实人脸、名字、校服的照片。</p><p class="big disp">记住：参考图要说清“借它的什么”。</p></div></div></div></article>
+
+<article class="q" id="q10-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">为什么同一句话会画出不同结果？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="prompt2">提示词（一个字都不改）：<u>一只小猫在海边</u></div>
+<div class="row"><button class="btn hot" id="vGo">生成一张</button><button class="btn" id="vClr">清空</button></div>
+<label class="sw"><input type="checkbox" id="vLock">固定种子（每次用同一个起点）</label>
+<div class="thumbs" id="vTh"></div>
+</div>
+<div class="kid"><p class="think">想一想：同一句话按两次“生成”，会得到一模一样的图吗？先猜，再按 4 次试试。</p>
+<button class="btn lem rv" data-rev="a5">揭晓答案</button>
+<div class="ansb" id="a5" hidden><p>AI 画画，是从一团<b>随机的雪花点（噪点）</b>开始，一点一点把它“擦”成画。每次起点不一样，画出来就不一样。这个起点的编号叫<b>种子</b>。</p><p>还有，提示词<b>没说到的地方</b>（颜色、位置、朝向），AI 每次都会自己猜。</p><p>想要更稳：把重要的写清楚；有的工具还能固定种子。</p><p class="big disp">记住：没说清的，AI 每次重新猜。</p></div></div></div></article>
+
+<article class="q" id="q10-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">怎样描述要改的那一处？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="ba"><div><h3 class="disp">原来的图</h3><div class="stage" id="eA"></div></div><div><h3 class="disp">改过以后</h3><div class="stage" id="eB"></div></div></div>
+<p style="font-weight:800;margin:12px 0 8px">我只想把帽子改成蓝色。选一句话发给 AI：</p>
+<div class="hl" id="eBtns"></div>
+<div class="say2" id="eSay">选一句试试，多试几次看看。</div>
+</div>
+<div class="kid"><p class="think">想一想：你只想换帽子颜色，AI 却把整张画都改了。问题出在哪？</p>
+<button class="btn lem rv" data-rev="a6">揭晓答案</button>
+<div class="ansb" id="a6" hidden><p>改图要说清三件事：</p><ul class="steps"><li><i style="background:var(--pink)">改哪</i>小猫的帽子</li><li><i style="background:var(--lemon)">改成啥</i>蓝色</li><li><i style="background:var(--lime)">别动啥</i>其他都不变</li></ul><p>“好看一点”太模糊，AI 只好自己猜，可能整张重画。</p><p class="big disp">记住：说清改哪、改成啥、别动啥。</p></div></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--orange)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../09/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../11/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,B}=LC;
+timeline($('[data-tl]'),[[10,'多模态'],[15,'主体和场景'],[15,'镜头和画幅'],0,[10,'参考图'],[15,'同句不同图'],[15,'只改一处']],'q10-');
+
+/* 揭晓答案 */
+const reveal=id=>{const a=$('#'+id);if(!a)return;a.hidden=false;const b=$(`[data-rev="${id}"]`);if(b)b.hidden=true};
+$$('[data-rev]').forEach(b=>b.onclick=()=>reveal(b.dataset.rev));
+
+/* ===== 生图小画家：用简单形状画一张“AI 生成的图” ===== */
+const SUB=[['小猫','#ff9a3c','只'],['机器人','#5c76ff','个'],['恐龙','#35e0a1','只'],['小兔','#fff7fb','只']];
+const SCN=['海边','太空','森林','雪山'];
+const SHOT=['远景','中景','特写'],RAT=[['方形 1:1',1,1],['横幅 16:9',16,9],['竖幅 9:16',9,16]];
+const HX=[200,200,226,200],HY=[210,206,204,212],HT=[184,186,192,186];
+const PAL=['#ff9a3c','#ff7cbd','#5c76ff','#35e0a1','#ffd21f','#b28cff','#ffffff','#8a5a3c'];
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=n=>Math.floor(Math.random()*n);
+
+function scene(b,w,sky,g){const K=`stroke="#1f1640" stroke-width="${w}" stroke-linejoin="round"`;let s='';
+ const cloud=(x,y)=>`<g fill="#fff"><ellipse cx="${x}" cy="${y}" rx="34" ry="14"/><ellipse cx="${x+14}" cy="${y-10}" rx="20" ry="14"/></g>`;
+ if(b===0){s=`<rect x="-600" y="-500" width="1600" height="1400" fill="${sky||'#7fd8ff'}"/><circle cx="${120+g()*220}" cy="${40+g()*70}" r="28" fill="#ffd21f" ${K}/>`;
+  for(let i=0;i<6;i++)s+=cloud(-460+i*240+g()*80,20+g()*120);
+  s+=`<rect x="-600" y="222" width="1600" height="70" fill="#2f6bff" ${K}/><line x1="-600" y1="246" x2="1000" y2="246" stroke="#fff" stroke-width="${w*1.4}" stroke-dasharray="${w*7} ${w*9}" stroke-linecap="round"/><rect x="-600" y="280" width="1600" height="600" fill="#ffd98a" ${K}/>`;
+  s+=`<path d="M${300+g()*60} 306 l4 9 l10 1 l-8 6 l3 10 l-9 -5 l-9 5 l3 -10 l-8 -6 l10 -1 z" fill="#ff7cbd" ${K}/>`}
+ else if(b===1){s=`<rect x="-600" y="-500" width="1600" height="1400" fill="${sky||'#241a5c'}"/>`;
+  for(let i=0;i<90;i++)s+=`<circle cx="${-600+g()*1600}" cy="${-500+g()*770}" r="${(.6+g()*1.2)*Math.max(w,1)}" fill="#fff"/>`;
+  const px=40+g()*80,py=60+g()*50;s+=`<circle cx="${px}" cy="${py}" r="34" fill="#ff7a1a" ${K}/><ellipse cx="${px}" cy="${py}" rx="58" ry="12" fill="none" ${K}/><circle cx="${330+g()*60}" cy="${70+g()*40}" r="14" fill="#9be22d" ${K}/>`;
+  s+=`<rect x="-600" y="280" width="1600" height="600" fill="#c9c2e0" ${K}/>`;for(let i=0;i<7;i++)s+=`<ellipse cx="${-420+i*190+g()*60}" cy="${300+g()*40}" rx="22" ry="7" fill="#a59cc7" ${K}/>`}
+ else if(b===2){s=`<rect x="-600" y="-500" width="1600" height="1400" fill="${sky||'#c8f3ff'}"/>`;for(let i=0;i<3;i++)s+=cloud(-300+i*380+g()*80,40+g()*60);
+  [-420,-300,-170,-50,70,330,450,580,700,820].forEach((x,i)=>{const h=120+g()*50,c=i%2?'#2fb85a':'#7ccf2a';s+=`<rect x="${x-7}" y="${270-24}" width="14" height="34" fill="#8a5a3c" ${K}/><path d="M${x} ${270-h} L${x+40} ${250} L${x-40} ${250} Z" fill="${c}" ${K}/>`});
+  s+=`<rect x="-600" y="280" width="1600" height="600" fill="#9be22d" ${K}/>`;for(let i=0;i<8;i++)s+=`<circle cx="${-400+i*170+g()*60}" cy="${300+g()*50}" r="5" fill="#ff7cbd" ${K}/>`}
+ else{s=`<rect x="-600" y="-500" width="1600" height="1400" fill="${sky||'#cfe8ff'}"/>`;
+  [[-260,30],[110,60],[480,20],[820,50]].forEach(([x,y])=>{s+=`<path d="M${x-230} 280 L${x} ${y} L${x+230} 280 Z" fill="#8aa0c8" ${K}/><path d="M${x-62} ${y+65} L${x} ${y} L${x+62} ${y+65} L${x+30} ${y+52} L${x} ${y+70} L${x-28} ${y+52} Z" fill="#fff" ${K}/>`});
+  s+=`<rect x="-600" y="280" width="1600" height="600" fill="#ffffff" ${K}/>`;for(let i=0;i<60;i++)s+=`<circle cx="${-600+g()*1600}" cy="${-300+g()*600}" r="${1.6*Math.max(w,1)}" fill="#fff" stroke="#9bb6e0" stroke-width="${w/3}"/>`}
+ return s}
+
+function subj(s,col,w,hat){const K=`stroke="#1f1640" stroke-width="${w}" stroke-linejoin="round"`,E='#1f1640';let g='';
+ if(s===0)g=`<path d="M226 268 C262 262 268 230 254 214 C250 210 244 214 246 218 C256 234 250 254 222 258 Z" fill="${col}" ${K}/><ellipse cx="200" cy="254" rx="32" ry="26" fill="${col}" ${K}/><ellipse cx="186" cy="278" rx="10" ry="5" fill="${col}" ${K}/><ellipse cx="214" cy="278" rx="10" ry="5" fill="${col}" ${K}/><path d="M178 198 L181 172 L198 186 Z M222 198 L219 172 L202 186 Z" fill="${col}" ${K}/><circle cx="200" cy="210" r="27" fill="${col}" ${K}/><circle cx="190" cy="207" r="3.5" fill="${E}"/><circle cx="210" cy="207" r="3.5" fill="${E}"/><path d="M197 215 h6 l-3 4 z" fill="#ff4fa3"/><path d="M194 221 Q200 226 206 221" fill="none" stroke="${E}" stroke-width="${w*.8}" stroke-linecap="round"/>`;
+ else if(s===1)g=`<rect x="182" y="266" width="13" height="14" rx="3" fill="#2c47e6" ${K}/><rect x="205" y="266" width="13" height="14" rx="3" fill="#2c47e6" ${K}/><rect x="156" y="236" width="12" height="26" rx="5" fill="#ffd93b" ${K}/><rect x="232" y="236" width="12" height="26" rx="5" fill="#ffd93b" ${K}/><rect x="168" y="228" width="64" height="42" rx="10" fill="${col}" ${K}/><rect x="186" y="238" width="28" height="14" rx="4" fill="#ffd93b" ${K}/><line x1="200" y1="186" x2="200" y2="172" ${K}/><circle cx="200" cy="170" r="5" fill="#ffd93b" ${K}/><rect x="172" y="186" width="56" height="40" rx="12" fill="${col}" ${K}/><rect x="180" y="194" width="40" height="24" rx="7" fill="${E}"/><rect x="186" y="200" width="8" height="8" rx="2" fill="#35e0a1"/><rect x="206" y="200" width="8" height="8" rx="2" fill="#35e0a1"/>`;
+ else if(s===2)g=`<path d="M168 250 L112 272 L172 270 Z" fill="${col}" ${K}/><rect x="174" y="262" width="13" height="18" rx="4" fill="${col}" ${K}/><rect x="202" y="262" width="13" height="18" rx="4" fill="${col}" ${K}/><path d="M172 232 l7 -12 l7 12 z M188 228 l7 -13 l7 13 z M204 230 l7 -12 l7 12 z" fill="#ffd93b" ${K}/><ellipse cx="195" cy="252" rx="38" ry="24" fill="${col}" ${K}/><path d="M210 240 L216 210 L236 210 L230 246 Z" fill="${col}" ${K}/><ellipse cx="228" cy="204" rx="22" ry="15" fill="${col}" ${K}/><circle cx="234" cy="200" r="3.5" fill="${E}"/><path d="M236 210 Q244 211 248 206" fill="none" stroke="${E}" stroke-width="${w*.8}" stroke-linecap="round"/>`;
+ else g=`<ellipse cx="190" cy="170" rx="8" ry="24" fill="${col}" ${K}/><ellipse cx="210" cy="170" rx="8" ry="24" fill="${col}" ${K}/><ellipse cx="190" cy="172" rx="3.5" ry="15" fill="#ff9fcd"/><ellipse cx="210" cy="172" rx="3.5" ry="15" fill="#ff9fcd"/><circle cx="228" cy="264" r="8" fill="#fff" ${K}/><ellipse cx="200" cy="256" rx="28" ry="24" fill="${col}" ${K}/><ellipse cx="188" cy="278" rx="10" ry="5" fill="${col}" ${K}/><ellipse cx="212" cy="278" rx="10" ry="5" fill="${col}" ${K}/><circle cx="200" cy="212" r="24" fill="${col}" ${K}/><circle cx="191" cy="209" r="3.5" fill="${E}"/><circle cx="209" cy="209" r="3.5" fill="${E}"/><circle cx="200" cy="217" r="3" fill="#ff4fa3"/><rect x="197" y="221" width="6" height="5" fill="#fff" stroke="${E}" stroke-width="${w*.6}"/>`;
+ if(hat){const x=HX[s],y=HT[s];g+=`<rect x="${x-13}" y="${y-20}" width="26" height="20" rx="4" fill="${hat}" ${K}/><rect x="${x-13}" y="${y-8}" width="26" height="5" fill="#fff"/><ellipse cx="${x}" cy="${y}" rx="22" ry="5" fill="${hat}" ${K}/>`}
+ return g}
+
+/* o: s 主体 b 场景 d 镜头 r 画幅 col 颜色 hat 帽子 sky 天空 x 左右 flip 朝向 seed 种子 */
+function pic(o,mw=300,mh=240){const s=o.s??0,b=o.b??0,d=o.d??1,r=o.r??0,x=o.x||0,flip=!!o.flip;
+ const H=[400,150,80][d],W=H*RAT[r][1]/RAT[r][2],w=H/100;
+ const hx=(flip?400-HX[s]:HX[s])+x,cx=d===2?hx:200,cy=[200,232,HY[s]-8][d];
+ const k=Math.min(mw/W,mh/H),g=mul(o.seed||1);
+ const tf=`translate(${x} 0)`+(flip?' translate(400 0) scale(-1 1)':'');
+ return `<svg class="gen" viewBox="${cx-W/2} ${cy-H/2} ${W} ${H}" width="${Math.round(W*k)}" height="${Math.round(H*k)}" role="img" aria-label="AI 生成的图：${SUB[s][0]}在${SCN[b]}，${SHOT[d]}，${RAT[r][0]}">${scene(b,w,o.sky,g)}<g transform="${tf}">${subj(s,o.col||SUB[s][1],w,o.hat)}</g></svg>`}
+const PH=t=>`<div class="ph">${t}</div>`;
+const btns=(el,list,cur,key,cls='btn sm')=>{el.innerHTML=list.map((t,k)=>`<button class="${cls}" aria-pressed="${k===cur}" data-${key}="${k}">${t}</button>`).join('')};
+
+/* 10-1 多模态 */
+const MM=[[`<div><small>文字</small>“一只橙色小猫坐在海边”</div>`,()=>`<div><small>图片</small>${pic({s:0,b:0,d:0},140,110)}</div>`,'文字进，图片出：这就是今天的主角——AI 生图。'],
+[()=>`<div><small>图片</small>${pic({s:2,b:3,d:1},140,110)}</div>`,`<div><small>文字</small>“一只绿色的小恐龙站在雪山前的雪地上。”</div>`,'图片进，文字出：AI 能“看懂”图片，再用话说出来。'],
+[()=>`<div><small>图片 + 文字</small>${pic({s:1,b:2,d:1},110,90)}<br>“给它戴一顶红帽子”</div>`,()=>`<div><small>新图片</small>${pic({s:1,b:2,d:1,hat:'#ff4d5e'},140,110)}</div>`,'两种一起进：AI 同时看图、读字，画出新图。']];
+$$('[data-mm]').forEach(b=>b.onclick=()=>{const m=MM[+b.dataset.mm],f=v=>typeof v==='function'?v():v;$$('[data-mm]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#mmIn').innerHTML=f(m[0]);$('#mmOut').innerHTML=f(m[1])+`<p class="note" style="margin-top:6px">${m[2]}</p>`});
+
+/* 10-2 主体和场景 */
+const COL=[['橙色','#ff9a3c'],['粉色','#ff7cbd'],['蓝色','#5c76ff'],['绿色','#35e0a1']];
+let bs=0,bc=0,bh=0,bb=0;
+function build(){btns($('#bS'),SUB.map(x=>x[0]),bs,'s');btns($('#bB'),SCN,bb,'b');
+ $('#bC').innerHTML=COL.map((c,k)=>`<button class="btn sm" aria-pressed="${k===bc}" data-c="${k}">${c[0]}</button>`).join('')+`<button class="btn sm" aria-pressed="${!!bh}" data-h="1">${bh?'戴红帽子 ✓':'戴红帽子'}</button>`;
+ $('#bP').innerHTML=`一${SUB[bs][2]}<u>${COL[bc][0]}</u>的<u>${SUB[bs][0]}</u>${bh?'，<u>戴着红帽子</u>':''}，在<u>${SCN[bb]}</u>`;
+ $('#bOut').innerHTML=PH('提示词改好了，点“生成”');
+ $$('#bS .btn').forEach(x=>x.onclick=()=>{bs=+x.dataset.s;build()});$$('#bB .btn').forEach(x=>x.onclick=()=>{bb=+x.dataset.b;build()});
+ $$('#bC [data-c]').forEach(x=>x.onclick=()=>{bc=+x.dataset.c;build()});$('#bC [data-h]').onclick=()=>{bh=!bh;build()}}
+build();
+$('#bGo').onclick=()=>{$('#bOut').innerHTML=pic({s:bs,b:bb,d:1,col:COL[bc][1],hat:bh?'#ff4d5e':''})};
+
+/* 10-3 镜头和画幅 */
+const SX=['远景：小猫变得小小的，森林全看见了——适合交代“在哪里”。','中景：看清小猫的全身和姿势——适合表现“在干什么”。','特写：只看到脸和帽子——表情最清楚，可是看不见森林了。'];
+const RX=['方形 1:1：头像、贴纸、表情包。','横幅 16:9：电脑屏幕、风景、视频封面。','竖幅 9:16：手机壁纸、竖版海报。'];
+let sd=1,sr=0;
+function shot(say){btns($('#sD'),SHOT,sd,'d');btns($('#sR'),RAT.map(x=>x[0]),sr,'r');$('#sOut').innerHTML=pic({s:0,b:2,d:sd,r:sr,hat:'#ff4d5e'});if(say)$('#sSay').textContent=say;
+ $$('#sD .btn').forEach(x=>x.onclick=()=>{sd=+x.dataset.d;shot(SX[sd])});$$('#sR .btn').forEach(x=>x.onclick=()=>{sr=+x.dataset.r;shot(RX[sr])})}
+shot();
+
+/* 10-4 参考图 */
+const REF={s:3,b:2,d:0,col:'#ff7cbd',sky:'#ffc2e2',x:-90};
+const TG=['借颜色','借构图（放在哪）','借角色长相'];const tg=new Set();
+$('#rRef').innerHTML=pic(REF,220,170);
+function refUI(){$('#rT').innerHTML=TG.map((t,k)=>`<button class="btn sm" aria-pressed="${tg.has(k)}" data-t="${k}">${t}</button>`).join('');
+ $('#rP').innerHTML='提示词：<u>画一个机器人在森林里</u>'+(tg.size?`，参考这张图，只借它的<u>${[...tg].sort().map(k=>['颜色','构图','角色长相'][k]).join('、')}</u>`:'，附上参考图（没说借什么）');
+ $('#rOut').innerHTML=PH('选好借什么，点“生成”');
+ $$('#rT .btn').forEach(b=>b.onclick=()=>{const k=+b.dataset.t;tg.has(k)?tg.delete(k):tg.add(k);refUI()})}
+refUI();
+$('#rGo').onclick=()=>{let o={s:1,b:2,d:0};if(!tg.size){o={s:ri(4),b:2,d:0,sky:['#ffc2e2',''][ri(2)],x:[-90,0,60][ri(3)]};
+ $('#rOut').innerHTML=pic(o,220,170)+'<p class="note" style="margin-top:6px">没说借什么，AI 只好乱猜：借了哪些，每次都不一样。</p>';return}
+ if(tg.has(0)){o.sky=REF.sky;o.col='#ff7cbd'}if(tg.has(1))o.x=REF.x;if(tg.has(2)){o.s=3;o.col='#ff7cbd'}
+ $('#rOut').innerHTML=pic(o,220,170)+'<p class="note" style="margin-top:6px">说清借什么，AI 就照着借。</p>'};
+
+/* 10-5 同句不同图 */
+let vn=0;
+function vEmpty(){vn=0;$('#vTh').innerHTML=[0,1,2,3].map(()=>`<div class="th"><div class="ph sm">?</div></div>`).join('')}vEmpty();
+$('#vGo').onclick=()=>{const seed=$('#vLock').checked?2026:1+ri(9999),g=mul(seed*7);
+ const o={s:0,b:0,d:g()<.5?0:1,seed,col:PAL[Math.floor(g()*PAL.length)],x:Math.round(g()*120-60),flip:g()<.5,hat:g()<.4?PAL[Math.floor(g()*5)]:''};
+ const th=$$('#vTh .th');th[vn%4].innerHTML=pic(o,150,120)+`种子 #${seed}`;vn++;if(vn>=4)reveal('a5')};
+$('#vClr').onclick=vEmpty;$('#vLock').onchange=vEmpty;
+
+/* 10-6 只改一处 */
+const BASE={s:0,b:2,d:1,col:'#ff9a3c',hat:'#ff4d5e'};
+$('#eA').innerHTML=pic(BASE,220,150);$('#eB').innerHTML=PH('还没改');
+const ED=[['把图改得好看一点',()=>({s:ri(4),b:ri(4),d:1,col:PAL[ri(PAL.length)],hat:['#ffd21f','#5c76ff','',''][ri(4)],x:ri(80)-40}),'太模糊！AI 不知道你想改哪，只好整张重画。'],
+['把帽子换个颜色',()=>({...BASE,hat:['#ffd21f','#9be22d','#b28cff','#5c76ff','#ffffff'][ri(5)]}),'改对了地方，可是没说换成什么颜色，AI 只好猜。'],
+['只把小猫的帽子改成蓝色，其他都不要变',()=>({...BASE,hat:'#5c76ff'}),'说清了改哪、改成啥、别动啥——一次就对！']];
+$('#eBtns').innerHTML=ED.map((e,k)=>`<button class="sn" data-e="${k}" aria-pressed="false">“${e[0]}”</button>`).join('');
+$$('#eBtns .sn').forEach(b=>b.onclick=()=>{const e=ED[+b.dataset.e],o=e[1]();$$('#eBtns .sn').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#eB').innerHTML=pic(o,220,150);const n=['s','b','col','hat','x'].filter(k=>(o[k]||0)!==(BASE[k]||0)).length;
+ $('#eSay').textContent=`变了 ${n} 处。${e[2]}`});
+
+/* ===== 游戏 · 订单小画师 ===== */
+const GR=5,DIM=[['主体',SUB.map(x=>x[0]),'s'],['场景',SCN,'b'],['镜头',SHOT,'d'],['画幅',RAT.map(x=>x[0]),'r']];
+let gi,gs,gt,gc,done;const G=$('#game');
+function gStart(){gi=0;gs=0;gNew()}
+function gNew(){gt={s:ri(4),b:ri(4),d:ri(3),r:ri(3)};gc={s:-1,b:-1,d:-1,r:-1};done=false;gDraw()}
+function head(){return `<div class="gh"><div><h2 class="disp">游戏 · 订单小画师</h2><p>顾客寄来一张样图。选对主体、场景、镜头和画幅，让 AI 画得一模一样！</p></div><div class="score"><span>第 ${Math.min(gi+1,GR)} / ${GR} 单</span><span>得分 ${gs}</span></div></div>`}
+function gDraw(){G.innerHTML=head()+`<div class="gb"><div class="gl"><div><h3 class="disp">顾客的样图</h3><div class="stage">${pic(gt,300,220)}</div>
+${DIM.map(([n,l,k])=>`<div class="pk2" style="margin-top:10px"><span>${n}</span><div class="row">${l.map((t,j)=>`<button class="btn sm" data-g="${k}" data-v="${j}" aria-pressed="${gc[k]===j}">${t}</button>`).join('')}</div></div>`).join('')}</div>
+<div><h3 class="disp">我生成的图</h3><div class="stage" id="gOut">${PH('四样都选好，再点“生成”')}</div><ul class="cmp" id="gCmp"></ul><p class="fb" id="gFb" role="status"></p>
+<div class="row" style="margin-top:10px"><button class="btn hot" id="gGo">生成</button><button class="btn mnt" id="gNx" hidden>下一单</button></div></div></div></div>`;
+ $$('[data-g]',G).forEach(b=>b.onclick=()=>{if(done)return;gc[b.dataset.g]=+b.dataset.v;$$(`[data-g="${b.dataset.g}"]`,G).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#gGo').onclick=gGen}
+function gGen(){if(done)return;if(Object.values(gc).some(v=>v<0)){const f=$('#gFb');f.className='fb on fn';f.textContent='还有没选的哦：主体、场景、镜头、画幅都要说清楚。';return}
+ done=true;$('#gOut').innerHTML=pic(gc,300,220);let n=0;
+ $('#gCmp').innerHTML=DIM.map(([nm,l,k])=>{const ok=gc[k]===gt[k];if(ok)n++;return `<li class="${ok?'y':''}">${ok?'✓':'✗'} ${nm}：${ok?l[gc[k]]:'样图是「'+l[gt[k]]+'」'}</li>`}).join('');
+ gs+=n;gi++;const f=$('#gFb');f.className='fb on '+(n===4?'fy':'fn');f.textContent=n===4?'一模一样！顾客给你五星好评！':`对了 ${n} / 4 样。看看红色的那几样，下次说得更准。`;
+ $('#gGo').hidden=true;const x=$('#gNx');x.hidden=false;x.textContent=gi>=GR?'看成绩':'下一单';x.onclick=gi>=GR?gEnd:gNew;x.focus();$('.score',G).innerHTML=`<span>第 ${gi} / ${GR} 单</span><span>得分 ${gs}</span>`}
+function gEnd(){const r=gs/(GR*4),st=r>=.9?3:r>=.6?2:1;
+ G.innerHTML=head()+`<div class="gb"><div class="end card"><div class="stars" aria-label="${st} 颗星">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p class="tx">${['回去看看第 2、3 题：主体、场景、镜头、画幅，一样一样对。','不错的小画师！再盯紧镜头和画幅就满分了。','金牌小画师！你把画面说得清清楚楚！'][st-1]}</p><p class="sub">对了 ${gs} / ${GR*4} 样</p><button class="btn hot" id="gAgain">再玩一次</button></div></div>`;
+ $('#gAgain').onclick=gStart}
+gStart();
+}
+</script>
+</body></html>

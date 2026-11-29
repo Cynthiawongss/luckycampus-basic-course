@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 17 课 · 服务器 / 数据库 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 17 课：网络餐厅。浏览器 = 顾客，服务器 = 服务员和厨房，数据库 = 仓库 */
+.scene{background:#fff;border-radius:22px;padding:6px;box-shadow:5px 5px 0 var(--sky)}
+.scene svg{display:block;width:100%;height:auto}
+.hid{opacity:0;transition:opacity .4s}
+.hid.on{opacity:1}
+.mis .btn{--b:#fff}
+.mis .btn[aria-pressed=true]{--b:var(--dk);color:#fff}
+.env{border-radius:22px;padding:14px 16px;background:#fff;border:3px solid var(--dk);position:relative;min-height:220px}
+.env h3{font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.env h3 i{display:inline-block;width:26px;height:18px;border-radius:4px;border:3px solid var(--dk);background:var(--e);position:relative}
+.env dl{margin:0;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.env dt{font-weight:900;color:var(--soft)}
+.env dd{margin:0;font:14px/1.6 ui-monospace,Menlo,monospace;background:var(--well);border-radius:10px;padding:2px 8px;word-break:break-all}
+.env .wait{color:var(--soft);font-weight:800;font-size:16px;margin-top:40px;text-align:center}
+.code{display:inline-block;font:900 20px ui-monospace,Menlo,monospace;border-radius:12px;padding:2px 12px;color:var(--dk)}
+.lane{position:relative;height:56px;margin:12px 0;border-radius:999px;background:repeating-linear-gradient(90deg,#e9e3ff 0 14px,transparent 14px 26px) center/100% 6px no-repeat}
+.lane .tip{position:absolute;top:50%;transform:translateY(-50%);font-weight:900;font-size:13px;color:var(--soft)}
+.lane .tip.l{left:0}.lane .tip.r{right:0}
+.flyer{position:absolute;top:6px;left:12%;width:58px;height:42px;transition:left .9s ease-in-out}
+.flyer svg{width:100%;height:100%}
+.brw{border-radius:20px;background:#fff;border:3px solid var(--dk);overflow:hidden;box-shadow:5px 5px 0 var(--violet)}
+.brw .bar2{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#efeaff;border-bottom:3px solid var(--dk)}
+.brw .bar2 i{width:12px;height:12px;border-radius:50%;background:var(--red)}.brw .bar2 i+i{background:var(--lemon)}.brw .bar2 i+i+i{background:var(--lime)}
+.brw .url{flex:1;background:#fff;border-radius:999px;padding:2px 12px;font:14px ui-monospace,Menlo,monospace;border:2px solid #d8d0f5}
+.brw .pg{padding:22px 16px;text-align:center;min-height:120px}
+.brw .pg b{display:block;font-size:30px;font-family:"ZCOOL KuaiLe",sans-serif;font-weight:400}
+.brw .pg span{color:var(--soft);font-weight:700}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.nt{border-radius:8px;padding:6px 8px;font-size:13px;font-weight:700;line-height:1.35;background:#fff6b8;box-shadow:2px 3px 0 #e3d36a;transition:transform .2s,background .2s}
+.nt:nth-child(3n){transform:rotate(-4deg);background:#ffd9ec;box-shadow:2px 3px 0 #f0a8cb}.nt:nth-child(3n+1){transform:rotate(3deg)}.nt:nth-child(4n){background:#d8f5ff;box-shadow:2px 3px 0 #9fd8ee}
+.nt.blur{filter:blur(1.6px)}
+.nt.look{outline:4px solid var(--blue);transform:scale(1.08)}
+.nt.got{outline:4px solid var(--lime)}
+.lib td,.lib th{transition:background .25s,box-shadow .25s}
+.lib thead th{background:var(--dk);color:#fff;border-radius:0}
+.lib thead th:first-child{border-radius:14px 0 0 14px}.lib thead th:last-child{border-radius:0 14px 14px 0}
+.lib tbody th{background:var(--lemon)}
+.lib th:first-child{width:4.5em}
+.lib.h-table{outline:6px solid var(--pink);outline-offset:4px;border-radius:14px}
+.lib .h-row th,.lib .h-row td{background:var(--pink)!important;color:var(--dk)}
+.lib .h-col{background:var(--sky)!important;color:var(--dk)}
+.lib .h-id{background:var(--lime)!important;color:var(--dk)}
+.lib tr.flash td,.lib tr.flash th{background:var(--lime)!important}
+.lib tr.gone td,.lib tr.gone th{background:#ffc2cf!important;text-decoration:line-through}
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ops .btn{padding:8px 6px}
+.fld{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.fld label{display:grid;gap:2px;font-weight:900;font-size:14px}
+.fld input{font:inherit;font-size:16px;border:3px solid #d8d0f5;border-radius:14px;padding:6px 10px;min-height:44px;background:#fff;color:var(--ink)}
+.fld input:focus{border-color:var(--blue);outline:none}
+.zone{font-weight:900}
+@media(max-width:720px){.notes{grid-template-columns:repeat(3,minmax(0,1fr))}.ops{grid-template-columns:repeat(2,minmax(0,1fr))}.fld{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../16/"><b>‹</b>第 16 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../18/"><b>›</b>第 18 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-17" style="--c:var(--sky)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 17 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">网上的餐厅：服务器和数据库</h1>
+<p class="lead">你每次打开网页，其实都在一家看不见的“网络餐厅”点菜：浏览器是顾客，服务器是服务员和厨房，数据库是放好所有食材的仓库。今天我们去后厨参观，看看菜是怎么端上来的。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="网络餐厅：小聊当顾客用电脑点菜，小码当服务员端着信封，右边是服务器厨房和数据库仓库">
+<rect width="500" height="400" fill="#38bdff"/>
+<circle cx="70" cy="64" r="34" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<rect x="0" y="318" width="500" height="82" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<rect x="300" y="70" width="180" height="250" rx="18" fill="#fff"/>
+<path d="M300 70 h180 v34 h-180 z" fill="#ff3ea5"/>
+<rect x="318" y="122" width="70" height="104" rx="10" fill="#1f1640"/>
+<rect x="404" y="210" width="60" height="96" rx="8" fill="#9be22d"/>
+</g>
+<text x="390" y="95" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="PingFang SC,sans-serif">服务器厨房</text>
+<g fill="#9be22d"><rect x="328" y="134" width="50" height="14" rx="4"/><rect x="328" y="160" width="50" height="14" rx="4"/><rect x="328" y="186" width="50" height="14" rx="4"/></g>
+<g fill="#ffd21f"><circle cx="368" cy="141" r="3"/><circle cx="368" cy="167" r="3"/><circle cx="368" cy="193" r="3"/></g>
+<g stroke="#1f1640" stroke-width="3" fill="#fff"><ellipse cx="434" cy="132" rx="28" ry="10"/><path d="M406 132 v52 a28 10 0 0 0 56 0 v-52" /><path d="M406 150 a28 10 0 0 0 56 0 M406 168 a28 10 0 0 0 56 0" fill="none"/></g>
+<text x="434" y="206" text-anchor="middle" font-size="15" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">数据库</text>
+<text x="434" y="262" text-anchor="middle" font-size="15" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">仓库</text>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<rect x="18" y="262" width="170" height="16" rx="6" fill="#ff7a1a"/>
+<rect x="88" y="278" width="14" height="44" fill="#ff7a1a"/>
+<rect x="104" y="204" width="80" height="54" rx="8" fill="#a46bff"/><rect x="96" y="256" width="96" height="10" rx="4" fill="#a46bff"/>
+</g>
+<use href="#bChat" x="10" y="150" width="100" height="118"/>
+<use href="#bCode" x="200" y="196" width="100" height="118"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round"><rect x="180" y="150" width="70" height="46" rx="6" fill="#fff"/><path d="M180 150 l35 26 l35 -26" fill="none"/></g>
+<g fill="#fff" stroke="#1f1640" stroke-width="4"><rect x="120" y="60" width="150" height="56" rx="20"/></g>
+<path d="M160 114 l-8 22 l24 -22" fill="#fff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/><rect x="154" y="108" width="26" height="9" fill="#fff"/>
+<text x="195" y="96" text-anchor="middle" font-size="22" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">我要今日菜单！</text>
+<g fill="#ff3ea5" stroke="#1f1640" stroke-width="3"><circle cx="286" cy="40" r="9"/><rect x="226" y="20" width="16" height="16" rx="3" transform="rotate(18 234 28)"/><path d="M470 30 l9 -16 l9 16z"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q17-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">服务器是什么，谁在发请求？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="scene"><svg viewBox="0 0 520 290" role="img" aria-label="左边三台设备，右边一台服务器，中间是连线">
+<g stroke="#c9bff0" stroke-width="5" stroke-dasharray="10 9" fill="none"><path d="M110 55 L380 145"/><path d="M110 145 L380 145"/><path d="M110 235 L380 145"/></g>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<rect x="48" y="18" width="44" height="74" rx="10" fill="#ff3ea5"/><rect x="55" y="28" width="30" height="48" rx="4" fill="#fff"/>
+<rect x="30" y="118" width="78" height="50" rx="6" fill="#2f6bff"/><rect x="38" y="125" width="62" height="36" rx="3" fill="#fff"/><rect x="20" y="168" width="98" height="10" rx="4" fill="#2f6bff"/>
+<rect x="30" y="206" width="76" height="56" rx="10" fill="#ff7a1a"/><rect x="38" y="214" width="60" height="40" rx="4" fill="#fff"/>
+<rect x="380" y="60" width="110" height="180" rx="14" fill="#1f1640"/>
+</g>
+<g id="srvLights" fill="#9be22d"><rect x="396" y="80" width="78" height="22" rx="6"/><rect x="396" y="114" width="78" height="22" rx="6"/><rect x="396" y="148" width="78" height="22" rx="6"/><rect x="396" y="182" width="78" height="22" rx="6"/></g>
+<g fill="#ffd21f"><circle cx="460" cy="91" r="4"/><circle cx="460" cy="125" r="4"/><circle cx="460" cy="159" r="4"/><circle cx="460" cy="193" r="4"/></g>
+<g font-family="PingFang SC,sans-serif" font-weight="900" font-size="15" fill="#1f1640" text-anchor="middle"><text x="70" y="110">手机</text><text x="69" y="196">电脑</text><text x="68" y="280">平板</text><text x="435" y="262">一台服务器</text></g>
+<g class="hid" id="tagClient"><rect x="124" y="4" width="150" height="34" rx="17" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><text x="199" y="27" text-anchor="middle" font-size="16" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">发请求：客户端</text></g>
+<g class="hid" id="tagServer"><rect x="318" y="14" width="196" height="34" rx="17" fill="#9be22d" stroke="#1f1640" stroke-width="3"/><text x="416" y="37" text-anchor="middle" font-size="16" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">接请求、回答：服务器</text></g>
+<g id="pkt" transform="translate(-60,-60)"><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#1f1640" stroke-width="3"/><path d="M-20 -14 l20 15 l20 -15" fill="none" stroke="#1f1640" stroke-width="3"/></g>
+</svg></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" data-dev="0">手机发请求</button><button class="btn blu" data-dev="1">电脑发请求</button><button class="btn lem" data-dev="2">平板发请求</button></div>
+<p class="say" id="devSay" style="margin-top:12px">点一台设备，看看信封往哪儿飞、又从哪儿飞回来。</p>
+</div>
+<div class="kid"><p><b>服务器</b>就是一台一直开着、专门等别人来“点菜”的电脑。它通常放在机房里，没有人坐在它前面玩。</p><p>你的手机、电脑、平板叫<b>客户端</b>。你点开网页、刷新、按“提交”，都是客户端在向服务器<b>发请求</b>。服务器收到后，再把<b>回答</b>送回来。</p><p>一台服务器可以同时招呼成千上万个客户端，就像一个超级忙的服务员。</p><p class="big disp">记住：客户端开口问，服务器回答。</p></div></div></article>
+
+<article class="q" id="q17-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">一次请求带去什么，又带回什么？</h2><span class="min">15 分钟</span></div>
+<div class="qb one"><div class="box">
+<div class="mis" id="reqPick"><button class="btn" data-r="0">看今日菜单</button><button class="btn" data-r="1">下单一碗番茄面</button><button class="btn" data-r="2">把网址打错了</button><button class="btn" data-r="3">上传我的头像</button></div>
+<div class="lane" aria-hidden="true"><span class="tip l">你的浏览器</span><span class="tip r">服务器</span><div class="flyer" id="flyer"><svg viewBox="0 0 58 42"><rect x="3" y="3" width="52" height="36" rx="5" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/><path d="M3 3 l26 20 l26 -20" fill="none" stroke="#1f1640" stroke-width="4"/></svg></div></div>
+<div class="vs">
+<div class="env" style="--e:var(--lemon)"><h3 class="disp"><i></i>请求信封（带去）</h3><dl id="reqEnv"></dl></div>
+<div class="env" style="--e:var(--lime)"><h3 class="disp"><i></i>回复信封（带回）</h3><div id="resEnv"><p class="wait">信封还没寄出去……</p></div></div>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn hot" id="sendReq">寄出请求</button><span class="note">先挑一件事，看看左边信封里装了什么，再寄出去。</span></div>
+</div>
+<div class="kid" style="padding:4px 6px 0"><p>每次请求就像寄一封<b>信</b>。信封上写着：<b>方法</b>（我是来“要东西”还是“交东西”）、<b>地址</b>（要找哪一页）、<b>附带信息</b>（我是谁、我看得懂哪种语言），有时还装着<b>内容</b>（比如你填的点餐单、你的照片）。</p><p>服务器回信时，最先写的是一个<b>状态码</b>：200 表示“好啦”，404 表示“找不到”。后面跟着真正的<b>内容</b>：一个网页、一段数据或一张图片。</p><p class="big disp">记住：去时带“地址和要求”，回来带“状态码和内容”。</p></div></div></article>
+
+<article class="q" id="q17-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">页面打不开，能从哪里找线索？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="mis" id="casePick"><button class="btn" data-c="0" aria-pressed="true">案件 A</button><button class="btn" data-c="1">案件 B</button><button class="btn" data-c="2">案件 C</button><button class="btn" data-c="3">案件 D</button></div>
+<div class="brw" style="margin-top:12px"><div class="bar2"><i></i><i></i><i></i><span class="url" id="caseUrl"></span></div><div class="pg" id="casePg"></div></div>
+<div class="scene" style="margin-top:14px"><svg viewBox="0 0 520 120" role="img" aria-label="问题可能在三个地方：你的电脑、路上的网络、服务器">
+<g id="zones" stroke="#1f1640" stroke-width="4">
+<rect data-z="me" x="8" y="14" width="150" height="76" rx="18" fill="#fff"/>
+<rect data-z="net" x="185" y="14" width="150" height="76" rx="18" fill="#fff"/>
+<rect data-z="srv" x="362" y="14" width="150" height="76" rx="18" fill="#fff"/></g>
+<g font-family="PingFang SC,sans-serif" font-weight="900" fill="#1f1640" text-anchor="middle" font-size="17"><text x="83" y="47">你这边</text><text x="260" y="47">路上（网络）</text><text x="437" y="47">服务器那边</text>
+<text x="83" y="74" font-size="13" fill="#5b5275">地址、浏览器</text><text x="260" y="74" font-size="13" fill="#5b5275">Wi-Fi、网线</text><text x="437" y="74" font-size="13" fill="#5b5275">程序、机器</text></g>
+<g fill="none" stroke="#a46bff" stroke-width="5" stroke-dasharray="8 8"><path d="M158 52 H185"/><path d="M335 52 H362"/></g>
+<text x="260" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#5b5275" font-family="PingFang SC,sans-serif">问题出在哪一段？</text>
+</svg></div>
+<div class="row" style="margin-top:10px" id="guess"><button class="btn" data-g="me">你这边</button><button class="btn" data-g="net">路上</button><button class="btn" data-g="srv">服务器那边</button></div>
+<p class="say" id="caseSay" style="margin-top:12px">先读一读浏览器窗口里的字，再猜问题出在哪一段。</p>
+</div>
+<div class="kid"><p>页面打不开别着急，当个<b>小侦探</b>，按顺序找线索：</p><ul class="steps"><li><i style="background:var(--lemon)">一</i>看<b>地址</b>有没有拼错</li><li><i style="background:var(--sky)">二</i>看<b>网络</b>连着没有，别的网站能开吗</li><li><i style="background:var(--pink)">三</i>看页面上的<b>状态码</b></li><li><i style="background:var(--lime)">四</i>还不行？告诉网站负责人，请他看服务器的<b>日志</b></li></ul><p style="margin-top:10px">状态码有个小规律：<b>4 开头</b>多半是请求本身有问题，<b>5 开头</b>是服务器那边出了事。连状态码都没有？那可能信根本没寄到。</p><p class="big disp">记住：先看地址，再看网络，最后看状态码。</p></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时：数据库</p></article>
+
+<article class="q" id="q17-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">为什么要把资料放进数据库？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p class="prompt">任务：找出所有借了《恐龙百科》还没还的同学。</p>
+<div class="notes" id="notes"></div>
+<div class="row"><button class="btn lem" id="paperGo">翻纸条找</button><button class="btn blu" id="dbGo">问数据库</button></div>
+<div class="vs" style="margin-top:12px"><div class="pc bad"><h3>纸条堆</h3><p class="p" id="paperRes">还没开始找</p><p class="think" id="paperWhy"></p></div><div class="pc"><h3>数据库</h3><p class="p" id="dbRes">还没开始找</p><p class="think" id="dbWhy"></p></div></div>
+</div>
+<div class="kid"><p>如果图书角的借书记录写在一张张纸条上，找东西要<b>一张一张翻</b>，还可能字迹看不清、纸条丢了、两个人同时改同一张。</p><p><b>数据库</b>是专门存资料的“智能仓库”。它把资料排得整整齐齐，能<b>一下子找到</b>、<b>不容易丢</b>，还能让<b>很多人同时用</b>也不打架。</p><p>网站上的用户名、订单、作品、积分，几乎都放在数据库里。</p><p class="big disp">记住：资料多了，就交给数据库管。</p></div></div></article>
+
+<article class="q" id="q17-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">表、记录、字段、编号是什么？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="mis" id="partPick"><button class="btn" data-p="table">表</button><button class="btn" data-p="row">记录</button><button class="btn" data-p="col">字段</button><button class="btn" data-p="id">编号</button></div>
+<div class="scroll" style="margin-top:10px"><table class="lib" id="libT"><thead><tr><th>编号</th><th>书名</th><th>作者</th><th>借书人</th></tr></thead><tbody>
+<tr><th>1</th><td>小王子</td><td>圣埃克苏佩里</td><td>小明</td></tr>
+<tr><th>2</th><td>恐龙百科</td><td>科普社</td><td>—</td></tr>
+<tr><th>3</th><td>小王子</td><td>圣埃克苏佩里</td><td>小红</td></tr>
+<tr><th>4</th><td>海底两万里</td><td>凡尔纳</td><td>阿杰</td></tr>
+</tbody></table></div>
+<p class="say" id="partSay" style="margin-top:8px">这是班级图书角的一张表。点上面的一个词，看看它指的是哪一块。</p>
+</div>
+<div class="kid"><p>数据库里的资料是<b>一张张表</b>放好的，很像 Excel 表格：</p><p><b>表</b>：一类东西放一张，比如“图书表”“同学表”。<br><b>记录</b>：表里的一行，就是一样东西，一本书一行。<br><b>字段</b>：表里的一列，就是一种信息，比如“书名”。<br><b>编号</b>：每行独一无二的号码，名字一样也不会认错。</p><p class="big disp">记住：一行一件事，一列一种信息。</p></div></div></article>
+
+<article class="q" id="q17-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">新增、查询、修改、删除有什么分别？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="fld"><label>编号（改、删时用）<input id="fId" inputmode="numeric" value="2"></label><label>书名<input id="fTitle" value="恐龙百科"></label><label>借书人<input id="fWho" value="小美"></label></div>
+<div class="ops"><button class="btn mnt" id="opC">新增</button><button class="btn blu" id="opR">查询</button><button class="btn lem" id="opU">修改</button><button class="btn hot" id="opD">删除</button></div>
+<div class="scroll" style="margin-top:10px"><table class="lib" id="crudT"><thead><tr><th>编号</th><th>书名</th><th>借书人</th></tr></thead><tbody></tbody></table></div>
+<div class="term" id="crudLog" style="margin-top:10px"><p class="wait"><span class="dim">数据库&gt;</span> 等你按一个按钮…<span class="cur"></span></p></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="opReset">把表恢复原样</button></div>
+</div>
+<div class="kid"><p>对数据库做的事，基本就是这<b>四个动作</b>：</p><ul class="steps"><li><i style="background:var(--lime)">新增</i>放进一行新记录（买了新书）</li><li><i style="background:var(--sky)">查询</i>按条件找出记录（谁借了它？）</li><li><i style="background:var(--lemon)">修改</i>改一行里的内容（换了借书人）</li><li><i style="background:var(--pink)">删除</i>把整行拿走（书丢了）</li></ul><p style="margin-top:10px">程序员常叫它们 <b>CRUD</b>。改和删的时候一定要用<b>编号</b>说清是哪一行，不然可能把两本《小王子》一起改掉。删掉的东西通常找不回来，动手前要想清楚。</p><p class="big disp">记住：增、查、改、删，改删先认准编号。</p></div></div></article>
+
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--sky)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../16/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../18/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'谁在发请求'],[15,'带去带回'],[15,'找线索'],0,[10,'为什么用数据库'],[15,'表和记录'],[15,'增查改删']],'q17-');
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+const press=(box,b)=>$$('.btn',box).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+
+/* 17-1 信封飞到服务器再飞回 */
+const DEV=[{n:'手机',p:[110,55],ask:'我要看班级相册！',back:'给你 12 张照片'},{n:'电脑',p:[110,145],ask:'我要打开第 17 课的网页！',back:'给你这一页的网页文件'},{n:'平板',p:[110,235],ask:'我要看今天的天气！',back:'晴，22 度'}];
+const SRV=[380,145],pkt=$('#pkt'),pktBody=$('#pkt rect');
+function fly(a,b,ms){return new Promise(res=>{if(calm){pkt.setAttribute('transform',`translate(${b[0]},${b[1]})`);return res()}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pkt.setAttribute('transform',`translate(${a[0]+(b[0]-a[0])*e},${a[1]+(b[1]-a[1])*e})`);k<1?requestAnimationFrame(f):res()})(t0)})}
+let busy=false;
+$$('[data-dev]').forEach(b=>b.onclick=async()=>{if(busy)return;busy=true;const d=DEV[b.dataset.dev];
+$('#tagClient').classList.add('on');pktBody.setAttribute('fill','#ffd21f');
+$('#devSay').textContent=`${d.n}（客户端）发出请求：“${d.ask}”`;
+await fly(d.p,SRV,900);
+$('#tagServer').classList.add('on');$('#srvLights').setAttribute('fill','#ff3ea5');$('#devSay').textContent='服务器收到了，正在准备回答……';
+await wait(600);$('#srvLights').setAttribute('fill','#9be22d');pktBody.setAttribute('fill','#9be22d');
+await fly(SRV,d.p,900);
+$('#devSay').textContent=`服务器把回答送回${d.n}：“${d.back}”。发请求的是${d.n}，回答的是服务器。`;busy=false});
+
+/* 17-2 请求信封 / 回复信封 */
+const REQ=[
+{m:'GET（要东西）',u:'/menu/today',h:'我是谁：小明的登录小票<br>语言：中文',b:'（空的，只是来要东西）',code:'200',cc:'var(--lime)',cn:'成功啦',t:'网页（HTML）',c:'今日菜单：番茄面、蛋炒饭、水果杯'},
+{m:'POST（交东西）',u:'/order',h:'我是谁：小明的登录小票<br>语言：中文',b:'{ 菜: "番茄面", 份数: 1 }',code:'201',cc:'var(--lime)',cn:'新订单做好了',t:'数据（JSON）',c:'{ 订单号: 1024, 预计: "10 分钟" }'},
+{m:'GET（要东西）',u:'/menu/todya',h:'我是谁：小明的登录小票<br>语言：中文',b:'（空的）',code:'404',cc:'var(--lemon)',cn:'找不到',t:'网页（HTML）',c:'“没有这一页哦，检查一下地址吧。”'},
+{m:'POST（交东西）',u:'/avatar',h:'我是谁：小明的登录小票<br>文件类型：图片',b:'cat.png（一张 120 KB 的图片）',code:'200',cc:'var(--lime)',cn:'成功啦',t:'数据（JSON）',c:'{ 换好了: true, 新头像: "/img/xm-cat.png" }'}];
+let ri=-1,sending=false;
+function drawReq(){const r=REQ[ri];$('#reqEnv').innerHTML=`<dt>方法</dt><dd>${r.m}</dd><dt>地址</dt><dd>luckycampus.cn${r.u}</dd><dt>附带信息</dt><dd>${r.h}</dd><dt>内容</dt><dd>${r.b}</dd>`;$('#resEnv').innerHTML='<p class="wait">信封还没寄出去……</p>';$('#flyer').style.left='12%'}
+$$('#reqPick .btn').forEach(b=>b.onclick=()=>{if(sending)return;ri=+b.dataset.r;press($('#reqPick'),b);drawReq()});
+$('#sendReq').onclick=async()=>{if(sending)return;if(ri<0){$('#reqEnv').innerHTML='<dt>提示</dt><dd>先在上面挑一件事！</dd>';return}sending=true;const r=REQ[ri],f=$('#flyer');
+$('#resEnv').innerHTML='<p class="wait">在路上……</p>';f.style.left='calc(88% - 58px)';await wait(950);
+$('#resEnv').innerHTML='<p class="wait">服务器在处理……</p>';await wait(600);
+f.style.left='12%';await wait(950);
+$('#resEnv').innerHTML=`<dl><dt>状态码</dt><dd style="background:none;padding:0"><span class="code" style="background:${r.cc}">${r.code}</span> ${r.cn}</dd><dt>内容类型</dt><dd>${r.t}</dd><dt>内容</dt><dd>${r.c}</dd></dl>`;sending=false};
+$('#reqEnv').innerHTML='<dt>信封</dt><dd>空的：先在上面挑一件事，信封里才会装东西。</dd>';
+
+/* 17-3 侦探 */
+const CASE=[
+{u:'luckycampus.cn/lesons/17',h:'404',s:'Not Found · 找不到这个页面',z:'me',why:'服务器在线，也回信了，可它说“没有这个地址”。仔细看：lessons 少写了一个 s！把地址改对就好。'},
+{u:'luckycampus.cn/lessons/17',h:'500',s:'Internal Server Error · 服务器内部出错',z:'srv',why:'5 开头 = 服务器那边的程序出错了，你怎么刷新可能都没用。告诉网站负责人，请他看看服务器日志。'},
+{u:'luckycampus.cn/lessons/17',h:'无法访问此网站',s:'未连接到互联网 · 没有状态码',z:'net',why:'连状态码都没有，说明信根本没寄到服务器。检查 Wi-Fi 或网线，看看别的网站能不能打开。'},
+{u:'luckycampus.cn/lessons/17',h:'503',s:'Service Unavailable · 服务器太忙，暂时不能用',z:'srv',why:'服务器那边人太多、忙不过来，或者正在维修。等一会儿再试，通常就好了。'}];
+const ZN={me:'你这边',net:'路上（网络）',srv:'服务器那边'};
+let ci=0;
+function drawCase(){const c=CASE[ci];$('#caseUrl').textContent=c.u;$('#casePg').innerHTML=`<b>${c.h}</b><span>${c.s}</span>`;$$('#zones rect').forEach(r=>r.setAttribute('fill','#fff'));$$('#guess .btn').forEach(b=>{b.disabled=false;b.removeAttribute('aria-pressed')});$('#caseSay').textContent='先读一读浏览器窗口里的字，再猜问题出在哪一段。'}
+$$('#casePick .btn').forEach(b=>b.onclick=()=>{ci=+b.dataset.c;press($('#casePick'),b);drawCase()});
+$$('#guess .btn').forEach(b=>b.onclick=()=>{const c=CASE[ci],ok=b.dataset.g===c.z;b.setAttribute('aria-pressed','true');
+$$('#zones rect').forEach(r=>r.setAttribute('fill',r.dataset.z===c.z?'#9be22d':r.dataset.z===b.dataset.g?'#ffc2cf':'#fff'));
+$$('#guess .btn').forEach(x=>x.disabled=true);
+$('#caseSay').textContent=(ok?'破案啦！':'再想想：其实是「'+ZN[c.z]+'」。')+c.why});
+drawCase();
+
+/* 17-4 纸条 vs 数据库 */
+const NT=[['小明','恐龙百科','未还'],['小红','小王子','已还'],['阿杰','恐龙百科','已还'],['朵朵','海底两万里','未还'],['小美','恐龙百科','未还'],['乐乐','小王子','未还'],['豆豆','十万个为什么','已还'],['小宇','恐龙百科','未还'],['安安','海底两万里','已还'],['小雨','昆虫记','未还'],['天天','恐龙百科','已还'],['果果','昆虫记','已还']];
+const BLUR=7;/* 小宇那张字迹模糊 */
+$('#notes').innerHTML=NT.map((n,i)=>`<div class="nt${i===BLUR?' blur':''}">${n[0]}<br>${n[1]}<br>${n[2]}</div>`).join('');
+let paperBusy=false;
+$('#paperGo').onclick=async()=>{if(paperBusy)return;paperBusy=true;const els=$$('#notes .nt');els.forEach(e=>e.classList.remove('look','got'));let found=[],sec=0;
+for(let i=0;i<els.length;i++){els[i].classList.add('look');sec+=4;$('#paperRes').textContent=`翻到第 ${i+1} 张……已用 ${sec} 秒`;await wait(260);els[i].classList.remove('look');
+if(i!==BLUR&&NT[i][1]==='恐龙百科'&&NT[i][2]==='未还'){found.push(NT[i][0]);els[i].classList.add('got')}}
+$('#paperRes').textContent=`用了 ${sec} 秒，找到 ${found.length} 人：${found.join('、')}`;
+$('#paperWhy').textContent='有一张纸条字迹糊了，看不清，漏掉了一个人！纸条越多，翻得越慢。';paperBusy=false};
+$('#dbGo').onclick=()=>{const r=NT.filter(n=>n[1]==='恐龙百科'&&n[2]==='未还').map(n=>n[0]);
+$('#dbRes').textContent=`0.002 秒，找到 ${r.length} 人：${r.join('、')}`;
+$('#dbWhy').textContent='数据库按“书名 = 恐龙百科 且 状态 = 未还”一下子筛出来，一个都不漏。';
+$$('#notes .nt').forEach((e,i)=>e.classList.toggle('got',NT[i][1]==='恐龙百科'&&NT[i][2]==='未还'))};
+
+/* 17-5 认识表的各部分 */
+const PART={table:'整张都是“图书表”。数据库里可以有很多张表：图书表、同学表、借书登记表……',
+row:'粉色这一行是一条记录：编号 3 的那本《小王子》，它的所有信息都在这一行里。',
+col:'蓝色这一列是“书名”字段。每条记录都有这一格，但填的内容不一样。',
+id:'绿色这一列是编号。看：1 号和 3 号都叫《小王子》，只有靠编号才能分清是哪一本！'};
+$$('#partPick .btn').forEach(b=>b.onclick=()=>{press($('#partPick'),b);const p=b.dataset.p,t=$('#libT');
+t.classList.toggle('h-table',p==='table');$$('#libT tr').forEach((tr,i)=>tr.classList.toggle('h-row',p==='row'&&i===3));
+$$('#libT tr').forEach(tr=>[...tr.children].forEach((c,j)=>{c.classList.toggle('h-col',p==='col'&&j===1);c.classList.toggle('h-id',p==='id'&&j===0)}));
+$('#partSay').textContent=PART[p]});
+
+/* 17-6 增查改删 */
+const START=[[1,'小王子','小明'],[2,'恐龙百科','—'],[3,'小王子','小红'],[4,'海底两万里','阿杰']];
+let rows,nextId,shown;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function drawT(mark,cls){$('#crudT tbody').innerHTML=(shown||rows).map(r=>`<tr class="${r[0]===mark?cls:''}"><th>${r[0]}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')||'<tr><td colspan="3">（一条都没有）</td></tr>'}
+function log(cmd,msg,ok=true){const t=$('#crudLog');t.innerHTML=`<p style="margin:0"><span class="dim">数据库&gt;</span> ${esc(cmd)}</p><p style="margin:0" class="${ok?'ok':'dim'}">${ok?'✓':'!'} ${esc(msg)}</p>`}
+function reset(){rows=START.map(r=>[...r]);nextId=5;shown=null;drawT();$('#crudLog').innerHTML='<p class="wait"><span class="dim">数据库&gt;</span> 等你按一个按钮…<span class="cur"></span></p>'}
+const val=id=>$(id).value.trim();
+const getId=()=>{const n=parseInt(val('#fId'),10);return rows.find(r=>r[0]===n)?n:null};
+$('#opC').onclick=()=>{shown=null;const t=val('#fTitle')||'没写书名',w=val('#fWho')||'—',id=nextId++;rows.push([id,t,w]);drawT(id,'flash');log(`新增 到 图书表：书名=${t}，借书人=${w}`,`放进了一条新记录，数据库自动给它编号 ${id}。`)};
+$('#opR').onclick=()=>{const t=val('#fTitle'),w=val('#fWho');shown=rows.filter(r=>(!t||r[1].includes(t))&&(!w||r[2].includes(w)));if(!t&&!w)shown=null;drawT();
+log(`查询 图书表：${t?'书名含“'+t+'”':''}${t&&w?' 并且 ':''}${w?'借书人含“'+w+'”':''}${!t&&!w?'全部':''}`,`找到 ${(shown||rows).length} 条记录。查询只是看，不会改动任何东西。`)};
+$('#opU').onclick=()=>{shown=null;const id=getId();if(id===null){drawT();return log(`修改 编号=${val('#fId')}`,'没有这个编号，什么都没改。先认准编号！',false)}const r=rows.find(x=>x[0]===id),old=r[2];r[2]=val('#fWho')||'—';if(val('#fTitle'))r[1]=val('#fTitle');drawT(id,'flash');log(`修改 编号=${id}：借书人=${r[2]}`,`只改了编号 ${id} 这一行，借书人从“${old}”变成“${r[2]}”。`)};
+$('#opD').onclick=async()=>{shown=null;const id=getId();if(id===null){drawT();return log(`删除 编号=${val('#fId')}`,'没有这个编号，什么都没删。',false)}drawT(id,'gone');log(`删除 编号=${id}`,`编号 ${id} 这一行被整行拿走了。真实的数据库里，删掉通常就找不回来！`);await wait(700);rows=rows.filter(r=>r[0]!==id);drawT()};
+$('#opReset').onclick=reset;reset();
+
+/* 游戏 */
+quiz($('#game'),{title:'游戏 · 图书角小管理员',sub:'同学们来找你办事！这一次该对数据库做哪个动作？',ask:'这件事是……',
+opts:[{k:'c',t:'新增',c:'#9be22d'},{k:'r',t:'查询',c:'#38bdff'},{k:'u',t:'修改',c:'#ffd21f'},{k:'d',t:'删除',c:'#ff8fa3'}],
+badge:['再回去玩玩第 6 题的四个按钮，然后再来！','管得不错！再分清“改”和“新增”就满分了。','金牌管理员！增查改删样样清楚！'],
+cards:[
+{q:'图书角刚买来一本《昆虫记》，要登记进去',a:'c',why:'多了一本新书，就是多了一条新记录。'},
+{q:'老师想知道：现在有哪些书还没被还回来？',a:'r',why:'按条件找出记录，只看不改，是查询。'},
+{q:'小明把《小王子》还了，借书人那一格要改成空',a:'u',why:'书还是那本书，只是一格内容变了，是修改。'},
+{q:'《海底两万里》彻底丢了，再也找不回来',a:'d',why:'这本书不存在了，把整条记录拿走，是删除。'},
+{q:'新同学乐乐转学过来，要加进同学表',a:'c',why:'表里多了一个人，新增一条记录。'},
+{q:'登录时，网站要看看你输入的用户名存不存在',a:'r',why:'登录要先在用户表里找一找你，是查询。'},
+{q:'你在游戏里换了一个新昵称',a:'u',why:'还是同一个账号，只改昵称这一个字段，是修改。'},
+{q:'你注销了一个再也不用的旧账号',a:'d',why:'整个账号记录被拿走，是删除。'},
+{q:'你在网上发表了一篇新作品',a:'c',why:'作品表里多了一条记录，是新增。'},
+{q:'在搜索框里输入“恐龙”，找出所有相关的书',a:'r',why:'搜索就是按条件查询。'}]});
+}
+</script>
+</body></html>

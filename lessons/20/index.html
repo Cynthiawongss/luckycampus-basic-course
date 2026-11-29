@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 20 课 · Steam 与 GitHub 项目 README · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 20 课专用：游戏平台窗口、游戏体检表、前台后台分拣、发布小路、README 拼装台、陌生人试运行、毕业证 */
+.cost{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px;background:var(--orange);color:var(--dk);font-weight:900;font-size:15px;box-shadow:0 4px 0 color-mix(in srgb,var(--orange) 60%,#1d1235)}
+.cost i{font-style:normal;background:#fff;border-radius:999px;padding:0 8px}
+.mt{margin-top:12px}
+.term .bad{color:#ff9aa8}
+.win{background:#1d1235;border-radius:24px;padding:10px;box-shadow:6px 6px 0 var(--violet)}
+.wtabs{display:flex;gap:8px;margin-bottom:10px}
+.wtab{font:inherit;font-weight:900;border:0;border-radius:999px;padding:6px 18px;min-height:42px;background:#3a2f66;color:#efeaff;cursor:pointer}
+.wtab[aria-pressed=true]{background:var(--lemon);color:var(--dk)}
+.wbody{background:#2a1f55;border-radius:16px;padding:12px;min-height:210px;color:#efeaff}
+.wbody .empty{display:grid;place-items:center;min-height:186px;font-weight:800;color:#a99fd0;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:#3a2f66;border-radius:12px;overflow:hidden;font-size:13px;font-weight:800}
+.tile svg{display:block;width:100%;height:auto}
+.tile p{padding:4px 6px}
+.tile .pr{color:var(--lime)}
+.libl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.libl li{display:flex;align-items:center;gap:10px;background:#3a2f66;border-radius:12px;padding:8px 10px;font-weight:800}
+.libl li i{width:34px;height:34px;border-radius:9px;flex:none;border:2px solid #fff}
+.libl li span{flex:1;font-size:14px}
+.libl li em{font-style:normal;border-radius:999px;padding:2px 12px;font-size:13px;background:var(--lime);color:var(--dk)}
+.libl li em.ins{background:var(--sky)}
+.cap{margin-top:10px;background:#fff;color:var(--dk);border-radius:14px;padding:8px 12px;font-weight:800;animation:popIn .35s ease-out}
+.gpage{background:#fff;border-radius:22px;padding:12px;box-shadow:6px 6px 0 var(--orange)}
+.gpage .ban{display:block;width:100%;height:auto;border-radius:14px}
+.me{border-radius:16px;background:var(--lemon);color:var(--dk);padding:8px 12px;font-weight:900;font-size:15px;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ck{font:inherit;font-weight:900;font-size:15px;min-height:42px;border:0;border-radius:999px;padding:4px 14px;background:#ece8ff;color:var(--dk);cursor:pointer;box-shadow:0 4px 0 #d2cbef}
+.ck.y{background:var(--lime)}.ck.n{background:#ffc2cf}.ck.m{background:var(--sky)}
+.clog{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.clog li{background:#fff;border-radius:14px;padding:7px 12px;font-size:15px;font-weight:700;animation:popIn .35s ease-out}
+.verdict{margin-top:10px;border-radius:18px;padding:12px 14px;background:var(--violet);color:#fff;font-weight:900;display:none}
+.verdict.on{display:block;animation:popIn .35s ease-out}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.col{border-radius:22px;padding:12px;min-height:120px}
+.col h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.col h3 svg{width:40px;height:40px;flex:none}
+.col ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.col li{background:#fff;border-radius:12px;padding:6px 10px;font-size:15px;font-weight:800;animation:popIn .35s ease-out}
+.col li small{display:block;font-weight:700;color:var(--soft)}
+.col li.x{outline:3px solid var(--red)}
+.pool{display:grid;gap:8px}
+.pi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:8px 12px;font-weight:800}
+.pi span{flex:1 1 10em}
+.pi .btn{min-height:38px;padding:4px 14px;font-size:14px}
+.path5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.pst{text-align:center;font-size:14px;font-weight:900}
+.pst .dot{width:64px;height:64px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 4px #e9e3ff;transition:transform .25s}
+.pst .dot svg{width:42px;height:42px}
+.pst.on .dot{transform:scale(1.15) rotate(-6deg);box-shadow:0 0 0 6px var(--pink)}
+.pst.done .dot{box-shadow:0 0 0 4px var(--lime)}
+.rd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px}
+.rdp{display:grid;gap:8px;align-content:start}
+.rdp .pc2{--s:var(--violet)}
+.prev{background:#fff;border-radius:18px;padding:12px 14px;border:3px solid #1d1235;box-shadow:5px 5px 0 var(--violet);min-height:300px;font-size:15px;position:relative}
+.prev .fold{position:absolute;left:0;right:0;top:250px;border-top:3px dashed var(--pink);font-size:12px;font-weight:900;color:var(--pink);text-align:right;padding-right:8px}
+.prev .fname{display:flex;gap:6px;margin:-4px 0 8px;font-size:12px;font-weight:900;color:var(--soft)}
+.prev h4{margin:0 0 4px;font-size:22px}
+.prev p{margin:0 0 8px}
+.prev .rshot{border-radius:10px;background:linear-gradient(120deg,var(--sky),var(--violet));color:#fff;font-weight:900;text-align:center;padding:18px 0;margin-bottom:8px}
+.prev .pw{color:#d4006f}
+.prev .blank{color:#a99fd0;font-weight:800}
+.rres{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.rres li{border-radius:12px;padding:6px 12px;font-weight:800;font-size:15px;background:#fff;animation:popIn .35s ease-out}
+.rres li.need{border-left:8px solid var(--lime)}.rres li.ok{border-left:8px solid var(--sky)}.rres li.no{border-left:8px solid var(--orange)}.rres li.bad{border-left:8px solid var(--red)}
+.readers{display:none;flex-wrap:wrap;gap:8px;margin-top:10px}
+.readers.on{display:flex}
+.readers span{border-radius:999px;padding:5px 14px;font-weight:900;font-size:15px;background:var(--lemon);animation:popIn .35s ease-out}
+.md{background:#fff;border-radius:18px;padding:12px 16px;font-size:15px;border:3px solid #1d1235;box-shadow:5px 5px 0 var(--aqua)}
+.md h4{margin:0 0 6px;font-size:18px}
+.md ol{margin:0;padding-left:1.4em;display:grid;gap:4px}
+.md code{background:#f1edff;border-radius:6px;padding:0 6px;font:14px ui-monospace,Menlo,monospace}
+.md li.new{background:var(--lime);border-radius:8px;animation:popIn .35s ease-out}
+.runwrap{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:start;margin-top:12px}
+.runwrap>svg{width:90px;height:100px}
+.tips{display:none;list-style:none;margin:10px 0 0;padding:0;gap:6px}
+.tips.on{display:grid}
+.tips li{background:#fff;border-radius:12px;padding:6px 12px;font-weight:800;border-left:8px solid var(--aqua);animation:popIn .35s ease-out}
+.grad{max-width:1240px;margin:0 auto;border-radius:36px;border:4px solid var(--lemon);box-shadow:12px 12px 0 var(--pink);background:#fff;padding:clamp(18px,3vw,32px);text-align:center;position:relative;overflow:hidden}
+.grad>svg{width:150px;height:auto;display:block;margin:0 auto}
+.grad h2{font-size:clamp(28px,3.4vw,42px);margin:6px 0}
+.grad p{font-weight:800;color:var(--soft)}
+.cert{margin:18px auto 0;max-width:640px;border-radius:28px;border:6px double #1d1235;background:#fffbe0;padding:22px;position:relative;animation:popIn .5s ease-out}
+.cert h3{font-size:30px}
+.cert .who{justify-content:center;font-size:18px;margin:8px 0}
+.cert .tags{justify-content:center}
+.cert .stamp{position:absolute;right:14px;bottom:14px}
+.cf{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.6s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(720px) rotate(540deg);opacity:0}}
+@media(max-width:720px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cols,.rd{grid-template-columns:minmax(0,1fr)}.path5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../19/"><b>‹</b>第 19 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="#" aria-disabled="true"><b>★</b>完结</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-20" style="--c:var(--violet)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 20 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">把作品送到大家面前：游戏商店和 README</h1>
+<p class="lead">游戏做好了，怎样让玩家找到它、判断适不适合自己？代码放上 GitHub，怎样让陌生人一看就懂、照着就能跑？这是最后一课，学完我们就毕业啦！</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="戴着学士帽的 Agent 站在游戏商店屏幕和 README 说明书中间，周围飘着彩纸">
+<rect width="500" height="400" fill="#a46bff"/>
+<rect x="0" y="336" width="500" height="64" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<rect x="24" y="56" width="200" height="140" rx="16" fill="#1f1640" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="3"><rect x="38" y="70" width="80" height="54" rx="8" fill="#ff3ea5"/><rect x="128" y="70" width="82" height="54" rx="8" fill="#38bdff"/><rect x="38" y="132" width="80" height="52" rx="8" fill="#9be22d"/><rect x="128" y="132" width="82" height="52" rx="8" fill="#ff7a1a"/></g>
+<path d="M60 108 l14 -22 14 22z" fill="#ffd21f" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><circle cx="168" cy="96" r="12" fill="#fff" stroke="#1f1640" stroke-width="3"/>
+<rect x="108" y="196" width="32" height="22" fill="#5b5275" stroke="#1f1640" stroke-width="4"/><rect x="80" y="216" width="88" height="14" rx="7" fill="#5b5275" stroke="#1f1640" stroke-width="4"/>
+<path d="M336 46 H452 L476 70 V232 H336 Z" fill="#fff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/><path d="M452 46 V70 H476" fill="#ece8ff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/>
+<text x="352" y="92" font-size="24" font-weight="900" fill="#1f1640" font-family="Fredoka,PingFang SC,sans-serif">README</text>
+<g stroke-width="8" stroke-linecap="round"><line x1="354" y1="118" x2="456" y2="118" stroke="#14d3c0"/><line x1="354" y1="142" x2="430" y2="142" stroke="#ece8ff"/><line x1="354" y1="164" x2="446" y2="164" stroke="#ece8ff"/><line x1="354" y1="188" x2="410" y2="188" stroke="#ff3ea5"/><line x1="354" y1="210" x2="440" y2="210" stroke="#ece8ff"/></g>
+<rect x="38" y="258" width="132" height="62" rx="31" fill="#ff7a1a" stroke="#1f1640" stroke-width="4"/>
+<path d="M66 278 v22 M55 289 h22" stroke="#1f1640" stroke-width="7" stroke-linecap="round"/><circle cx="132" cy="281" r="7" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><circle cx="148" cy="296" r="7" fill="#9be22d" stroke="#1f1640" stroke-width="3"/>
+<use href="#bAgent" x="186" y="196" width="140" height="150"/>
+<path d="M212 226 L262 204 L312 226 L262 248 Z" fill="#1f1640" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M238 236 V252 Q262 264 286 252 V236" fill="#1f1640"/>
+<path d="M262 226 L300 232 V258" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/><circle cx="300" cy="262" r="6" fill="#ffd21f" stroke="#1f1640" stroke-width="2"/>
+<g stroke="#1f1640" stroke-width="2.5"><rect x="250" y="40" width="14" height="20" rx="3" fill="#ffd21f" transform="rotate(25 257 50)"/><rect x="300" y="120" width="12" height="18" rx="3" fill="#14d3c0" transform="rotate(-30 306 129)"/><rect x="230" y="140" width="12" height="18" rx="3" fill="#ff3ea5" transform="rotate(40 236 149)"/><circle cx="290" cy="70" r="8" fill="#9be22d"/><circle cx="440" cy="280" r="10" fill="#ff3ea5"/><rect x="400" y="300" width="14" height="20" rx="3" fill="#38bdff" transform="rotate(-20 407 310)"/><path d="M200 100 l6 -12 6 12z" fill="#fff"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q20-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">Steam 是什么，商店与游戏库有什么区别？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="win"><div class="wtabs" id="wtabs"><button class="wtab" data-v="store" aria-pressed="false">商店</button><button class="wtab" data-v="lib" aria-pressed="false">游戏库</button></div>
+<div class="wbody" id="wbody"><div class="empty">点上面的「商店」和「游戏库」，<br>看看两个地方有什么不一样。</div></div></div>
+</div>
+<div class="kid"><p><b>Steam</b> 是一个很大的<b>电脑游戏平台</b>：在这里可以找游戏、买游戏、下载游戏，还能看其他玩家的评价。</p>
+<p>它有两个最常去的地方：<b>商店</b>像游戏超市，放的是你<b>还没有</b>的游戏；<b>游戏库</b>像你自己的书架，放的是你<b>已经拥有</b>的游戏。</p>
+<p>Steam 账号有年龄要求，小朋友要在<b>家长的账号或家庭管理</b>下使用，买东西前先问家长。</p>
+<p class="big disp">记住：商店是逛的，游戏库是玩的。</p></div></div></article>
+
+<article class="q" id="q20-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">玩家怎样判断这款游戏适不适合自己？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="gpage">
+<svg class="ban" viewBox="0 0 400 120" role="img" aria-label="游戏「星星快递员」的宣传图：一颗星星背着包裹在路线上奔跑"><rect width="400" height="120" fill="#38bdff"/><path d="M0 96 Q100 70 200 92 T400 86 V120 H0Z" fill="#9be22d" stroke="#1f1640" stroke-width="3"/><path d="M40 80 C120 30 220 110 330 40" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="6 10" stroke-linecap="round"/><path d="M300 22 l8 16 18 3 -13 12 3 18 -16 -9 -16 9 3 -18 -13 -12 18 -3z" fill="#ffd21f" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><rect x="316" y="48" width="22" height="18" rx="3" fill="#ff7a1a" stroke="#1f1640" stroke-width="3"/><text x="20" y="40" font-size="28" font-weight="900" fill="#1f1640" font-family="ZCOOL KuaiLe,PingFang SC,sans-serif">星星快递员</text></svg>
+<p class="me">我：10 岁 · 家里是一台旧笔记本电脑 · 只看得懂中文</p>
+<div class="chips" id="chips"><button class="ck" data-k="rev">玩家评测</button><button class="ck" data-k="age">内容和年龄</button><button class="ck" data-k="sys">系统要求</button><button class="ck" data-k="lang">支持语言</button><button class="ck" data-k="play">预告片和截图</button><button class="ck" data-k="price">价格</button></div>
+<ul class="clog" id="clog"></ul>
+<p class="note mt" id="ckN">把 6 项都点开检查一遍。</p>
+<div class="verdict" id="verdict" role="status"></div>
+</div></div>
+<div class="kid"><p>封面好看，不代表<b>适合你</b>。买之前像医生体检一样，一项一项看：</p>
+<p><b>评测</b>——大多数玩家喜欢吗？差评在抱怨什么？<b>内容说明</b>——有没有不适合你年龄的画面？<b>系统要求</b>——家里的电脑带得动吗？<b>语言</b>——看得懂吗？<b>预告片</b>——是不是你喜欢的玩法？</p>
+<p>最后，<b>价格和要不要买，和家长一起决定</b>。</p>
+<p class="big disp">记住：先体检，再和家长商量。</p></div></div></article>
+
+<article class="q" id="q20-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">Steamworks 和 Steam 商店怎样分工？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:900">这件事是在<b>后台</b>（开发者用的 Steamworks）做，还是在<b>前台</b>（玩家看到的商店）发生？</p>
+<div class="pool mt" id="pool">
+<div class="pi" data-a="b" data-w="开发者把做好的游戏传到后台"><span>上传游戏文件</span><button class="btn" data-v="b">后台</button><button class="btn" data-v="f">前台</button></div>
+<div class="pi" data-a="f" data-w="玩家在商店里逛、收藏"><span>浏览游戏、加入愿望单</span><button class="btn" data-v="b">后台</button><button class="btn" data-v="f">前台</button></div>
+<div class="pi" data-a="b" data-w="在后台写好，前台才显示出来"><span>编辑商店页的介绍和截图</span><button class="btn" data-v="b">后台</button><button class="btn" data-v="f">前台</button></div>
+<div class="pi" data-a="f" data-w="玩家玩过以后在商店页留言"><span>写评测："太好玩了！"</span><button class="btn" data-v="b">后台</button><button class="btn" data-v="f">前台</button></div>
+<div class="pi" data-a="b" data-w="开发者在后台决定"><span>设置价格和发售日期</span><button class="btn" data-v="b">后台</button><button class="btn" data-v="f">前台</button></div>
+<div class="pi" data-a="f" data-w="玩家在商店完成"><span>点击购买并下载</span><button class="btn" data-v="b">后台</button><button class="btn" data-v="f">前台</button></div>
+<div class="pi" data-a="b" data-w="只有开发者能看到这些数据"><span>查看下载量和销量</span><button class="btn" data-v="b">后台</button><button class="btn" data-v="f">前台</button></div>
+</div>
+<div class="cols">
+<div class="col" style="background:color-mix(in srgb,var(--orange) 20%,#fff)"><h3><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><g stroke="#1f1640" stroke-width="5" stroke-linecap="round"><line x1="20" y1="3" x2="20" y2="7"/><line x1="20" y1="33" x2="20" y2="37"/><line x1="3" y1="20" x2="7" y2="20"/><line x1="33" y1="20" x2="37" y2="20"/></g></svg>后台 · Steamworks</h3><ul id="colB"></ul></div>
+<div class="col" style="background:color-mix(in srgb,var(--sky) 20%,#fff)"><h3><svg viewBox="0 0 40 40"><path d="M5 16 H35 L32 36 H8 Z" fill="#ff3ea5" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M5 16 L10 6 H30 L35 16" fill="#fff" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/></svg>前台 · Steam 商店</h3><ul id="colF"></ul></div>
+</div>
+<p class="res mt" id="sortMsg" role="status"></p>
+</div>
+<div class="kid"><p>Steam 像一家剧院：<b>Steam 商店</b>是<b>前台</b>，玩家在这里看介绍、买票、写评价；<b>Steamworks</b> 是<b>后台</b>，只有做游戏的人能进去。</p>
+<p>在后台，开发者<b>上传游戏</b>、<b>写商店页</b>、<b>定价格</b>、<b>看数据</b>。后台准备好的东西，才会出现在前台给玩家看。</p>
+<p class="big disp">记住：后台准备，前台展示。</p></div></div></article>
+
+<article class="q" id="q20-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">测试版本、正式发布和费用决定怎样区分？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="path5" id="path5">
+<div class="pst"><div class="dot"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><text x="21" y="28" text-anchor="middle" font-size="18" font-weight="900" fill="#1f1640">$</text></svg></div>费用决定</div>
+<div class="pst"><div class="dot"><svg viewBox="0 0 42 42"><path d="M15 4 H27 M17 4 V16 L6 36 H36 L25 16 V4" fill="#14d3c0" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/></svg></div>测试版本</div>
+<div class="pst"><div class="dot"><svg viewBox="0 0 42 42"><path d="M8 34 L26 16 M22 8 a8 8 0 0 0 12 12 l-4 -4 2 -6 -6 2z" fill="#ff7a1a" stroke="#1f1640" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>修改 bug</div>
+<div class="pst"><div class="dot"><svg viewBox="0 0 42 42"><path d="M21 3 C30 10 32 20 28 30 H14 C10 20 12 10 21 3Z" fill="#ff3ea5" stroke="#1f1640" stroke-width="3"/><circle cx="21" cy="16" r="4" fill="#fff" stroke="#1f1640" stroke-width="2"/><path d="M16 30 L12 38 M26 30 L30 38" stroke="#1f1640" stroke-width="3"/></svg></div>正式发布</div>
+<div class="pst"><div class="dot"><svg viewBox="0 0 42 42"><path d="M34 20 a13 13 0 1 1 -4 -9" fill="none" stroke="#2f6bff" stroke-width="5" stroke-linecap="round"/><path d="M32 4 V12 H24" fill="none" stroke="#2f6bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>继续更新</div>
+</div>
+<div class="row"><button class="btn hot" id="pNext">走第一步 ›</button><button class="btn" id="pReset">重来</button></div>
+<div class="say mt" id="pSay" role="status">一款游戏从做好到人人能玩，要走 5 步。点「走第一步」出发！</div>
+</div>
+<div class="kid"><p><span class="cost">Steamworks <i>100 美元／款（家长自付）</i></span></p>
+<p class="mt"><b>测试版本</b>只给少数人玩（朋友、同学、测试玩家），有 bug 也没关系，目的是<b>找问题、听意见</b>。<b>正式发布</b>后，所有人都能在商店看到、购买和评价。</p>
+<p><b>费用决定</b>最先做，而且是<b>家长的事</b>：要不要花钱、用谁的身份注册，都由家长决定和操作。</p>
+<p class="big disp">记住：家长定费用，先测试，再发布。</p></div></div></article>
+
+<article class="q" id="q20-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">README 写给谁，第一屏该讲什么？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row"><button class="btn lem" id="whoBtn">README 写给谁看？</button></div>
+<div class="readers" id="readers"><span>路过的陌生人</span><span>老师和评委</span><span>想一起改进的伙伴</span><span>三个月后的自己</span></div>
+<p style="font-weight:900;margin:12px 0 8px">拼一个「第一屏」：点左边的块放进去，再点一次拿出来。</p>
+<div class="rd"><div class="rdp" id="rdp"></div>
+<div class="prev" id="prev"><div class="fname">README.md</div><div id="prevIn"><p class="blank">（还是空的，挑几块放进来）</p></div><div class="fold">↑ 第一屏到这里</div></div></div>
+<div class="row mt"><button class="btn hot" id="rdCheck">检查我的第一屏</button></div>
+<ul class="rres" id="rres"></ul>
+</div>
+<div class="kid"><p><b>README</b> 是 GitHub 仓库首页的说明书。打开仓库，第一眼看到的就是它。</p>
+<p>读它的人大多<b>不认识你</b>，也<b>没时间</b>看完。所以<b>第一屏</b>（不往下滑就能看到的部分）要马上回答三件事：<b>这是什么？长什么样？怎么用起来？</b></p>
+<p>长长的修改记录放到后面；<b>密码、住址这类隐私绝对不能写</b>，因为所有人都看得到。</p>
+<p class="big disp">记住：第一屏讲清"是什么、啥样、怎么跑"。</p></div></div></article>
+
+<article class="q" id="q20-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">陌生人怎样照着说明运行作品？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="md"><h4>## 怎样运行</h4><ol id="mdSteps">
+<li>点绿色的 <code>Code</code> 按钮 → <code>Download ZIP</code>，下载后解压</li>
+<li>打开终端，进入文件夹，输入 <code>python3 game.py</code></li>
+</ol></div>
+<div class="runwrap"><svg viewBox="0 0 140 150" aria-label="陌生人 Agent"><use href="#bAgent"/></svg>
+<div class="term" id="rterm"><p class="wait"><span class="dim">$</span> 陌生人准备照着 README 一步一步做…<span class="cur"></span></p></div></div>
+<div class="row mt"><button class="btn blu" id="runBtn">让陌生人试试</button><button class="btn mnt" id="fixBtn" hidden>补上缺的一步</button></div>
+<ul class="tips" id="tips"><li>先写清<b>需要提前装什么</b></li><li><b>一步只做一件事</b>，按顺序编号</li><li>命令写成<b>能直接复制</b>的样子</li><li>告诉别人<b>成功了会看到什么</b></li></ul>
+</div>
+<div class="kid"><p>你自己的电脑早就装好了各种东西，所以你觉得"一下就能跑"。可<b>陌生人的电脑是空的</b>！</p>
+<p>写运行步骤时，假装自己是<b>第一次用电脑的新朋友</b>：要先装什么？每一步点哪里、输入什么？成功了会看到什么？</p>
+<p>写完最好<b>请一个人照着做一遍</b>，他卡在哪里，就补哪里。</p>
+<p class="big disp">记住：写给"空电脑"的人看。</p></div></div></article>
+
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--violet)" id="game"></div></div>
+
+<div class="band" style="padding-top:0"><div class="grad" id="grad">
+<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M10 40 L80 10 L150 40 L80 70 Z" fill="#1f1640" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/><path d="M42 54 V80 Q80 100 118 80 V54 L80 70 Z" fill="#1f1640"/><path d="M80 40 L132 48 V84" fill="none" stroke="#ffd21f" stroke-width="5" stroke-linecap="round"/><circle cx="132" cy="90" r="8" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/></svg>
+<h2 class="disp">第 20 课完成 = 全部 20 课完成！</h2>
+<p>从打字、认识 Agent，到 3D 打印、做网页、做 App、发布游戏……你走完了一整条路。</p>
+<div class="row" style="justify-content:center;margin-top:14px"><button class="btn hot" id="gradBtn">领取毕业证</button></div>
+<div class="cert" id="cert" hidden>
+<h3 class="disp">Lucky Campus 毕业证书</h3>
+<div class="who"><svg viewBox="0 0 120 140"><use href="#bChat"/></svg><svg viewBox="0 0 120 140"><use href="#bCode"/></svg><svg viewBox="0 0 140 150"><use href="#bAgent"/></svg></div>
+<p>恭喜你完成 20 课、1600 分钟的学习，成为<b>小小 AI 创作者</b>！</p>
+<div class="tags mt"><span class="tg" style="background:var(--pink)">AI 小伙伴</span><span class="tg" style="background:var(--orange)">提示词</span><span class="tg" style="background:var(--lemon)">3D 打印</span><span class="tg" style="background:var(--lime)">GitHub</span><span class="tg" style="background:var(--sky)">网页发布</span><span class="tg" style="background:var(--violet)">作品集</span><span class="tg" style="background:var(--aqua)">App 与游戏发布</span></div>
+<p class="mt">下一步：挑一个作品，写好 README，<b>和家长一起</b>把它分享出去吧！</p>
+<span class="stamp disp" id="gradStamp">毕业</span>
+</div></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../19/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="#" aria-disabled="true"><b>★</b>完结</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+const wait=ms=>new Promise(r=>setTimeout(r,calm?40:ms));
+timeline($('[data-tl]'),[[10,'商店和游戏库'],[10,'适合我吗'],[15,'前台和后台'],[15,'测试·发布·费用'],0,[15,'README 第一屏'],[15,'照着说明运行']],'q20-');
+
+/* 1 · 商店和游戏库 */
+const thumb=(c,s)=>`<svg viewBox="0 0 100 60"><rect width="100" height="60" fill="${c}"/>${s}</svg>`;
+const VIEW={store:`<div class="tiles">
+<div class="tile">${thumb('#ff3ea5','<rect x="30" y="18" width="40" height="26" rx="6" fill="#fff" stroke="#1f1640" stroke-width="3"/>')}<p>像素小厨房<br><span class="pr">¥ 22</span></p></div>
+<div class="tile">${thumb('#38bdff','<path d="M50 10 l7 14 15 2 -11 10 3 15 -14 -8 -14 8 3 -15 -11 -10 15 -2z" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/>')}<p>星星快递员<br><span class="pr">¥ 38</span></p></div>
+<div class="tile">${thumb('#9be22d','<circle cx="50" cy="30" r="16" fill="#ff7a1a" stroke="#1f1640" stroke-width="3"/>')}<p>恐龙赛跑<br><span class="pr">免费</span></p></div>
+<div class="tile">${thumb('#a46bff','<path d="M20 15 H80 V45 H20 Z M35 15 V35 M65 25 V45" fill="none" stroke="#fff" stroke-width="4"/>')}<p>迷宫猫<br><span class="pr">¥ 18</span></p></div></div>
+<p class="cap"><b>商店</b>：逛一逛、看介绍和评测、加入愿望单、购买——这里是你<b>还没有</b>的游戏。</p>`,
+lib:`<ul class="libl"><li><i style="background:#9be22d"></i><span>恐龙赛跑<br><small>玩过 3 小时</small></span><em>开始游戏</em></li>
+<li><i style="background:#ff3ea5"></i><span>像素小厨房<br><small>还没下载</small></span><em class="ins">安装</em></li></ul>
+<p class="cap"><b>游戏库</b>：你<b>已经拥有</b>的游戏都在这儿，免费领的、家长帮你买的都算。装好后点"开始游戏"就能玩。</p>`};
+$$('#wtabs .wtab').forEach(b=>b.onclick=()=>{$$('#wtabs .wtab').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#wbody').innerHTML=VIEW[b.dataset.v]});
+
+/* 2 · 游戏体检 */
+const CK={rev:['y','玩家评测：大多数玩家推荐。也看了差评：有人说"第 3 关有点难"。→ 大家喜欢'],
+age:['y','内容说明：卡通画风，没有血腥画面，也没有和陌生人聊天的功能。→ 适合我的年龄'],
+sys:['n','系统要求：最低要一块独立显卡。→ 旧笔记本可能跑不动！'],
+lang:['y','支持语言：有简体中文界面和字幕。→ 我看得懂'],
+play:['m','预告片：规划路线、送包裹的解谜玩法。→ 我喜欢动脑子，挺合适'],
+price:['m','价格：¥ 38。→ 要花钱，先和家长商量']};
+const ckd=new Set();
+$$('#chips .ck').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(ckd.has(k))return;ckd.add(k);b.classList.add(CK[k][0]);
+$('#clog').insertAdjacentHTML('beforeend','<li>'+CK[k][1]+'</li>');$('#ckN').textContent='已检查 '+ckd.size+' / 6 项';
+if(ckd.size===6){const v=$('#verdict');v.textContent='结论：内容适合、看得懂、大家也喜欢——但电脑可能带不动。先请家长帮忙查一查电脑配置，再一起决定买不买。';v.classList.add('on')}});
+
+/* 3 · 前台后台分拣 */
+let sortOK=0,sortN=0;
+$$('#pool .pi').forEach(p=>$$('.btn',p).forEach(b=>b.onclick=()=>{const right=b.dataset.v===p.dataset.a;sortN++;if(right)sortOK++;
+const li=document.createElement('li');li.innerHTML=(right?'✓ ':'✗ ')+p.querySelector('span').textContent+'<small>'+p.dataset.w+'</small>';if(!right)li.classList.add('x');
+$(p.dataset.a==='b'?'#colB':'#colF').appendChild(li);p.remove();
+$('#sortMsg').textContent=(right?'放对了！':'放错啦，它其实在这一边。')+'（'+sortOK+' / '+sortN+' 对）'+(sortN===7?' 全部分完！':'')}));
+
+/* 4 · 发布小路 */
+const PS=[['费用决定','这笔钱由<b>家长决定、家长来付</b>：在 Steam 上每上架一款游戏要交 100 美元。注册 Steamworks 要填真实身份、税务和银行信息，只能由成年人来做。游戏卖到 1000 美元以上，这 100 美元会退回来。'],
+['测试版本','先做一个<b>测试版</b>，只发给少数人：朋友、同学、测试玩家。普通玩家看不到它。有 bug 没关系，目的就是找问题、听意见。'],
+['修改 bug','根据大家的意见<b>修 bug、调难度</b>，再发新的测试版。可以来回好几轮，直到大家都说"可以了"。'],
+['正式发布','准备好了，按下<b>发布</b>：商店页公开，所有人都能购买、下载、写评测。发布前 Steam 也会检查商店页和游戏。'],
+['继续更新','发布不是结束！继续修 bug、加新内容，上传新版本，玩家的游戏会<b>自动更新</b>。']];
+const PST=$$('#path5 .pst');let pi=0;
+$('#pNext').onclick=()=>{if(pi>=PS.length)return;PST.forEach(s=>s.classList.remove('on'));if(pi>0)PST[pi-1].classList.add('done');PST[pi].classList.add('on');
+$('#pSay').innerHTML='<b>第 '+(pi+1)+' 步 · '+PS[pi][0]+'：</b>'+PS[pi][1];pi++;
+$('#pNext').textContent=pi>=PS.length?'走完啦':'下一步 ›';$('#pNext').disabled=pi>=PS.length};
+$('#pReset').onclick=()=>{pi=0;PST.forEach(s=>s.classList.remove('on','done'));$('#pNext').disabled=false;$('#pNext').textContent='走第一步 ›';$('#pSay').textContent='一款游戏从做好到人人能玩，要走 5 步。点「走第一步」出发！'};
+
+/* 5 · README 第一屏 */
+$('#whoBtn').onclick=()=>$('#readers').classList.add('on');
+const RD=[{t:'项目名 + 一句话介绍',md:'<h4># 星星快递员</h4><p>帮小星星规划送货路线的解谜小游戏。</p>',v:'need',why:'要放！第一眼就知道这是什么。'},
+{t:'一张截图',md:'<div class="rshot">［ 游戏截图 ］</div>',v:'need',why:'要放！不用运行就能看到长什么样。'},
+{t:'怎样运行（3 步）',md:'<p><b>## 怎样运行</b><br>1. 下载 2. 安装 Python 3 3. 运行 game.py</p>',v:'need',why:'要放！看完想试，马上能动手。'},
+{t:'用了什么做的',md:'<p>用 Python + Pygame 制作</p>',v:'ok',why:'可以放，第一屏或后面都行。'},
+{t:'全部修改记录（200 条）',md:'<p>3月1日 改颜色；3月2日 改按钮；3月3日 ……（还有 197 条）</p>',v:'no',why:'太长了，会把重要的挤下去，放到后面或单独的文件里。'},
+{t:'我的账号密码',md:'<p class="pw">账号：xiaoxing　密码：******</p>',v:'bad',why:'绝对不能写！README 全世界都看得到。'},
+{t:'作者和感谢',md:'<p>作者：小星 · 谢谢老师和爸爸妈妈</p>',v:'ok',why:'很友好，通常放在最后。'}];
+const pick=new Set();
+$('#rdp').innerHTML=RD.map((r,i)=>`<button class="pc2" data-i="${i}" aria-pressed="false">${r.t}</button>`).join('');
+function drawPrev(){const s=[...pick].sort((a,b)=>a-b);$('#prevIn').innerHTML=s.length?s.map(i=>RD[i].md).join(''):'<p class="blank">（还是空的，挑几块放进来）</p>';$('#rres').innerHTML=''}
+$$('#rdp .pc2').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;pick.has(i)?pick.delete(i):pick.add(i);b.setAttribute('aria-pressed',pick.has(i));drawPrev()});
+$('#rdCheck').onclick=()=>{const out=[];RD.forEach((r,i)=>{const on=pick.has(i);
+if(r.v==='need')out.push(`<li class="need">${on?'✓':'✗ 缺了'}「${r.t}」：${r.why}</li>`);
+else if(on)out.push(`<li class="${r.v}">${r.v==='ok'?'✓':'✗'}「${r.t}」：${r.why}</li>`)});
+const miss=RD.some((r,i)=>r.v==='need'&&!pick.has(i)),badOn=RD.some((r,i)=>(r.v==='no'||r.v==='bad')&&pick.has(i));
+out.push(`<li class="${!miss&&!badOn?'need':'no'}">${!miss&&!badOn?'太棒了！陌生人一眼就能看懂你的作品。':'再调整一下，把三件要紧事放进来，把不该放的拿出去。'}</li>`);
+$('#rres').innerHTML=out.join('')};
+
+/* 6 · 陌生人照着做 */
+let fixed=false,running=false;const rt=$('#rterm');
+function rl(h){rt.insertAdjacentHTML('beforeend','<div class="on">'+h+'</div>')}
+$('#runBtn').onclick=async()=>{if(running)return;running=true;rt.classList.add('go');$$('div',rt).forEach(d=>d.remove());
+rl('<span class="dim">陌生人：</span>第 1 步，下载、解压…');await wait(700);rl('<span class="ok">✓</span> 文件夹 star-courier 准备好了');await wait(600);
+if(!fixed){rl('<span class="dim">陌生人：</span>第 2 步，输入 python3 game.py');await wait(700);rl('<span class="bad">✗ command not found: python3</span>');await wait(500);
+rl('<span class="dim">陌生人：</span>咦？我的电脑说找不到 python3……我卡住了！');$('#fixBtn').hidden=false}
+else{rl('<span class="dim">陌生人：</span>第 2 步，安装 Python 3 和 pygame…');await wait(700);rl('<span class="ok">✓</span> 安装完成');await wait(500);
+rl('<span class="dim">陌生人：</span>第 3 步，输入 python3 game.py');await wait(700);rl('<span class="ok">✓ 游戏窗口打开了！小星星开始送快递啦！</span>');$('#tips').classList.add('on');$('#runBtn').textContent='再试一次'}
+running=false};
+$('#fixBtn').onclick=()=>{if(fixed)return;fixed=true;const ol=$('#mdSteps');
+ol.children[0].insertAdjacentHTML('afterend','<li class="new">先安装 <code>Python 3</code>，再输入 <code>pip3 install pygame</code></li>');
+$('#fixBtn').hidden=true;$('#runBtn').textContent='让陌生人再试一次'};
+
+/* 游戏 */
+quiz($('#game'),{title:'游戏 · 这句话放哪儿？',sub:'发布作品时有三个地方要写东西，帮每句话找到家。',ask:'这句话应该放在……',
+opts:[{k:'s',t:'Steam 商店页',c:'#38bdff'},{k:'w',t:'Steamworks 后台',c:'#ff9a4d'},{k:'r',t:'GitHub README',c:'#c9a6ff'}],
+badge:['再看看前面的卡片，你马上就能分清！','很棒！马上就能毕业啦。','满分毕业生！你已经会把作品送到大家面前了！'],
+cards:[
+{q:'游戏截图和一句吸引人的介绍，给逛商店的玩家看',a:'s',why:'玩家在商店页上看截图和介绍。'},
+{q:'上传新版本的游戏文件',a:'w',why:'游戏文件只能从后台上传。'},
+{q:'怎样在自己电脑上运行这个项目：第 1 步……',a:'r',why:'运行步骤写在 README 里。'},
+{q:'玩家写下："太好玩了，推荐！"',a:'s',why:'评测显示在商店页上。'},
+{q:'开一个测试版本，只给 5 位朋友玩',a:'w',why:'测试版本在后台设置。'},
+{q:'运行前需要先安装 Python 3',a:'r',why:'"需要先装什么"是 README 的重要内容。'},
+{q:'设置游戏价格和发售日期',a:'w',why:'价格和日期由开发者在后台决定。'},
+{q:'系统要求：最低需要 4GB 内存',a:'s',why:'玩家在商店页看系统要求，判断电脑带不带得动。'},
+{q:'这个项目用了什么工具做的、作者是谁',a:'r',why:'仓库说明里介绍工具和作者。'},
+{q:'查看这个月有多少人下载',a:'w',why:'销量和下载数据只有开发者在后台能看到。'}]});
+
+/* 毕业 */
+$('#gradBtn').onclick=()=>{$('#cert').hidden=false;$('#gradBtn').hidden=true;setTimeout(()=>$('#gradStamp').classList.add('on'),calm?0:400);
+if(calm)return;const g=$('#grad'),cs=['#ff3ea5','#ff7a1a','#ffd21f','#9be22d','#38bdff','#a46bff','#14d3c0'];
+for(let i=0;i<60;i++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'%';s.style.background=cs[i%cs.length];s.style.animationDelay=(Math.random()*.8)+'s';g.appendChild(s);setTimeout(()=>s.remove(),3600)}};
+}
+</script>
+</body></html>

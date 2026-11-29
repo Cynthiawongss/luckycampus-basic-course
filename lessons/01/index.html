@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 01 课 · 系统使用说明与计算机基础 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 01-1 课程页导游 */
+.tour{background:#fff;border-radius:22px;padding:8px;box-shadow:5px 5px 0 var(--pink)}
+.tour svg{display:block;width:100%;height:auto}
+#tourHL{transition:x .35s,y .35s,width .35s,height .35s,opacity .3s}
+/* 01-2 材料搬家 */
+.trip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stn{background:#fff;border-radius:22px;padding:10px 8px;text-align:center;font-weight:900;font-size:14px;min-height:158px;box-shadow:0 4px 0 #e2dcf7;display:grid;align-content:start;justify-items:center;gap:6px;transition:box-shadow .25s,transform .25s}
+.stn svg{width:56px;height:56px}
+.stn .nm{min-height:2.6em;line-height:1.3}
+.stn.on{box-shadow:0 0 0 5px var(--pink);transform:translateY(-3px) rotate(-1deg)}
+.stn.done{box-shadow:0 0 0 4px var(--lime)}
+.fchip{display:inline-flex;align-items:center;gap:4px;background:var(--lemon);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:900;animation:popIn .35s ease-out}
+.fchip.ghost{background:#eee9fb;color:#b3aacb;animation:none}
+/* 01-3 侦探线索 */
+.clue{font:inherit;text-align:left;border:0;cursor:pointer;box-shadow:0 4px 0 #e2dcf7;color:var(--ink)}
+.clue[aria-expanded=true]{background:var(--lemon);box-shadow:0 4px 0 color-mix(in srgb,var(--lemon) 60%,#1d1235)}
+.clue .ct{display:block;font-size:19px;color:#6b3df0}
+.clue .tap{font-size:14px;font-weight:900;color:var(--soft);margin-top:4px}
+.concl{margin-top:12px;border-radius:22px;padding:14px 16px;background:var(--lime);color:var(--dk);font-weight:800;font-size:17px;animation:popIn .35s ease-out}
+/* 01-4 输入 处理 输出 */
+.dev{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ipo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:stretch}
+.ip{background:#fff;border-radius:22px;padding:12px 10px;text-align:center;min-height:168px;box-shadow:0 4px 0 #e2dcf7;transition:box-shadow .25s,transform .25s}
+.ip h3{font-size:19px}
+.ip svg{width:64px;height:54px;display:block;margin:6px auto}
+.ip .v{font-size:15px;font-weight:800;min-height:3.2em;color:var(--soft)}
+.ip.lit{box-shadow:0 0 0 5px var(--l);transform:translateY(-3px)}
+.ip.lit .v{color:var(--dk)}
+.arr{align-self:center;font-size:30px;font-weight:900;color:var(--soft)}
+/* 01-5 程序与文件 */
+.shelf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.shelf h3{font-size:19px;margin-bottom:6px}
+.its{display:grid;gap:8px}
+.it{font:inherit;font-weight:800;font-size:16px;min-height:46px;border:0;border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 12px;box-shadow:0 4px 0 #e2dcf7;text-align:left}
+.it svg{width:26px;height:26px;flex:none}
+.it[aria-pressed=true]{background:var(--lemon)}
+.scr{margin-top:12px;border-radius:20px;background:#1d1235;color:#efeaff;padding:12px;min-height:150px;box-shadow:6px 6px 0 var(--orange)}
+.scr .bar2{display:flex;gap:6px;margin-bottom:8px}.scr .bar2 i{width:12px;height:12px;border-radius:50%;background:var(--pink)}.scr .bar2 i+i{background:var(--lemon)}.scr .bar2 i+i+i{background:var(--lime)}
+.scr .ttl{font-weight:900;color:var(--lemon)}
+.scr .pane{margin-top:8px;border-radius:12px;background:#fff;color:var(--dk);min-height:80px;display:grid;place-items:center;padding:8px;font-weight:800;text-align:center;animation:popIn .35s ease-out}
+.scr .pane svg{width:120px;height:72px}
+.diff{margin-top:12px;animation:popIn .35s ease-out}
+/* 01-6 文件夹 */
+.desk{background:#38bdff;border-radius:22px;padding:14px;min-height:230px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;box-shadow:inset 0 0 0 4px #1d123522}
+.desk .note{color:var(--dk);font-weight:800;font-size:16px}
+.fl{font:inherit;font-size:14px;font-weight:800;border:0;border-radius:12px;background:#fff;color:var(--ink);padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 #1d123544}
+.fl svg{width:20px;height:20px;flex:none}
+.fl.miss{background:#ffc2cf}.fl.hit{background:var(--lime);transform:scale(1.1)!important}
+.fd{font:inherit;font-size:16px;font-weight:900;border:0;border-radius:18px;background:#fff;color:var(--ink);padding:10px 14px;cursor:pointer;display:grid;justify-items:center;gap:4px;min-width:104px;box-shadow:0 4px 0 #1d123544}
+.fd svg{width:54px;height:44px}
+.crumb{width:100%;font-weight:900;background:#fff;border-radius:999px;padding:4px 14px;font-size:15px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.cmp div{border-radius:20px;padding:12px;background:#fff;font-weight:800;text-align:center;animation:popIn .35s ease-out}
+.cmp b{display:block;font-size:30px;font-family:"ZCOOL KuaiLe",sans-serif;font-weight:400}
+@media(max-width:720px){.trip{grid-template-columns:repeat(2,minmax(0,1fr))}.ipo{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg);justify-self:center;line-height:1}.shelf{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="#" aria-disabled="true" tabindex="-1"><b>‹</b>上一课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../02/"><b>›</b>第 02 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-01" style="--c:var(--orange)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 01 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">你好，电脑！第一次走进 AI 教室</h1>
+<p class="lead">第一节课，我们先学会用课程页：进来看哪里、老师的材料去了哪儿、怎样接着上次继续。然后去"概念游乐场"，看看电脑怎么听懂你、程序和文件有什么不同、文件夹为什么这么好用。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="桌上有一台笑眯眯的电脑，屏幕上有文件夹和文件，旁边的小聊在说开机啦">
+<rect width="500" height="400" fill="#38bdff"/>
+<circle cx="64" cy="64" r="32" fill="#ffd93b" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round"><path d="M28 150 h34 l10 10 h44 v58 h-88z" fill="#ffd93b" transform="rotate(-10 72 184)"/><path d="M412 196 h40 l14 14 v56 h-54z" fill="#fff" transform="rotate(12 438 230)"/></g>
+<g stroke="#1f1640" stroke-width="3" transform="rotate(12 438 230)"><line x1="422" y1="226" x2="454" y2="226"/><line x1="422" y1="238" x2="454" y2="238"/><line x1="422" y1="250" x2="444" y2="250"/></g>
+<rect y="318" width="500" height="82" fill="#ff7a1a" stroke="#1f1640" stroke-width="4"/>
+<path d="M226 270 h48 l12 42 h-72z" fill="#a46bff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/>
+<rect x="196" y="306" width="108" height="16" rx="8" fill="#a46bff" stroke="#1f1640" stroke-width="4"/>
+<rect x="110" y="74" width="280" height="200" rx="24" fill="#fff" stroke="#1f1640" stroke-width="4"/>
+<rect x="128" y="92" width="244" height="150" rx="12" fill="#1f1640"/>
+<path d="M148 116 h28 l8 8 h36 v42 h-72z" fill="#ffd93b"/>
+<rect x="238" y="112" width="40" height="52" rx="6" fill="#ff4fa3"/><rect x="292" y="112" width="40" height="52" rx="6" fill="#9be22d"/>
+<g fill="#1f1640"><rect x="246" y="124" width="24" height="5" rx="2"/><rect x="246" y="136" width="24" height="5" rx="2"/><rect x="300" y="124" width="24" height="5" rx="2"/><rect x="300" y="136" width="24" height="5" rx="2"/></g>
+<text x="148" y="212" font-size="26" font-weight="900" fill="#35e0a1" font-family="ui-monospace,Menlo,monospace">你好_</text>
+<g fill="#1f1640"><circle cx="210" cy="258" r="4"/><circle cx="290" cy="258" r="4"/></g><path d="M236 254 Q250 266 264 254" stroke="#1f1640" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="96" y="334" width="230" height="44" rx="10" fill="#fff" stroke="#1f1640" stroke-width="4"/>
+<g fill="#ffd93b" stroke="#1f1640" stroke-width="2"><rect x="108" y="342" width="22" height="12" rx="3"/><rect x="136" y="342" width="22" height="12" rx="3"/><rect x="164" y="342" width="22" height="12" rx="3"/><rect x="192" y="342" width="22" height="12" rx="3"/><rect x="220" y="342" width="22" height="12" rx="3"/><rect x="248" y="342" width="22" height="12" rx="3"/><rect x="276" y="342" width="38" height="12" rx="3"/><rect x="136" y="360" width="150" height="11" rx="3" fill="#ff4fa3"/></g>
+<path d="M376 334 q-10 -26 -40 -20" stroke="#1f1640" stroke-width="3" fill="none"/>
+<ellipse cx="378" cy="352" rx="18" ry="24" fill="#ff4fa3" stroke="#1f1640" stroke-width="4"/><line x1="378" y1="332" x2="378" y2="346" stroke="#1f1640" stroke-width="3"/>
+<g><rect x="330" y="26" width="150" height="56" rx="20" fill="#fff" stroke="#1f1640" stroke-width="4"/><path d="M420 80 L432 102 L444 80" fill="#fff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/><rect x="418" y="76" width="28" height="8" fill="#fff"/><text x="405" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">开机啦！</text></g>
+<use href="#bChat" x="388" y="100" width="108" height="126"/>
+<g fill="#ff4fa3" stroke="#1f1640" stroke-width="3"><rect x="40" y="262" width="18" height="18" rx="4" transform="rotate(20 49 271)"/><circle cx="460" cy="300" r="9" fill="#9be22d"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+<!-- ===== 第 1 课时 · 系统使用说明（体验课） ===== -->
+<article class="q" id="q01-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">进教室后先看哪里？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="tour"><svg viewBox="0 0 400 300" role="img" aria-label="一张缩小的课程页：顶部导航、课号和标题、时间轴、问题卡、底部游戏">
+<rect x="2" y="2" width="396" height="296" rx="16" fill="#fff" stroke="#1f1640" stroke-width="3"/>
+<g stroke="#1f1640" stroke-width="2"><rect x="22" y="16" width="86" height="22" rx="11" fill="#ffe98a"/><rect x="156" y="16" width="88" height="22" rx="11" fill="#e4d4ff"/><rect x="292" y="16" width="86" height="22" rx="11" fill="#ffe98a"/></g>
+<g font-family="PingFang SC,sans-serif" font-size="12" font-weight="900" fill="#1f1640" text-anchor="middle"><text x="65" y="31">‹ 上一课</text><text x="200" y="31">☰ 课程目录</text><text x="335" y="31">下一课 ›</text></g>
+<rect x="22" y="56" width="110" height="16" rx="8" fill="#ff7a1a"/><text x="77" y="68" text-anchor="middle" font-size="10" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">第 01 课 · 80 分钟</text>
+<rect x="22" y="78" width="180" height="12" rx="6" fill="#1f1640"/><rect x="22" y="96" width="140" height="8" rx="4" fill="#c9c2dd"/>
+<rect x="262" y="52" width="116" height="58" rx="12" fill="#38bdff" stroke="#1f1640" stroke-width="2"/><use href="#bChat" x="300" y="56" width="40" height="50"/>
+<g stroke="#1f1640" stroke-width="1.5"><rect x="22" y="122" width="56" height="20" rx="6" fill="#ff3ea5"/><rect x="82" y="122" width="76" height="20" rx="6" fill="#ff7a1a"/><rect x="162" y="122" width="76" height="20" rx="6" fill="#ffd21f"/><rect x="250" y="122" width="40" height="20" rx="6" fill="#9be22d"/><rect x="294" y="122" width="40" height="20" rx="6" fill="#38bdff"/><rect x="338" y="122" width="40" height="20" rx="6" fill="#a46bff"/></g>
+<rect x="22" y="156" width="356" height="76" rx="12" fill="#fff" stroke="#ff3ea5" stroke-width="3"/><rect x="22" y="156" width="356" height="20" rx="10" fill="#ff3ea5"/>
+<rect x="34" y="184" width="160" height="40" rx="8" fill="#ffd9ec"/><g fill="#c9c2dd"><rect x="206" y="186" width="160" height="7" rx="3"/><rect x="206" y="198" width="140" height="7" rx="3"/><rect x="206" y="210" width="96" height="9" rx="3" fill="#ffd21f"/></g>
+<rect x="22" y="244" width="356" height="44" rx="12" fill="#fff" stroke="#ff7a1a" stroke-width="3"/><rect x="22" y="244" width="356" height="16" rx="8" fill="#ff7a1a"/><g fill="#ffe0c7"><rect x="40" y="266" width="90" height="16" rx="8"/><rect x="140" y="266" width="90" height="16" rx="8"/></g>
+<rect id="tourHL" x="10" y="8" width="380" height="38" rx="14" fill="none" stroke="#ff3ea5" stroke-width="5" stroke-dasharray="10 6" opacity="0"/>
+<g id="tourPin" opacity="0"><circle r="14" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><text id="tourNo" y="5" text-anchor="middle" font-size="15" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">1</text></g>
+</svg></div>
+<div class="say" id="tourSay" style="margin-top:12px">小聊当导游：点"开始导游"，一站一站逛课程页。</div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="tourBtn">开始导游</button><span class="note" id="tourN"></span></div>
+</div>
+<div class="kid"><p>打开一节课的页面，就像<b>走进教室</b>。别急着乱点，先抬头看看墙上贴了什么。</p><p>课程页从上到下排好了顺序：顶部、课号、时间轴、问题卡、游戏。跟着小聊逛一圈，你就知道<b>先看哪里</b>了。</p><p class="big disp">记住：先看课号和时间轴，再动手。</p></div></div></article>
+
+<article class="q" id="q01-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">老师发的材料去了哪里？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="trip" id="trip"></div>
+<div class="say" id="tripSay">老师发来了一张"恐龙图片.png"。它会跑到哪儿去呢？跟着它走一趟！</div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="tripBtn">点"下载"</button><button class="btn" id="tripRe" hidden>再走一遍</button></div>
+</div>
+<div class="kid"><p>老师发的材料，你点了<b>下载</b>以后，它不会凭空消失，而是被电脑放到了一个固定的地方。</p><p>找到以后，最好<b>马上搬家</b>，放进自己的课程文件夹，下次一眼就能找到。</p><p>有的材料就放在<b>课程页里</b>，打开那一课就能看到，不用下载。</p><p class="big disp">记住：下载完，先找到，再搬家。</p></div></div></article>
+
+<article class="q" id="q01-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">怎样知道自己上次做到哪儿？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">小侦探任务：上周的课做到哪儿了？点开三条线索。</p>
+<div class="det" id="clues">
+<button class="clue" aria-expanded="false"><span class="disp ct">线索 1 · 学习记录卡</span><p class="tap">点我翻开</p><p hidden>第 01 课 ✓<br>第 02 课：做到第 4 题，还没玩游戏</p></button>
+<button class="clue" aria-expanded="false"><span class="disp ct">线索 2 · 我的课程文件夹</span><p class="tap">点我翻开</p><p hidden>最新的文件是"打字记录.txt"，在"第02课"文件夹里，修改时间：上周六 10:42</p></button>
+<button class="clue" aria-expanded="false"><span class="disp ct">线索 3 · 课程页上的题号</span><p class="tap">点我翻开</p><p hidden>第 02 课的第 4 张问题卡是：为什么代码里的符号要成对？</p></button>
+<div class="clue" style="cursor:default;background:#fff"><h3 class="disp">结论</h3><p id="cluesN">还差 3 条线索</p></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="concBtn" disabled>得出结论</button><button class="btn" id="cluesRe">重来</button></div>
+<div class="concl" id="conc" hidden>打开第 02 课，点时间轴的第 4 段，从"符号成对"接着学；再打开"打字记录.txt"，接着练打字。最后别忘了玩游戏！</div>
+</div>
+<div class="kid"><p>电脑和网页<b>不一定</b>会替你记住学到哪儿。最靠谱的是自己留下<b>线索</b>：</p><ul class="steps"><li><i style="background:var(--lemon)">卡</i>学习记录卡：写下第几课、第几题</li><li><i style="background:var(--sky)">夹</i>课程文件夹：看最新文件的修改时间</li><li><i style="background:var(--pink)">号</i>课程页：用课号和题号找到位置</li></ul><p class="big disp">记住：下课前，留一个"书签"。</p></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时：概念游乐场</p></article>
+
+<!-- ===== 第 2 课时 · 计算机基础 ===== -->
+<article class="q" id="q01-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">电脑怎样接收你的指令？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:8px">选一个动作，看看指令在电脑里怎么跑：</p>
+<div class="dev" id="dev"></div>
+<div class="ipo">
+<div class="ip" id="ipI" style="--l:var(--pink)"><h3 class="disp">① 输入</h3><svg id="ipIsvg" viewBox="0 0 64 54"></svg><p class="v">等你发指令…</p></div><span class="arr">→</span>
+<div class="ip" id="ipP" style="--l:var(--lemon)"><h3 class="disp">② 处理</h3><svg viewBox="0 0 64 54"><rect x="12" y="7" width="40" height="40" rx="8" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><rect x="22" y="17" width="20" height="20" rx="4" fill="#1f1640"/><g stroke="#1f1640" stroke-width="3"><path d="M20 7V1M32 7V1M44 7V1M20 53v-6M32 53v-6M44 53v-6M12 17H6M12 27H6M12 37H6M52 17h6M52 27h6M52 37h6"/></g></svg><p class="v">……</p></div><span class="arr">→</span>
+<div class="ip" id="ipO" style="--l:var(--lime)"><h3 class="disp">③ 输出</h3><svg id="ipOsvg" viewBox="0 0 64 54"></svg><p class="v">……</p></div>
+</div></div>
+<div class="kid"><p>电脑听不懂你心里想什么，它只认<b>输入设备</b>送来的信号：键盘、鼠标、麦克风、触摸屏……</p><p>信号送进电脑里，由<b>CPU（中央处理器）</b>和程序一起处理，就像电脑的"大脑"在想该怎么办。</p><p>想好以后，结果从<b>输出设备</b>出来：屏幕、音箱、打印机。</p><p class="big disp">记住：输入 → 处理 → 输出。</p></div></div></article>
+
+<article class="q" id="q01-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">程序和文件有什么区别？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="shelf"><div><h3 class="disp">架子 A</h3><div class="its" id="shA"></div></div><div><h3 class="disp">架子 B</h3><div class="its" id="shB"></div></div></div>
+<div class="scr" aria-live="polite"><div class="bar2"><i></i><i></i><i></i></div><div id="scr"><span class="ttl">电脑屏幕</span><div class="pane" style="animation:none">点架子上的一样东西，双击打开它</div></div></div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="diffBtn">说说两个架子的区别</button></div>
+<div class="diff" id="diff" hidden><div class="scroll"><table class="stack"><thead><tr><th>比一比</th><th class="pk">程序（架子 A）</th><th class="bl">文件（架子 B）</th></tr></thead><tbody>
+<tr><th>它是什么</th><td data-l="程序">会干活的工具</td><td data-l="文件">存下来的内容、作品</td></tr>
+<tr><th>像什么</th><td data-l="程序">烤箱、播放器</td><td data-l="文件">蛋糕、一首歌</td></tr>
+<tr><th>打开它</th><td data-l="程序">出来一个空白的工作台</td><td data-l="文件">要请一个程序来打开它</td></tr>
+<tr><th>一个对多个</th><td data-l="程序">一个画图程序能打开很多张画</td><td data-l="文件">一张画可以换别的程序打开</td></tr>
+</tbody></table></div></div>
+</div>
+<div class="kid"><p><b>程序</b>是会干活的工具：画图、浏览器、音乐播放器、游戏。</p><p><b>文件</b>是存下来的内容：你画的一张画、录的一首歌、写的一篇日记。</p><p>打开文件时，其实是<b>程序在帮你打开</b>。删掉一张画，画图程序还在；删掉画图程序，画还在，只是要换个程序来看。</p><p class="big disp">记住：程序是工具，文件是作品。</p></div></div></article>
+
+<article class="q" id="q01-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">文件夹为什么能帮我们找东西？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">比赛：最快找到 <span class="fchip">打字记录.txt</span></p>
+<div class="desk" id="desk"><p class="note">桌面乱糟糟的……先在这里找一次，再用文件夹找一次。</p></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="messyBtn">在乱桌面上找</button><button class="btn mnt" id="foldBtn" disabled>用文件夹再找</button><span class="note" id="deskN"></span></div>
+<div class="cmp" id="cmp" hidden></div>
+</div>
+<div class="kid"><p>文件夹像书包里的<b>分隔袋</b>：语文本放一格，文具放一格。</p><p>东西分好类，找的时候只要<b>先选对一格</b>，再在几样里挑，不用把所有东西翻一遍。</p><p>好名字也很重要：<b>"第02课"</b>比"新建文件夹(3)"好找多了。</p><p class="big disp">记住：先分类，再起好名字。</p></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--sky)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="#" aria-disabled="true" tabindex="-1"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../02/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'先看哪里'],[15,'材料去哪'],[15,'上次做到哪'],0,[10,'接收指令'],[15,'程序和文件'],[15,'文件夹']],'q01-');
+
+/* 小图标 */
+const ic=f=>{const e=f.split('.').pop();
+if(e==='png'||e==='jpg')return '<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4" fill="#ff7cbd" stroke="#1f1640" stroke-width="2"/><circle cx="8" cy="9" r="2.5" fill="#fff"/><path d="M4 19l6-6 4 4 3-3 4 4" fill="none" stroke="#1f1640" stroke-width="2" stroke-linejoin="round"/></svg>';
+if(e==='mp3')return '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#b28cff" stroke="#1f1640" stroke-width="2"/><path d="M10 16V7l7-2v9" fill="none" stroke="#1f1640" stroke-width="2"/><circle cx="8" cy="16" r="2.5" fill="#fff" stroke="#1f1640" stroke-width="1.5"/><circle cx="15" cy="14" r="2.5" fill="#fff" stroke="#1f1640" stroke-width="1.5"/></svg>';
+return '<svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5z" fill="#fff" stroke="#1f1640" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h9M8 15h9M8 19h6" stroke="#1f1640" stroke-width="2"/></svg>'};
+const FOLDER=(c='#ffd93b')=>`<svg viewBox="0 0 54 44"><path d="M3 6h17l5 6h26v29H3z" fill="${c}" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/></svg>`;
+
+/* 01-1 导游 */
+const TOUR=[[10,8,380,38,'顶部导航','这里告诉你在哪儿："课程目录"能看到全部 20 节课，左右两个按钮去上一课、下一课。'],
+[12,48,376,66,'课号和标题','橙色小标签写着"第 01 课 · 80 分钟"，大标题告诉你今天学什么。'],
+[12,114,376,34,'时间轴','今天的 80 分钟分成几段，中间有课间。点一段，页面就跳到那里。'],
+[12,150,376,88,'问题卡','每张卡一个问题：左边动手玩一玩，右边读一读、记口诀。'],
+[12,240,376,52,'底部游戏','学完了来闯关，看看自己记住了多少！']];
+let ts=-1;function tour(){const hl=$('#tourHL'),pin=$('#tourPin');if(ts<0){hl.setAttribute('opacity',0);pin.setAttribute('opacity',0);return}
+const t=TOUR[ts];hl.setAttribute('x',t[0]);hl.setAttribute('y',t[1]);hl.setAttribute('width',t[2]);hl.setAttribute('height',t[3]);hl.setAttribute('opacity',1);
+pin.setAttribute('transform',`translate(${t[0]+t[2]-6} ${t[1]+6})`);pin.setAttribute('opacity',1);$('#tourNo').textContent=ts+1;
+$('#tourSay').innerHTML=`<b>第 ${ts+1} 站 · ${t[4]}</b><br>${t[5]}`;$('#tourN').textContent=`${ts+1} / ${TOUR.length}`;$('#tourBtn').textContent=ts===TOUR.length-1?'从头再逛':'下一站'}
+$('#tourBtn').onclick=()=>{ts=ts>=TOUR.length-1?0:ts+1;tour()};
+
+/* 01-2 材料去哪 */
+const ST=[['老师的消息','<svg viewBox="0 0 56 56"><rect x="4" y="8" width="48" height="34" rx="12" fill="#ff7cbd" stroke="#1f1640" stroke-width="3"/><path d="M16 42l-4 10 12-10" fill="#ff7cbd" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M14 20h28M14 30h18" stroke="#1f1640" stroke-width="3"/></svg>','老师发来了一张"恐龙图片.png"。'],
+['浏览器的下载提示','<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="#38bdff" stroke="#1f1640" stroke-width="3"/><path d="M28 14v22M18 28l10 10 10-10" fill="none" stroke="#1f1640" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>','你点了"下载"。浏览器的角落里会出现一个下载提示，告诉你它下载好了。'],
+['"下载"文件夹','<svg viewBox="0 0 56 56"><path d="M3 12h18l5 6h27v30H3z" fill="#ffd93b" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M28 24v14M22 32l6 6 6-6" fill="none" stroke="#1f1640" stroke-width="3" stroke-linecap="round"/></svg>','下载的东西，电脑一般会放进"下载"文件夹：Mac 在"访达"的左边栏，Windows 在"此电脑"或"文件资源管理器"里。'],
+['我的课程 › 第01课','<svg viewBox="0 0 56 56"><path d="M3 12h18l5 6h27v30H3z" fill="#9be22d" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M28 23l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#fff" stroke="#1f1640" stroke-width="2" stroke-linejoin="round"/></svg>','把它拖进自己的"我的课程 › 第01课"文件夹。搬好家，下次一眼就找到！']];
+const TB=['点"下载"','打开"下载"文件夹','搬进我的课程','再走一遍'];
+let tp=0;function trip(){$('#trip').innerHTML=ST.map((s,k)=>`<div class="stn ${k===tp?'on':k<tp?'done':''}">${k<=tp?s[1]:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="#eee9fb" stroke="#c9c2dd" stroke-width="3" stroke-dasharray="6 5"/><text x="28" y="37" text-anchor="middle" font-size="26" font-weight="900" fill="#b3aacb">?</text></svg>'}<span class="nm">${k<=tp?s[0]:'第 '+(k+1)+' 站'}</span>${k===tp?'<span class="fchip">恐龙图片.png</span>':k<tp?'<span class="fchip ghost">走过了</span>':''}</div>`).join('');
+$('#tripSay').textContent=tp===0?'老师发来了一张"恐龙图片.png"。它会跑到哪儿去呢？跟着它走一趟！':ST[tp][2];$('#tripBtn').textContent=TB[tp];$('#tripBtn').hidden=tp===ST.length-1;$('#tripRe').hidden=tp!==ST.length-1}
+$('#tripBtn').onclick=()=>{if(tp<ST.length-1){tp++;trip()}};$('#tripRe').onclick=()=>{tp=0;trip()};trip();
+
+/* 01-3 线索 */
+const clues=$$('#clues button.clue');
+function cl(){const n=clues.filter(c=>c.getAttribute('aria-expanded')==='true').length;$('#cluesN').textContent=n<3?`还差 ${3-n} 条线索`:'线索齐了，可以下结论！';$('#concBtn').disabled=n<3}
+clues.forEach(c=>c.onclick=()=>{c.setAttribute('aria-expanded','true');$('p[hidden]',c)?.removeAttribute('hidden');const t=$('.tap',c);if(t)t.remove();cl()});
+$('#concBtn').onclick=()=>{$('#conc').hidden=false};
+$('#cluesRe').onclick=()=>{clues.forEach(c=>{c.setAttribute('aria-expanded','false');const p=$$('p',c);p[p.length-1].hidden=true;if(!$('.tap',c))p[0].insertAdjacentHTML('beforebegin','<p class="tap">点我翻开</p>')});$('#conc').hidden=true;cl()};cl();
+
+/* 01-4 输入处理输出 */
+const SV={kb:'<rect x="4" y="14" width="56" height="28" rx="6" fill="#fff" stroke="#1f1640" stroke-width="3"/><g fill="#ffd21f" stroke="#1f1640" stroke-width="1.5"><rect x="10" y="19" width="8" height="7" rx="2"/><rect x="21" y="19" width="8" height="7" rx="2"/><rect x="32" y="19" width="8" height="7" rx="2"/><rect x="43" y="19" width="10" height="7" rx="2"/><rect x="16" y="31" width="32" height="6" rx="2" fill="#ff4fa3"/></g>',
+ms:'<ellipse cx="32" cy="30" rx="16" ry="21" fill="#ff4fa3" stroke="#1f1640" stroke-width="3"/><line x1="32" y1="9" x2="32" y2="24" stroke="#1f1640" stroke-width="3"/>',
+mic:'<rect x="24" y="4" width="16" height="28" rx="8" fill="#a46bff" stroke="#1f1640" stroke-width="3"/><path d="M16 26a16 16 0 0 0 32 0M32 42v8M22 50h20" fill="none" stroke="#1f1640" stroke-width="3" stroke-linecap="round"/>',
+tch:'<rect x="16" y="2" width="32" height="50" rx="7" fill="#38bdff" stroke="#1f1640" stroke-width="3"/><circle cx="32" cy="26" r="7" fill="#fff" stroke="#1f1640" stroke-width="2"/><path d="M30 22l6 4-6 4z" fill="#1f1640"/>',
+scr:t=>`<rect x="4" y="4" width="56" height="38" rx="6" fill="#1f1640"/><text x="32" y="31" text-anchor="middle" font-size="20" font-weight="900" fill="#9be22d" font-family="ui-monospace,Menlo,monospace">${t}</text><path d="M24 42h16l3 9H21z" fill="#a46bff" stroke="#1f1640" stroke-width="2"/>`,
+spk:'<path d="M8 20h10l14-12v38L18 34H8z" fill="#ff7a1a" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M40 18q8 9 0 18M46 12q14 15 0 30" fill="none" stroke="#1f1640" stroke-width="3" stroke-linecap="round"/>'};
+const DV=[['按键盘上的 A','kb','键盘：A 键被按下了','明白：在光标那里写一个 A',SV.scr('A'),'屏幕：出现了字母 A'],
+['双击一个文件夹','ms','鼠标：在文件夹图标上点了两下','明白：把这个文件夹打开',SV.scr('▢▢'),'屏幕：弹出文件夹窗口'],
+['对麦克风说"你好"','mic','麦克风：收到一段声音','明白：把声音变成数字存起来',SV.spk,'音箱：播放"你好"的录音'],
+['手指点"播放"','tch','触摸屏：手指点在"播放"上','明白：开始放这首歌',SV.spk,'音箱：音乐响起来了']];
+$('#dev').innerHTML=DV.map((d,k)=>`<button class="btn" data-d="${k}" aria-pressed="false">${d[0]}</button>`).join('');
+let ipT=[];function ipo(k){ipT.forEach(clearTimeout);ipT=[];const d=DV[k];$$('#dev .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==k));
+const I=$('#ipI'),P=$('#ipP'),O=$('#ipO');[I,P,O].forEach(x=>x.classList.remove('lit'));
+$('#ipIsvg').innerHTML='';$('#ipOsvg').innerHTML='';$('.v',I).textContent='……';$('.v',P).textContent='……';$('.v',O).textContent='……';
+const step=[()=>{I.classList.add('lit');$('#ipIsvg').innerHTML=SV[d[1]];$('.v',I).textContent=d[2]},()=>{P.classList.add('lit');$('.v',P).textContent='CPU 和程序：'+d[3]},()=>{O.classList.add('lit');$('#ipOsvg').innerHTML=d[4];$('.v',O).textContent=d[5]}];
+step.forEach((f,i)=>ipT.push(setTimeout(f,calm?0:i*700)))}
+$$('#dev .btn').forEach(b=>b.onclick=()=>ipo(+b.dataset.d));
+
+/* 01-5 程序与文件 */
+const PRG=[['画图','<svg viewBox="0 0 26 26"><path d="M3 23l3-7L18 4l4 4L10 20z" fill="#ffd21f" stroke="#1f1640" stroke-width="2" stroke-linejoin="round"/></svg>'],['音乐播放器','<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#a46bff" stroke="#1f1640" stroke-width="2"/><path d="M10 8l8 5-8 5z" fill="#fff" stroke="#1f1640" stroke-width="1.5"/></svg>'],['记事本','<svg viewBox="0 0 26 26"><rect x="4" y="2" width="18" height="22" rx="3" fill="#9be22d" stroke="#1f1640" stroke-width="2"/><path d="M8 9h10M8 14h10M8 19h6" stroke="#1f1640" stroke-width="2"/></svg>']];
+const FIL=[['恐龙.png',0],['生日歌.mp3',1],['日记.txt',2]];
+const DINO='<svg viewBox="0 0 120 72"><rect width="120" height="72" rx="8" fill="#d6f3ff"/><path d="M20 60q6-30 30-26q14-18 26-4q-8 2-12 8q14 4 20 22z" fill="#9be22d" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><circle cx="66" cy="34" r="2.5" fill="#1f1640"/></svg>';
+const OPEN={p0:['画图','画图打开了：一张空白的画布，等你来画。','<svg viewBox="0 0 120 72"><rect x="10" y="6" width="100" height="60" rx="6" fill="#fff" stroke="#c9c2dd" stroke-width="3" stroke-dasharray="6 4"/></svg>'],
+p1:['音乐播放器','音乐播放器打开了：还没选歌，所以没有声音。','<svg viewBox="0 0 120 72"><rect x="10" y="30" width="100" height="10" rx="5" fill="#ece8ff"/><circle cx="14" cy="35" r="7" fill="#a46bff"/></svg>'],
+p2:['记事本','记事本打开了：一页空白，光标在一闪一闪。',''],
+f0:['画图 · 恐龙.png','画图程序打开了你的文件"恐龙.png"：画出现了！',DINO],
+f1:['音乐播放器 · 生日歌.mp3','音乐播放器打开了"生日歌.mp3"：祝你生日快乐～','<svg viewBox="0 0 120 72"><rect x="10" y="30" width="100" height="10" rx="5" fill="#ece8ff"/><rect x="10" y="30" width="46" height="10" rx="5" fill="#a46bff"/><circle cx="56" cy="35" r="7" fill="#ff4fa3" stroke="#1f1640" stroke-width="2"/></svg>'],
+f2:['记事本 · 日记.txt','记事本打开了"日记.txt"：今天我第一次上 AI 课……','']};
+$('#shA').innerHTML=PRG.map((p,k)=>`<button class="it" data-o="p${k}" aria-pressed="false">${p[1]}${p[0]}</button>`).join('');
+$('#shB').innerHTML=FIL.map((f,k)=>`<button class="it" data-o="f${k}" aria-pressed="false">${ic(f[0])}${f[0]}</button>`).join('');
+$$('.shelf .it').forEach(b=>b.onclick=()=>{const o=OPEN[b.dataset.o];$$('.shelf .it').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const f=b.dataset.o[0]==='f'?FIL[+b.dataset.o[1]][1]:-1;$$('#shA .it').forEach((x,k)=>{if(f===k)x.setAttribute('aria-pressed','true')});
+$('#scr').innerHTML=`<span class="ttl">${o[0]}</span><div class="pane">${o[2]}<span>${o[1]}</span></div>`});
+$('#diffBtn').onclick=()=>{$('#diff').hidden=false;$('#diffBtn').disabled=true};
+
+/* 01-6 文件夹 */
+const FS={'第01课':['恐龙小报.png','学习记录卡.txt','电脑小测.txt'],'第02课':['打字记录.txt','键盘图.png','错字练习.txt'],'图片':['春游1.jpg','春游2.jpg','小猫.jpg'],'音乐':['生日歌.mp3','小星星.mp3','跳绳节奏.mp3']};
+const LOOSE=Object.values(FS).flat().concat(['打字记录-旧.txt','新建文本.txt','截图1.png','截图2.png','作业草稿.txt','打字纪录.txt']);
+const GOAL='打字记录.txt';let mode='',clicks=0,t0=0,R={};
+const now=()=>performance.now();
+function messy(){mode='m';clicks=0;t0=now();$('#cmp').hidden=true;
+$('#desk').innerHTML=rnd(LOOSE).map(f=>`<button class="fl" data-f="${f}" style="transform:rotate(${(Math.random()*14-7).toFixed(1)}deg);margin:${(Math.random()*10).toFixed(0)}px ${(Math.random()*8).toFixed(0)}px">${ic(f)}${f}</button>`).join('');
+$('#deskN').textContent='找啊找……';bindFl()}
+function bindFl(){$$('#desk .fl').forEach(b=>b.onclick=()=>{if(!mode)return;clicks++;if(b.dataset.f===GOAL)found();else{b.classList.add('miss');$('#deskN').textContent='不是这个，再找找！'}})}
+function folders(path){mode='f';$('#desk').innerHTML=(path?`<span class="crumb">我的课程 › ${path}</span>`+FS[path].map(f=>`<button class="fl" data-f="${f}">${ic(f)}${f}</button>`).join('')+`<button class="fl" data-back>‹ 返回</button>`:`<span class="crumb">我的课程</span>`+Object.keys(FS).map(k=>`<button class="fd" data-k="${k}">${FOLDER(k==='图片'?'#ff7cbd':k==='音乐'?'#b28cff':'#ffd93b')}${k}</button>`).join(''));
+$$('#desk .fd').forEach(b=>b.onclick=()=>{clicks++;folders(b.dataset.k)});const bk=$('#desk [data-back]');if(bk)bk.onclick=()=>{clicks++;folders('')};
+$$('#desk .fl:not([data-back])').forEach(b=>b.onclick=()=>{if(!mode)return;clicks++;if(b.dataset.f===GOAL)found();else{b.classList.add('miss');$('#deskN').textContent='不是这个！'}})}
+function found(){if(!mode)return;const s=((now()-t0)/1000).toFixed(1);R[mode]=[clicks,s];$$('#desk .fl').forEach(b=>{if(b.dataset.f===GOAL)b.classList.add('hit')});
+if(mode==='m'){$('#deskN').textContent=`找到了！点了 ${clicks} 次，用了 ${s} 秒。`;$('#foldBtn').disabled=false}
+else{$('#deskN').textContent=`找到了！点了 ${clicks} 次，用了 ${s} 秒。`;const m=R.m;$('#cmp').innerHTML=`<div style="background:#ffd9e4">乱放的桌面<b>${m?m[1]+' 秒':'—'}</b>点了 ${m?m[0]:'—'} 次：18 个名字挨个看，还有长得很像的"打字纪录.txt"</div><div style="background:var(--lime)">分好的文件夹<b>${s} 秒</b>点了 ${clicks} 次：先选"第02课"，再挑文件</div>`;$('#cmp').hidden=false}
+mode=''}
+$('#messyBtn').onclick=messy;$('#foldBtn').onclick=()=>{mode='f';clicks=0;t0=now();$('#deskN').textContent='先选一个文件夹……';folders('')};
+
+/* 游戏 */
+const IC={p:'<svg viewBox="0 0 46 52"><circle cx="23" cy="26" r="15" fill="#fff" stroke="#1f1640" stroke-width="3"/><g stroke="#1f1640" stroke-width="5" stroke-linecap="round"><path d="M23 4v6M23 42v6M4 26h6M36 26h6M10 13l4 4M32 35l4 4M36 13l-4 4M14 35l-4 4"/></g><circle cx="23" cy="26" r="6" fill="#1f1640"/></svg>',
+f:'<svg viewBox="0 0 46 52"><path d="M8 4h20l10 10v34H8z" fill="#fff" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M14 24h18M14 32h18M14 40h12" stroke="#1f1640" stroke-width="3"/></svg>',
+d:'<svg viewBox="0 0 46 52"><path d="M3 12h14l4 5h22v26H3z" fill="#ffd93b" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/></svg>'};
+quiz($('#game'),{title:'游戏 · 电脑小管家',sub:'电脑里的东西来报到了！它是程序、文件，还是文件夹？',ask:'它是……',
+opts:[{k:'p',t:'程序',c:'#9db8ff',icon:IC.p},{k:'f',t:'文件',c:'#ff9ad5',icon:IC.f},{k:'d',t:'文件夹',c:'#ffe066',icon:IC.d}],
+badge:['小管家还在实习，回去看看第 5、6 题再来！','能干的小管家！再细心一点就满分。','金牌电脑小管家！什么东西都分得清清楚楚！'],
+cards:[{q:'双击它，会打开一个能画画的窗口，里面一片空白',a:'p',why:'它是会干活的工具，打开后等你来画。'},
+{q:'妈妈发给你的"春游照片.jpg"',a:'f',why:'照片是存下来的内容，要用看图程序打开。'},
+{q:'打开它，里面整整齐齐放着"第01课""第02课"',a:'d',why:'能装别的文件、帮你分类的，是文件夹。'},
+{q:'你用来上网、打开课程页的浏览器',a:'p',why:'浏览器是帮你打开网页的工具。'},
+{q:'你写完并保存好的"打字练习.txt"',a:'f',why:'你打的字被存成了一个文件。'},
+{q:'电脑里专门收下载东西的"下载"',a:'d',why:'"下载"是一个文件夹，下载的东西默认都住在这里。'},
+{q:'能帮你算 25 × 4 的计算器',a:'p',why:'它会算数，是一个小程序。'},
+{q:'你用手机录下的"生日歌.m4a"',a:'f',why:'录好的声音被存成了文件，要用播放器来放。'},
+{q:'桌面上的"我的课程"，点开有一堆东西',a:'d',why:'装着很多东西、用来分类的，是文件夹。'},
+{q:'能打开"生日歌.mp3"、让它唱起来的音乐播放器',a:'p',why:'播放器是工具，歌才是文件。'}]});
+}
+</script>
+</body></html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 06 课 · 把想法变成项目 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 06-1 烦恼雷达 */
+.worry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wb{font:inherit;font-weight:800;font-size:15px;min-height:118px;border:0;border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;display:grid;justify-items:center;align-content:center;gap:6px;padding:10px 8px;box-shadow:0 5px 0 #e2dcf7;transition:transform .15s}
+.wb svg{width:48px;height:48px}
+.wb:hover{transform:translateY(-3px) rotate(-1deg)}
+.wb[aria-pressed=true]{background:var(--lemon);box-shadow:0 5px 0 color-mix(in srgb,var(--lemon) 60%,#1d1235);transform:rotate(-2deg)}
+.seed{margin-top:12px;border-radius:24px;padding:14px 18px;background:#fff;font-size:18px;font-weight:700;min-height:92px;box-shadow:5px 5px 0 var(--aqua)}
+.seed .to{display:block;margin-top:6px;color:var(--dk);background:var(--lime);border-radius:14px;padding:6px 12px;animation:popIn .35s ease-out}
+/* 06-2 愿望变问题 */
+.cloud{position:relative;margin:4px auto 14px;max-width:420px;background:#fff;border-radius:60px;padding:18px 26px;text-align:center;font-size:22px;font-weight:900;box-shadow:6px 6px 0 #c9c2dd}
+.cloud{isolation:isolate}.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%;z-index:-1}
+.cloud:before{width:60px;height:60px;top:-24px;left:22%}.cloud:after{width:44px;height:44px;top:-16px;right:24%}
+.slts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slt{border-radius:20px;padding:10px;background:#fff;text-align:center;min-height:92px;box-shadow:0 4px 0 #e2dcf7}
+.slt b{display:block;font-size:14px;color:var(--soft)}
+.slt span{display:block;font-size:18px;font-weight:900;margin-top:4px}
+.slt.on{background:var(--s);box-shadow:0 4px 0 color-mix(in srgb,var(--s) 60%,#1d1235)}
+.slt.on span{animation:popIn .35s ease-out}
+.qout{margin-top:12px;border-radius:22px;padding:14px 18px;background:var(--lime);color:var(--dk);font-size:20px;font-weight:900;animation:popIn .35s ease-out}
+/* 06-3 用户卡 */
+.uc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:24px;padding:14px;box-shadow:5px 5px 0 var(--aqua);margin-top:12px}
+.uc svg{width:120px;height:120px}
+.uc ul{margin:6px 0 0;padding-left:1.2em;font-weight:700}
+.uc li{animation:popIn .35s ease-out}
+/* 06-4 第一版 */
+.cake{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 10px}
+.feats{display:flex;flex-wrap:wrap;gap:8px}
+.park{margin-top:12px;border-radius:22px;padding:12px 16px;background:#fff;font-weight:800;animation:popIn .35s ease-out}
+.park .tags .tg{background:#ece8ff}
+/* 06-5 讲给 AI */
+.pbs{display:grid;gap:8px}
+.pb{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;align-items:center}
+.pb b{font-size:14px;border-radius:999px;padding:3px 10px;background:var(--s);color:var(--dk);text-align:center}
+.pb .pc2{width:100%}
+/* 06-6 做好了 */
+.ck2{margin-top:12px;animation:popIn .35s ease-out}
+@media(max-width:720px){.worry{grid-template-columns:repeat(2,minmax(0,1fr))}.slts{grid-template-columns:minmax(0,1fr)}.uc{grid-template-columns:minmax(0,1fr);justify-items:center}.pb{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../03-05/#lesson-5"><b>‹</b>第 05 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../07/"><b>›</b>第 07 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-06" style="--c:var(--aqua)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 06 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">从一个小烦恼，到一个真项目</h1>
+<p class="lead">好项目常常从一句"要是……就好了"开始。今天我们把一个模糊的愿望，一步步变成明确的问题、清楚的第一版，再讲给 AI 听，最后写下"怎样才算做好了"。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="一个亮着的灯泡沿着小路变成一张计划纸，再变成一枚起飞的小火箭，小聊和小码在旁边加油">
+<rect width="500" height="400" fill="#a46bff"/>
+<g fill="#fff"><circle cx="60" cy="40" r="4"/><circle cx="210" cy="26" r="3"/><circle cx="470" cy="160" r="4"/><circle cx="300" cy="70" r="3"/></g>
+<rect y="336" width="500" height="64" fill="#14d3c0" stroke="#1f1640" stroke-width="4"/>
+<path d="M90 230 Q170 330 250 250 T420 120" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<path d="M90 96a46 46 0 0 1 28 82v18h-56v-18a46 46 0 0 1 28-82z" fill="#ffd93b"/>
+<rect x="66" y="196" width="48" height="12" rx="4" fill="#fff"/><rect x="72" y="208" width="36" height="12" rx="4" fill="#fff"/>
+<path d="M78 150l12 14 12-14" fill="none" stroke-width="4"/>
+</g>
+<g stroke="#ffd93b" stroke-width="5" stroke-linecap="round"><path d="M90 70v-16M40 106l-14-6M140 106l14-6M54 74l-10-10M126 74l10-10"/></g>
+<g transform="rotate(-6 250 250)" stroke="#1f1640" stroke-width="4"><rect x="200" y="200" width="104" height="122" rx="12" fill="#fff"/><g stroke-width="3"><path d="M216 232l6 6 10-12M216 262l6 6 10-12M216 292l6 6 10-12"/><path d="M242 234h46M242 264h46M242 294h30"/></g></g>
+<g transform="rotate(35 410 110)" stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<path d="M410 40c26 22 30 60 18 100h-36c-12-40-8-78 18-100z" fill="#ff4fa3"/>
+<circle cx="410" cy="90" r="13" fill="#4cc9ff"/>
+<path d="M392 120l-20 26 24-6zM428 120l20 26-24-6z" fill="#ffd93b"/>
+<path d="M398 142q12 34 24 0z" fill="#ff8a3d"/>
+</g>
+<use href="#bChat" x="22" y="236" width="86" height="100"/>
+<use href="#bCode" x="392" y="232" width="86" height="104"/>
+<g font-family="PingFang SC,sans-serif" font-weight="900" font-size="22" fill="#1f1640" text-anchor="middle">
+<rect x="46" y="20" width="88" height="34" rx="17" fill="#fff" stroke="#1f1640" stroke-width="3"/><text x="90" y="44">想法</text>
+<rect x="208" y="160" width="88" height="34" rx="17" fill="#fff" stroke="#1f1640" stroke-width="3"/><text x="252" y="184">计划</text>
+<rect x="330" y="188" width="88" height="34" rx="17" fill="#fff" stroke="#1f1640" stroke-width="3"/><text x="374" y="212">项目</text></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+<article class="q" id="q06-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">怎样从生活里发现题目？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">打开"烦恼雷达"：点一个生活里的小烦恼，看看它能长成什么题目。</p>
+<div class="worry" id="worry"></div>
+<div class="seed" id="seed">每个烦恼里都藏着一颗种子。先点一个试试！</div>
+</div>
+<div class="kid"><p>好题目不用去天上找，它常常藏在<b>抱怨</b>里。</p><p>听到"又忘了""好麻烦""要是……就好了"，就赶紧把它记进你的<b>点子本</b>。</p><p>先从<b>身边的小烦恼</b>开始：自己的、家人的、同学的。不用一上来就想着拯救世界。</p><p class="big disp">记住：烦恼就是题目的种子。</p></div></div></article>
+
+<article class="q" id="q06-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">怎样把愿望改成明确的问题？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row" id="wishTabs" style="margin-bottom:18px"></div>
+<div class="cloud" id="cloud"></div>
+<div class="slts" id="slts"></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="wishBtn">变明确一步</button><span class="note" id="wishN"></span></div>
+<div id="qout"></div>
+</div>
+<div class="kid"><p>愿望像一朵<b>云</b>：软软的，抓不住。"超酷""好玩""让大家"都说不清到底要做什么。</p><p>把它变成一个<b>明确的问题</b>，要说清三件事：</p><ul class="steps"><li><i style="background:var(--pink)">谁</i>帮谁？</li><li><i style="background:var(--lemon)">时</i>在什么时候、什么地方？</li><li><i style="background:var(--sky)">事</i>让他更容易做到什么？</li></ul><p class="big disp">记住：怎样帮谁，在何时，做到啥？</p></div></div></article>
+
+<article class="q" id="q06-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">谁会在什么时候用它？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800">项目：<span class="tg" style="background:var(--lime)">浇水提醒小网页</span></p>
+<div class="ctl" style="margin-top:10px"><span>谁会用它？</span><div class="row" id="who"></div></div>
+<div class="ctl"><span>什么时候用？</span><div class="row" id="when"></div></div>
+<div class="uc"><svg id="ucFace" viewBox="0 0 120 120"></svg><div><b class="disp" style="font-size:22px" id="ucT">用户卡</b><ul id="ucL"><li style="list-style:none;margin-left:-1.2em;color:var(--soft)">两个都选好，看看设计会怎么变</li></ul></div></div>
+</div>
+<div class="kid"><p>动手之前，先画一张<b>用户卡</b>：<b>谁</b>会用？在<b>什么时候、什么地方</b>用？那时候他<b>着急吗</b>？</p><p>同一个浇水提醒，给奶奶用，字就要<b>大</b>；早上赶时间用，就要<b>一眼看懂</b>。</p><p>换几个按钮试试，看看设计会怎么变。</p><p class="big disp">记住：先想清谁在用，再动手做。</p></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q06-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">第一个版本该留下哪一件事？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<svg class="cake" viewBox="0 0 420 170" role="img" aria-label="左边是一个做好的小纸杯蛋糕，能吃；右边是一个搭了一半的三层大蛋糕，还不能吃">
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<path d="M60 96h80l-10 56H70z" fill="#ff8a3d"/><path d="M52 98q0-46 48-46t48 46z" fill="#ff7cbd"/><circle cx="100" cy="44" r="10" fill="#ff4d5e"/>
+<rect x="230" y="120" width="160" height="34" rx="6" fill="#ffd93b"/><rect x="250" y="84" width="120" height="36" rx="6" fill="#fff" stroke-dasharray="8 6"/><rect x="270" y="50" width="80" height="34" rx="6" fill="#fff" stroke-dasharray="8 6"/>
+<path d="M240 120V30M380 120V30M240 40h140" fill="none" stroke-width="3"/></g>
+<g font-family="PingFang SC,sans-serif" font-weight="900" font-size="17" text-anchor="middle" fill="#1f1640"><text x="100" y="20">小蛋糕：能吃了</text><text x="310" y="20">大蛋糕：还在搭</text></g>
+</svg>
+<p style="font-weight:800;margin-bottom:8px">"浇水提醒"的点子太多啦！第一版只能留<b>一件</b>：</p>
+<div class="feats" id="feats"></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="featBtn" disabled>就留这一件</button><button class="btn" id="featRe">重选</button></div>
+<div id="featRes"></div>
+</div>
+<div class="kid"><p>第一个版本叫<b>第一版</b>。它不用什么都有，只要把<b>最核心的一件事</b>做好、能用。</p><p>怎么挑？问自己：<b>"去掉它，这个项目还能解决那个烦恼吗？"</b>不能，就是它了。</p><p>别的好点子不是扔掉，先放进<b>"以后再做"停车场</b>。</p><p class="big disp">记住：先做一个能吃的小蛋糕。</p></div></div></article>
+
+<article class="q" id="q06-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">怎么把想法讲给 AI 听？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">点亮积木，拼出你要交给小码的话：</p>
+<div class="pbs" id="pbs"></div>
+<div class="prompt" id="pPrompt">你的话会出现在这里</div>
+<div class="row"><button class="btn blu" id="pSend">发给小码</button><span class="note">AI 回答是课堂示意</span></div>
+<div class="who" style="margin-top:12px"><svg><use href="#bCode"/></svg>小码的回答</div>
+<div class="aib" id="pAns" style="box-shadow:5px 5px 0 var(--blue);border-color:var(--blue)">还没收到你的话。</div>
+</div>
+<div class="kid"><p>把项目讲给 AI，就像给一位<b>新来的同学交代任务</b>。他很能干，可他不认识奶奶，也不知道你家的绿萝。</p><p>要讲清六件事：<b>做什么、给谁用、什么时候用、第一版只做什么、怎样算做好、有什么限制</b>。</p><p>少说一块，AI 就只能<b>猜</b>，猜错了还得重来。</p><p class="big disp">记住：交代清楚，AI 才不用猜。</p></div></div></article>
+
+<article class="q" id="q06-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">什么叫“这个功能做好了”？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box" style="padding-bottom:70px">
+<p style="font-weight:800;margin-bottom:10px">下面哪些句子是<b>能试出来的</b>"做好了"标准？点亮它们：</p>
+<div class="hl" id="dn"></div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="dnShow">看答案</button><span class="res" id="dnRes"></span></div>
+<div class="ck2" id="ck2" hidden><p style="font-weight:800;margin:6px 0 8px">现在当验收员：打开网页，一条条试一试。</p><div class="check" id="chk"></div></div>
+<span class="stamp disp" id="stamp">做好了！</span></div>
+<div class="kid"><p>"做好了"不是一种<b>感觉</b>，而是一张<b>验收清单</b>。</p><p>好标准写成<b>"做了什么 → 看到什么"</b>，谁来试，都能得到同样的结果。</p><p>"很好看""很厉害"每个人想的都不一样，试不出来，要改写成能检查的话。</p><p class="big disp">记住：能试出来，才算做好了。</p></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--pink)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../03-05/#lesson-5"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../07/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'发现题目'],[15,'愿望变问题'],[15,'谁在用'],0,[10,'第一版'],[15,'讲给 AI'],[15,'做好了']],'q06-');
+
+/* 06-1 烦恼雷达 */
+const WR=[['早上总找不到红领巾','<path d="M6 12h36L24 40z" fill="#ff4d5e" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="16" r="5" fill="#ff4d5e" stroke="#1f1640" stroke-width="3"/>','做一个"出门前检查"清单网页：红领巾、水壶、作业，一样一样打勾，全勾完才出门。'],
+['老忘记给绿萝浇水','<path d="M12 30h24l-3 14H15z" fill="#ff8a3d" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M24 30C24 18 14 14 8 16c2 8 8 12 16 14zM24 30c0-12 10-18 16-16-2 8-8 14-16 16z" fill="#9be22d" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>','做一个浇水提醒：到了浇水那天，屏幕上出现一盆"口渴"的小绿萝。'],
+['弟弟看不懂钟表','<circle cx="24" cy="24" r="19" fill="#fff" stroke="#1f1640" stroke-width="3"/><path d="M24 24V12M24 24l8 5" stroke="#1f1640" stroke-width="3.5" stroke-linecap="round"/>','做一个认钟小游戏：拨一拨指针，说出现在是几点，答对了亮星星。'],
+['背单词好无聊','<rect x="6" y="10" width="36" height="28" rx="5" fill="#4cc9ff" stroke="#1f1640" stroke-width="3"/><text x="24" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#1f1640" font-family="Fredoka,sans-serif">ABC</text>','做一个单词翻翻卡：正面是英文，翻过来是图片和中文。'],
+['图书角的书借了不还','<path d="M6 12q9-4 18 0v28q-9-4-18 0zM24 12q9-4 18 0v28q-9-4-18 0z" fill="#b28cff" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>','做一个借书登记表：谁借了哪本、哪天该还，一眼就能看到。'],
+['下雨天不知道带不带伞','<path d="M6 24a18 18 0 0 1 36 0z" fill="#ff7cbd" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M24 24v14a4 4 0 0 1-8 0" fill="none" stroke="#1f1640" stroke-width="3" stroke-linecap="round"/>','做一个"今天带伞吗"小卡片：早上看一眼，就知道今天会不会下雨。']];
+$('#worry').innerHTML=WR.map((w,k)=>`<button class="wb" data-w="${k}" aria-pressed="false"><svg viewBox="0 0 48 48">${w[1]}</svg>${w[0]}</button>`).join('');
+$$('#worry .wb').forEach(b=>b.onclick=()=>{const w=WR[+b.dataset.w];$$('#worry .wb').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#seed').innerHTML=`烦恼：${w[0]}<span class="to">→ 可以做成的题目：${w[2]}</span>`});
+
+/* 06-2 愿望变问题 */
+const WS=[{w:'我想要一个超酷的游戏',s:['三年级的同学','课间 5 分钟','把乘法口诀练熟'],q:'怎样帮三年级的同学，在课间 5 分钟里，用游戏把乘法口诀练熟？'},
+{w:'我想让大家都爱看书',s:['我们班的同学','午休的时候','很快找到自己想看的书'],q:'怎样帮我们班的同学，在午休的时候，很快找到自己想看的书？'},
+{w:'我希望再也不迟到',s:['我自己','早上 7 点到 7 点半','按时收拾好出门'],q:'怎样帮我自己，在早上 7 点到 7 点半之间，按时收拾好出门？'}];
+const SL=[['谁','var(--pink)'],['什么时候','var(--lemon)'],['做到什么','var(--sky)']];
+let wi=0,wn=0;function wish(){const W=WS[wi];$('#wishTabs').innerHTML=WS.map((x,k)=>`<button class="btn" aria-pressed="${k===wi}" data-k="${k}">愿望 ${k+1}</button>`).join('');
+$('#cloud').textContent='"'+W.w+'"';
+$('#slts').innerHTML=SL.map((s,k)=>`<div class="slt ${k<wn?'on':''}" style="--s:${s[1]}"><b>${s[0]}</b><span>${k<wn?W.s[k]:'？'}</span></div>`).join('');
+$('#qout').innerHTML=wn>=3?`<div class="qout">明确的问题：${W.q}</div>`:'';
+$('#wishN').textContent=`${wn} / 3`;$('#wishBtn').textContent=wn>=3?'再变一次':'变明确一步';
+$$('#wishTabs .btn').forEach(b=>b.onclick=()=>{wi=+b.dataset.k;wn=0;wish()})}
+$('#wishBtn').onclick=()=>{wn=wn>=3?0:wn+1;wish()};wish();
+
+/* 06-3 用户卡 */
+const WHO=[['我自己','#ffd93b','可以用我最喜欢的恐龙当主题'],['奶奶','#ff7cbd','字和按钮都要很大，少用英文和小图标'],['全班同学','#4cc9ff','要写清每盆花由谁负责，还能轮流值日']];
+const WHEN=[['早上出门前','打开就看到一句话："今天要浇"或"今天不用"，一秒看懂'],['周末在家','时间多，可以多放几张照片，记录绿萝长高了多少'],['放学回家时','回到家的时候弹出提醒，配一声小铃铛']];
+const FACE=c=>`<circle cx="60" cy="60" r="54" fill="${c}" stroke="#1f1640" stroke-width="4"/><circle cx="44" cy="54" r="6" fill="#1f1640"/><circle cx="76" cy="54" r="6" fill="#1f1640"/><path d="M44 76q16 12 32 0" stroke="#1f1640" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+let hu=-1,hn=-1;function uc(){$('#who').innerHTML=WHO.map((w,k)=>`<button class="btn" aria-pressed="${k===hu}" data-u="${k}">${w[0]}</button>`).join('');$('#when').innerHTML=WHEN.map((w,k)=>`<button class="btn" aria-pressed="${k===hn}" data-n="${k}">${w[0]}</button>`).join('');
+$('#ucFace').innerHTML=FACE(hu<0?'#ece8ff':WHO[hu][1])+(hu<0?'<text x="60" y="110" text-anchor="middle" font-size="14" font-weight="900" fill="#5b5275">?</text>':'');
+if(hu<0||hn<0){$('#ucT').textContent='用户卡';$('#ucL').innerHTML='<li style="list-style:none;margin-left:-1.2em;color:var(--soft)">两个都选好，看看设计会怎么变</li>'}
+else{$('#ucT').textContent=`${WHO[hu][0]} · ${WHEN[hn][0]}`;$('#ucL').innerHTML=`<li>因为是${WHO[hu][0]}用：${WHO[hu][2]}</li><li>因为在${WHEN[hn][0]}用：${WHEN[hn][1]}</li>`}
+$$('#who .btn').forEach(b=>b.onclick=()=>{hu=+b.dataset.u;uc()});$$('#when .btn').forEach(b=>b.onclick=()=>{hn=+b.dataset.n;uc()})}uc();
+
+/* 06-4 第一版 */
+const FT=[['提醒我浇水',1],['换皮肤',0],['植物小百科',0],['浇水排行榜',0],['拍照记录长高',0],['背景音乐',0]];
+let fp=-1;const fOrder=rnd(FT.map((f,k)=>k));
+function feats(){$('#feats').innerHTML=fOrder.map(k=>`<button class="pc2" style="--s:var(--lemon)" aria-pressed="${k===fp}" data-f="${k}">${FT[k][0]}</button>`).join('');$('#featBtn').disabled=fp<0;
+$$('#feats .pc2').forEach(b=>b.onclick=()=>{fp=+b.dataset.f;$('#featRes').innerHTML='';feats()})}
+$('#featBtn').onclick=()=>{const ok=FT[fp][1],rest=FT.filter((f,k)=>!f[1]&&k!==fp).map(f=>f[0]),core=FT.find(f=>f[1])[0];
+$('#featRes').innerHTML=`<div class="msg-res park" style="background:${ok?'var(--lime)':'#ffd9e4'}">${ok?'选对了！"提醒我浇水"就是这个项目的心脏：没有它，就解决不了"忘记浇水"这个烦恼。':`"${FT[fp][0]}"是个好点子，可是只有它的话，绿萝还是会被忘记。去掉"${core}"，这个项目就解决不了原来的烦恼。`}</div>`+
+`<div class="park"><span>"以后再做"停车场：</span><div class="tags">${(ok?rest:FT.filter(f=>!f[1]).map(f=>f[0])).map(t=>`<span class="tg">${t}</span>`).join('')}</div></div>`};
+$('#featRe').onclick=()=>{fp=-1;$('#featRes').innerHTML='';feats()};feats();
+
+/* 06-5 讲给 AI */
+const PB=[['做什么','做一个浇水提醒的小网页','#ff4fa3','你要我做的是什么东西？'],['给谁用','给我奶奶用，她眼睛不太好','#ffd93b','是给谁用的？'],['什么时候用','她每天早上看一次','#4cc9ff','什么时候用它？'],['第一版只做','只做一件事：点"浇过了"，就记下今天的日期','#35e0a1','第一版要先做哪一件事？'],['怎样算做好','打开网页能看到"上次浇水：几月几日"，关掉再打开也还在','#ff8a3d','做到什么样，算做好了？'],['限制','只用一个 HTML 文件，字要大，不要登录和广告','#b28cff','有没有不能做、或者必须做到的事？']];
+const pon=new Set();
+$('#pbs').innerHTML=PB.map((p,k)=>`<div class="pb" style="--s:${p[2]}"><b>${p[0]}</b><button class="pc2" data-p="${k}" aria-pressed="false">${p[1]}</button></div>`).join('');
+function pp(){$('#pPrompt').textContent=pon.size?'小码，'+[...pon].sort().map(k=>PB[k][1]).join('；')+'。':'你的话会出现在这里';$('#pAns').textContent='还没收到你的话。'}
+$$('#pbs .pc2').forEach(b=>b.onclick=()=>{const k=+b.dataset.p;pon.has(k)?pon.delete(k):pon.add(k);b.setAttribute('aria-pressed',pon.has(k));pp()});
+$('#pSend').onclick=()=>{const n=pon.size,miss=PB.filter((p,k)=>!pon.has(k)).map(p=>'· '+p[3]).join('\n'),o=$('#pAns');
+if(n===0)o.textContent='你还什么都没说呢！先点亮几块积木吧。';
+else if(n<=2)o.textContent='嗯……我不太明白你要什么。我只能先问问你：\n'+miss;
+else if(n<6)o.textContent='我大概懂了，可以先猜着做一个。不过猜错了你可能还得重来，最好先告诉我：\n'+miss;
+else o.textContent='收到，很清楚！我的计划：\n1. 新建一个 index.html，页面上放一个大大的"浇过了"按钮，字号调大。\n2. 点按钮时，把今天的日期记在浏览器里。\n3. 页面顶部显示"上次浇水：几月几日"。\n4. 做完我会自己检查：点一下、关掉再打开，看看日期还在不在。'};
+
+/* 06-6 做好了 */
+const DN=[['网页很好看。',0,'说不清：每个人觉得好看的不一样'],['点"浇过了"按钮后，页面上马上显示今天的日期。',1,'能试：点一下就知道'],['奶奶会很喜欢。',0,'说不清：可以改成"奶奶自己点一次就会用"'],['关掉网页再打开，上次浇水的日期还在。',1,'能试：关掉再打开看看'],['功能很强大。',0,'说不清：强大是多强大？'],['在奶奶的手机上打开，不用放大就能看清字。',1,'能试：拿奶奶的手机看一看']];
+$('#dn').innerHTML=DN.map((d,k)=>`<button class="sn ${d[1]?'nope':'need'}" aria-pressed="false" data-d="${k}">${d[0]}<small>${d[2]}</small></button>`).join('');
+$$('#dn .sn').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+$('#dnShow').onclick=()=>{$('#dn').classList.add('shown');const g=$$('#dn .sn').filter(b=>(b.getAttribute('aria-pressed')==='true')===!!DN[b.dataset.d][1]).length;$('#dnRes').textContent=`你判断对了 ${g} / ${DN.length} 句。绿字是能试出来的标准。`;
+$('#chk').innerHTML=DN.filter(d=>d[1]).map(d=>`<label><input type="checkbox">${d[0]}</label>`).join('');$('#ck2').hidden=false;$('#stamp').classList.remove('on')};
+$('#chk').addEventListener('change',()=>$('#stamp').classList.toggle('on',$$('#chk input').length>0&&$$('#chk input').every(c=>c.checked)));
+
+/* 游戏 · 项目小教练 */
+quiz($('#game'),{title:'游戏 · 项目小教练',sub:'同学们交来了项目想法。你当教练：能开工了吗？',ask:'这个想法……',
+opts:[{k:'ok',t:'清楚，能开工',c:'#9be22d'},{k:'vague',t:'太模糊',c:'#ff8fa3'},{k:'big',t:'太大了',c:'#ffd21f'}],
+badge:['教练还要多练练，回去看看第 2、4、6 题！','靠谱的教练！再细心一点就满分了。','金牌项目教练！一眼就看出能不能开工！'],
+cards:[{q:'"我想做一个好玩的东西。"',a:'vague',why:'做什么、给谁玩，都没说。'},
+{q:'"我要做一个有 100 关、能全国联网对战的大游戏，下周交。"',a:'big',why:'一周做不完，先挑一关做好再说。'},
+{q:'"帮三年级同学在课间 1 分钟里练乘法口诀的小网页。"',a:'ok',why:'谁、什么时候、做什么，都清清楚楚。'},
+{q:'"做好了的标准：看起来很厉害。"',a:'vague',why:'"厉害"试不出来，要写成"做了什么，看到什么"。'},
+{q:'"做好了的标准：点\'开始\'后出现一道题，答对就亮一颗星。"',a:'ok',why:'谁来试都能检查，是好标准。'},
+{q:'"第一版要有：登录、排行榜、皮肤商店、聊天室和 50 关。"',a:'big',why:'第一版只留一件最核心的事，别的进停车场。'},
+{q:'"第一版只做一件事：每天早上 8 点提醒我给绿萝浇水。"',a:'ok',why:'只留核心的一件事，马上就能开工。'},
+{q:'"对 AI 说：帮我做个网页。"',a:'vague',why:'AI 只能乱猜：什么网页？给谁用？'},
+{q:'"对 AI 说：做一个给奶奶用的网页，只有一个大按钮，点一下就记下\'今天吃过药了\'，字要大。"',a:'ok',why:'做什么、给谁、第一版、限制都说到了。'},
+{q:'"我的题目：让全世界的人再也不会迷路。"',a:'big',why:'太大啦！先从"我们学校的新同学找教室"这样的小题目开始。'}]});
+}
+</script>
+</body></html>

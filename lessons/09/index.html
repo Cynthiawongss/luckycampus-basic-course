@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 09 课 · 3D 建模最优解与成品 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 09 课专用 */
+.guess{font-weight:800;background:#fff;border-radius:18px;padding:10px 14px;margin-bottom:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--q) 50%,#fff)}
+.rv{animation:popIn .35s ease-out}
+.viz{display:block;width:100%;height:auto;background:#fff;border-radius:20px}
+.spot{cursor:pointer}
+.spot circle{transition:transform .2s}
+.spot:hover circle,.spot:focus-visible circle{transform:scale(1.15);transform-box:fill-box;transform-origin:center}
+.spot:focus-visible{outline:none}
+.spot:focus-visible circle{stroke:#2f6bff;stroke-width:5}
+.clues{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.clues li{background:#fff;border-radius:14px;padding:8px 12px;font-weight:700;font-size:16px;border-left:8px solid var(--violet);animation:popIn .35s ease-out}
+.vd{margin-top:10px;border-radius:18px;padding:11px 15px;background:#fff;font-weight:800;min-height:48px}
+.vd.ok{background:var(--lime)}.vd.bad{background:#ffc2cf}
+.sort{display:grid;gap:10px}
+.task2{background:#fff;border-radius:20px;padding:10px 14px;box-shadow:0 4px 0 color-mix(in srgb,var(--q) 40%,#fff)}
+.task2 p{font-weight:800}
+.task2 .row{margin-top:6px}
+.task2 .btn{min-height:38px;padding:4px 14px;font-size:15px}
+.task2 small{display:block;margin-top:6px;font-weight:800;font-size:15px}
+.task2.y small{color:#1f8a3a}.task2.n small{color:#d4006f}
+.det3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sym{border-radius:22px;padding:12px;background:#fff;text-align:center;box-shadow:0 5px 0 color-mix(in srgb,var(--q) 45%,#fff)}
+.sym svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
+.sym h3{font-size:19px;margin:4px 0}
+.sym .btn{min-height:38px;padding:4px 14px;font-size:15px}
+.sym .why{text-align:left;font-size:15px;margin-top:8px;font-weight:600}
+.sym .why b{display:block;color:#6b3df0}
+.sym.open{background:color-mix(in srgb,var(--lemon) 30%,#fff)}
+.lab2{display:grid;gap:10px}
+.lab2 .ctl{margin:0}
+.lab2 .btn{min-height:40px;padding:4px 14px;font-size:15px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+.cmp figure{margin:0;background:#fff;border-radius:18px;padding:8px;text-align:center;font-weight:800;font-size:15px}
+.cmp svg{width:100%;height:auto;display:block}
+.log{margin-top:10px}
+.log table{font-size:15px}
+.log th:first-child{width:4.5em}
+@media(max-width:900px){.det3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.det3,.cmp{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../08/"><b>‹</b>第 08 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../10/"><b>›</b>第 10 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-09" style="--c:var(--violet)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 09 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">从想法到成品：先看清楚，再试印改进</h1>
+<p class="lead">好模型不是一次就成功的。今天我们学会建模前先观察，挑最省力的建模方法，把要求写清楚交给 AI；再打一个小样，像侦探一样看现象、找原因，每次只改一个条件。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="黄色的 Agent 拿着放大镜，检查桌上一排越改越好的火箭小样">
+<rect width="500" height="400" fill="#ffe680"/>
+<circle cx="70" cy="70" r="40" fill="#ff3ea5" stroke="#1f1640" stroke-width="4"/>
+<rect y="300" width="500" height="100" fill="#a46bff" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<g transform="translate(40 196)"><path d="M30 0 L50 34 V100 H10 V34 Z" fill="#ffb3b3"/><path d="M10 70 L-6 100 H10 Z M50 70 L66 100 H50 Z" fill="#ff8f8f"/><path d="M4 100 q6 16 12 2 q6 18 12 0" fill="none" stroke="#ff4d5e"/></g>
+<g transform="translate(150 186)"><path d="M30 0 L50 34 V110 H10 V34 Z" fill="#ffd0a8"/><path d="M10 78 L-6 110 H10 Z M50 78 L66 110 H50 Z" fill="#ffa25e"/><circle cx="30" cy="54" r="9" fill="#fff"/></g>
+<g transform="translate(260 172)"><path d="M30 0 L52 36 V124 H8 V36 Z" fill="#9be22d"/><path d="M8 88 L-10 124 H8 Z M52 88 L70 124 H52 Z" fill="#2fb34a"/><circle cx="30" cy="60" r="10" fill="#38bdff"/></g>
+</g>
+<g font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#1f1640" text-anchor="middle"><text x="70" y="336">v1</text><text x="180" y="336">v2</text><text x="290" y="336">v3</text></g>
+<text x="300" y="150" font-size="34" font-weight="900" fill="#2fb34a" font-family="PingFang SC,sans-serif">✓</text>
+<use href="#bAgent" x="340" y="150" width="140" height="150"/>
+<g transform="translate(352 108)"><circle r="28" fill="#fff" stroke="#1f1640" stroke-width="6"/><circle r="18" fill="#d6f3ff"/><line x1="20" y1="20" x2="40" y2="44" stroke="#1f1640" stroke-width="10" stroke-linecap="round"/></g>
+<g><rect x="150" y="40" width="200" height="60" rx="20" fill="#fff" stroke="#1f1640" stroke-width="4"/><text x="250" y="79" text-anchor="middle" font-size="22" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">每次只改一处！</text></g>
+<g fill="#38bdff" stroke="#1f1640" stroke-width="3"><circle cx="470" cy="40" r="10"/><rect x="440" y="340" width="18" height="18" rx="4" transform="rotate(20 449 349)"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q09-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">看图建模之前该观察什么？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:8px">要做一个火箭钥匙扣。点图上的问号，找出建模前要看的线索：</p>
+<svg class="viz" viewBox="0 0 320 250" id="obsSvg" role="img" aria-label="火箭钥匙扣参考图，上面有可以点的问号">
+<rect width="320" height="250" fill="#fff"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<path d="M90 186 L60 222 H100 Z M230 186 L260 222 H220 Z" fill="#ff7a1a"/>
+<path d="M160 30 C196 52 220 92 220 130 V214 H100 V130 C100 92 124 52 160 30 Z" fill="#a46bff"/>
+<circle cx="160" cy="62" r="9" fill="#fff"/>
+<circle cx="160" cy="130" r="26" fill="#38bdff"/>
+<rect x="126" y="214" width="68" height="14" rx="4" fill="#ffd21f"/></g>
+<path d="M30 30 V228" stroke="#5b5275" stroke-width="2"/><path d="M24 30 H36 M24 228 H36" stroke="#5b5275" stroke-width="2"/><text x="40" y="134" font-size="13" font-weight="900" fill="#5b5275" font-family="PingFang SC,sans-serif">? mm</text>
+<g id="spots"></g>
+</svg>
+<div class="readout" style="margin-top:8px"><span class="tg" style="background:var(--lemon)" id="obsN">找到 0 / 6 条线索</span></div>
+<ul class="clues" id="clues"></ul></div>
+<div class="kid"><p class="guess">先猜一猜：拿到一张图，马上动手建模，会漏掉什么？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>动手之前先当<b>观察员</b>，看六样：<b>由哪些基本形组成</b>、<b>真实尺寸</b>（毫米）、哪里<b>对称</b>、哪里要<b>开孔</b>、哪些<b>细节太细</b>打不出来、<b>哪一面贴平台</b>。</p>
+<p>把这些写在纸上，建模就像照着清单搭积木，不会做到一半才发现孔太小、尺寸不对。</p>
+<p class="big disp">记住：先看清楚，再动手。</p></div></div></div></article>
+
+<article class="q" id="q09-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">手工拖形状还是让代码生成？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box"><p style="font-weight:800;margin-bottom:8px">这些活儿，哪种方法更省力？</p><div class="sort" id="sort"></div>
+<div class="readout" style="margin-top:10px"><span class="tg" style="background:var(--lemon)" id="sortN">已判断 0 / 6</span></div></div>
+<div class="kid"><p class="guess">先猜一猜：在 Blender 里用鼠标拖，和写代码生成，哪个更好？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p><b>手工拖</b>适合“看着感觉调”的东西：表情、毛发、歪歪扭扭的可爱造型。</p>
+<p><b>代码生成</b>适合<b>重复多、尺寸要准、以后还想改</b>的东西：一圈 12 个孔、30 级台阶，改一个变量就全都变。这样的代码还能请 AI 帮忙写。</p>
+<p>最优解常常是<b>两手都用</b>：代码搭准确的骨架，手工修有感觉的细节。</p>
+<p class="big disp">记住：重复和精确交给代码，感觉交给手。</p></div></div></div></article>
+
+<article class="q" id="q09-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">发给 AI 的建模要求该写什么？</h2><span class="min">15 分钟</span></div>
+<div class="qb one"><div class="lab"><div class="slots" id="slots"></div>
+<div class="out"><div class="meter" aria-hidden="true"><i id="meter"></i></div><p class="note" id="meterN">要求写清楚了 0 / 5 块</p>
+<div class="prompt" id="pPrompt">先在左边每一行挑一块积木。</div>
+<button class="btn hot" id="pSend">发给 AI</button>
+<div class="who"><svg><use href="#bCode"/></svg>小码的回复</div><div class="aib" id="pAns">（按“发给 AI”以后才会回复）</div></div></div>
+<div class="kid" style="margin-top:16px"><p class="guess">先猜一猜：只说“帮我做个火箭”，AI 会做出你想要的那个吗？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>AI 看不见你脑子里的火箭。一份好的建模要求有五块：<b>做什么</b>、<b>尺寸</b>（写毫米数）、<b>结构</b>（孔、平底、厚度）、<b>打印条件</b>（材料、要不要支撑）、<b>交付什么</b>（比如一段 Blender Python 脚本）。</p>
+<p>拿到结果后，还要<b>自己检查</b>：打开模型量一量，和要求一条条对。</p>
+<p class="big disp">记住：写清楚五块，AI 才不用猜。</p></div></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q09-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">屏幕上的模型为什么要试印？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:8px">一个小盒子和它的盖子（切开看里面）：</p>
+<div class="row" id="fitBtns"><button class="btn" data-f="0" aria-pressed="true">屏幕上看</button><button class="btn" data-f="1" aria-pressed="false">真的打出来</button><button class="btn" data-f="2" aria-pressed="false">留 0.2 mm 间隙再打</button></div>
+<svg class="viz" viewBox="0 0 320 200" id="fitSvg" role="img" aria-label="盖子的凸起和盒子的开口" style="margin-top:10px"></svg>
+<div class="vd" id="fitVd">屏幕上，盖子刚好能盖上。真的打出来也一样吗？</div>
+<div id="fitCost" hidden><div class="bars"><div class="bar"><span>整个盒子</span><div class="tr"><i style="width:100%"></i></div><em>3 小时</em></div><div class="bar"><span>试印小样</span><div class="tr"><i class="pick" style="width:9%"></i></div><em>15 分</em></div></div><p class="note">只打盖子边上一小圈来试，十几分钟就知道合不合适。</p></div></div>
+<div class="kid"><p class="guess">先猜一猜：屏幕上严丝合缝的盖子，打出来还能盖上吗？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>屏幕上的模型是<b>完美的</b>；真实的塑料会被挤得<b>胖一点点</b>，冷下来还会<b>缩一点</b>，孔会变小、凸起会变大。</p>
+<p>所以先打一个<b>小样</b>：只打最关键的一小块，看看<b>装不装得进、字清不清楚、结不结实</b>。发现问题，改了再打大的，省时间又省耗材。</p>
+<p class="big disp">记住：先打小样，再打大件。</p></div></div></div></article>
+
+<article class="q" id="q09-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">哪种现象能帮我们找原因？</h2><span class="min">15 分钟</span></div>
+<div class="qb one"><p style="font-weight:800;margin-bottom:10px">打印医生出诊！先看症状，猜猜原因，再翻开看：</p><div class="det3" id="syms"></div>
+<div class="kid" style="margin-top:16px"><p class="guess">先猜一猜：打坏的作品，是不是只能扔掉？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>打坏的作品是<b>最好的线索</b>！每一种<b>现象</b>都在悄悄告诉我们原因：翘边说明<b>第一层没粘牢</b>，拉丝说明<b>太热或耗材受潮</b>，下垂说明<b>缺支撑</b>。</p>
+<p>像医生一样：<b>先看清现象</b>，拍照记下来，再猜原因、想办法。</p>
+<p class="big disp">记住：先看现象，再找原因。</p></div></div></div></article>
+
+<article class="q" id="q09-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">怎样只改一个条件再比较？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800">问题：小样上全是细细的“蜘蛛丝”（拉丝）。原来的设置是：温度 230 ℃ · 层高 0.20 · 速度普通 · 橙色耗材。</p>
+<div class="lab2" id="lab" style="margin-top:10px"></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="labRun">打一次对比</button><button class="btn" id="labReset">改回原来</button><span class="note" id="labCnt">改了 0 个条件</span></div>
+<div class="fb" id="labFb" role="status"></div>
+<div class="cmp" id="labCmp" hidden><figure><svg viewBox="0 0 140 100" id="cmpA"></svg>原来</figure><figure><svg viewBox="0 0 140 100" id="cmpB"></svg>这一次</figure></div>
+<div class="log scroll" id="labLog"></div></div>
+<div class="kid"><p class="guess">先猜一猜：一次把温度、速度、层高全改了，变好了，能知道是谁的功劳吗？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>科学家做实验有个规矩：<b>每次只改一个条件</b>，其他的都<b>保持不变</b>，这叫<b>公平比较</b>。</p>
+<p>结果变了，就知道是这一个条件的作用；没变，就知道<b>不是它</b>，划掉再试下一个。每次都<b>记下来</b>：改了什么、结果怎样。</p>
+<p class="big disp">记住：一次只改一个，结果才说得清。</p></div></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--violet)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../08/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../10/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'先观察'],[15,'手工还是代码'],[15,'写给 AI'],0,[10,'为什么试印'],[15,'看现象找原因'],[15,'只改一个']],'q09-');
+const ink='#1f1640';
+$$('.rvb').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.hidden=true});
+
+/* 9-1 观察线索 */
+const SP=[[160,96,'基本形','机身是圆角的长条，头是尖尖的弧形，两边各一片三角形翅膀，中间一个圆窗户。'],
+[48,170,'真实尺寸','图上没写多大！要问清楚或拿尺子量：比如长 50 mm、宽 25 mm、厚 4 mm。'],
+[184,52,'开孔','头上要留一个直径约 4 mm 的小孔穿钥匙圈，孔边至少留 2 mm 厚，不然一拉就断。'],
+[262,200,'对称','左右两边一模一样，可以只做一半，再用“镜像”复制另一半。'],
+[204,140,'太细的细节','窗户边框如果比 1 mm 还细，喷头画不出来，要加粗一点。'],
+[160,236,'贴平台的面','背面是平平的，平放在平台上就不用支撑。']];
+const found=new Set();
+$('#spots').innerHTML=SP.map((s,i)=>`<g class="spot" data-i="${i}" tabindex="0" role="button" aria-label="线索 ${i+1}"><circle cx="${s[0]}" cy="${s[1]}" r="14" fill="#ffd21f" stroke="${ink}" stroke-width="3"/><text x="${s[0]}" y="${s[1]+6}" text-anchor="middle" font-size="17" font-weight="900" fill="${ink}" font-family="PingFang SC,sans-serif">?</text></g>`).join('');
+function spot(g){const i=+g.dataset.i;if(found.has(i))return;found.add(i);$('circle',g).setAttribute('fill','#9be22d');$('text',g).textContent='✓';
+$('#clues').insertAdjacentHTML('beforeend',`<li><b>${SP[i][2]}：</b>${SP[i][3]}</li>`);$('#obsN').textContent=found.size===SP.length?'6 条线索全找到了！':`找到 ${found.size} / 6 条线索`}
+$$('#spots .spot').forEach(g=>{g.onclick=()=>spot(g);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();spot(g)}}});
+
+/* 9-2 手工还是代码 */
+const TK=[['捏一个表情夸张、歪歪扭扭的小怪兽脸','h','手工拖：要一边看一边调感觉，代码很难写出“可爱”。'],
+['在圆盘边上排一圈 12 个一样的小孔','c','代码生成：一个循环转 12 次，每个孔又一样又准。'],
+['做 30 级一样高的台阶','c','代码生成：重复的事交给循环，不用拖 30 次。'],
+['把鼻子往左挪一点点，看着顺眼就行','h','手工拖：按 G 拖一下，眼睛说了算。'],
+['杯子要正好 40 mm 高，以后还想改成 60 mm','c','代码生成：把高度写成变量，改一个数字就变。'],
+['给小狗雕出毛茸茸的耳朵','h','手工拖：用雕刻工具慢慢刷出来。']];
+let sorted=0;
+$('#sort').innerHTML=TK.map((t,i)=>`<div class="task2" data-i="${i}"><p>${t[0]}</p><div class="row"><button class="btn" data-a="h">手工拖</button><button class="btn" data-a="c">代码生成</button></div><small hidden></small></div>`).join('');
+$$('#sort .task2').forEach(d=>$$('.btn',d).forEach(b=>b.onclick=()=>{const t=TK[+d.dataset.i],ok=b.dataset.a===t[1];
+$$('.btn',d).forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x===b)});d.classList.add(ok?'y':'n');const s=$('small',d);s.hidden=false;s.textContent=(ok?'对！':'换个想法：')+t[2];
+sorted++;$('#sortN').textContent=sorted===TK.length?'全部判断完！最优解常常是两种一起用。':`已判断 ${sorted} / 6`}));
+
+/* 9-3 建模要求积木 */
+const SL=[['做什么','#ff3ea5',['做个火箭',0],['做一个火箭形状的钥匙扣',1]],
+['尺寸','#ffd21f',['大一点',0],['长 50 mm、宽 25 mm、厚 4 mm',1]],
+['结构','#38bdff',['好看就行',0],['头上留 4 mm 小孔，背面是平的',1]],
+['打印条件','#9be22d',['（不写）',0],['用 PLA 打印，不想加支撑',1]],
+['交付什么','#a46bff',['随便',0],['写一段 Blender Python 脚本，并告诉我怎么导出 STL',1]]];
+const pick=SL.map(()=>-1);
+$('#slots').innerHTML=SL.map((s,i)=>`<div class="slot" style="--s:${s[1]}"><h3><i></i>${s[0]}</h3><div class="pieces">${[s[2],s[3]].map((p,j)=>`<button class="pc2" data-s="${i}" data-j="${j}" aria-pressed="false">${p[0]}</button>`).join('')}</div></div>`).join('');
+function promptUpd(){const n=pick.filter((p,i)=>p>=0&&SL[i][2+p][1]).length;$('#meter').style.width=n/5*100+'%';$('#meterN').textContent=`要求写清楚了 ${n} / 5 块`;
+const parts=pick.map((p,i)=>p>=0&&SL[i][2+p][0]!=='（不写）'?SL[i][2+p][0]:'').filter(Boolean);$('#pPrompt').textContent=parts.length?'请帮我：'+parts.join('；')+'。':'先在左边每一行挑一块积木。';
+$('#pAns').textContent='（按“发给 AI”以后才会回复）';return n}
+$$('#slots .pc2').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;pick[i]=+b.dataset.j;$$(`#slots .pc2[data-s="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));promptUpd()});
+$('#pSend').onclick=()=>{const n=promptUpd(),c=i=>pick[i]>=0&&SL[i][2+pick[i]][1];let a;
+if(pick.every(p=>p<0))a='你还没有写要求哦，先挑几块积木吧！';
+else if(n<=2)a='我先猜着做了一个……\n· 做成了 20 厘米高的火箭摆件（你说“大一点”）\n· 没有孔，挂不到书包上\n· 底下尖尖的，要打很多支撑\n这是你想要的吗？要不要告诉我尺寸和用途？';
+else if(n<5)a='好的，我做了一个火箭钥匙扣，不过还有几处我是猜的：\n'+(c(1)?'':'· 尺寸不知道，我随便定了 8 厘米\n')+(c(2)?'':'· 不确定要不要孔，先没留\n')+(c(3)?'':'· 不知道用什么材料，可能需要支撑\n')+(c(4)?'':'· 不知道你要什么文件，只给了一张效果图\n')+(c(0)?'':'· 不知道做来干什么，先做成了摆件\n')+'补上这几条，我就能做准。';
+else a='明白！计划如下：\n1. 机身：50 × 25 mm，厚 4 mm，背面平，平放不用支撑\n2. 头部开一个 4 mm 的孔，孔边留 2 mm\n3. 附上 Blender Python 脚本：长、宽、厚、孔径都写成变量，方便你改\n4. 运行后：文件 → 导出 → STL，再放进 Bambu Studio 选 PLA 切片\n建议先打一个小样，量一量孔能不能穿进钥匙圈。';
+$('#pAns').textContent=a};
+
+/* 9-4 试印：盖子能不能装进 */
+const FIT=[{peg:60,hole:60,ok:1,t:'屏幕上：凸起 6.0 mm，开口 6.0 mm，看起来正好能盖上。'},
+{peg:64,hole:56,ok:0,t:'卡住了！塑料挤出来胖了一点，凸起变大、开口变小，盖子压不进去。幸好只是一个小样！'},
+{peg:64,hole:68,ok:1,t:'这次在模型里把开口加大 0.2 mm（留出间隙），打出来刚好盖上，松紧合适！'}];
+let fit=0;
+function drawFit(){const f=FIT[fit],cx=160,dropY=f.ok?86:50;
+let g=`<rect x="40" y="110" width="${cx-f.hole/2-40}" height="70" fill="#a46bff" stroke="${ink}" stroke-width="4"/><rect x="${cx+f.hole/2}" y="110" width="${280-cx-f.hole/2}" height="70" fill="#a46bff" stroke="${ink}" stroke-width="4"/><rect x="${cx-f.hole/2}" y="140" width="${f.hole}" height="40" fill="#efe7ff" stroke="${ink}" stroke-width="4"/>`;
+g+=`<g transform="translate(0 ${dropY-86})"><rect x="40" y="50" width="240" height="30" rx="6" fill="#ff7a1a" stroke="${ink}" stroke-width="4"/><rect x="${cx-f.peg/2}" y="78" width="${f.peg}" height="${f.ok?54:30}" fill="#ffa25e" stroke="${ink}" stroke-width="4"/></g>`;
+g+=`<text x="300" y="40" text-anchor="end" font-size="30" font-weight="900" fill="${f.ok?'#2fb34a':'#ff4d5e'}" font-family="PingFang SC,sans-serif">${f.ok?'✓':'✗'}</text><text x="20" y="196" font-size="13" font-weight="900" fill="#5b5275" font-family="PingFang SC,sans-serif">紫色：盒子 · 橙色：盖子</text>`;
+$('#fitSvg').innerHTML=g;const v=$('#fitVd');v.textContent=f.t;v.className='vd'+(fit?(f.ok?' ok':' bad'):'')}
+$$('#fitBtns .btn').forEach(b=>b.onclick=()=>{fit=+b.dataset.f;$$('#fitBtns .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFit();if(fit)$('#fitCost').hidden=false});
+drawFit();$('#fitVd').textContent='屏幕上，盖子刚好能盖上。真的打出来也一样吗？点第二个按钮试试。';
+
+/* 9-5 打印医生 */
+const SY=[['翘边','<rect x="10" y="66" width="130" height="8" fill="#ff3ea5"/><path d="M24 64 L30 30 H120 L126 64 Z" fill="#ffa25e" stroke="#1f1640" stroke-width="3" stroke-linejoin="round" transform="rotate(-6 126 64)"/>','第一层没粘牢','平台上有手指油、温度不够或角太尖。洗干净平台，在角上加一圈“耳朵”（brim）。'],
+['拉丝','<rect x="10" y="78" width="130" height="8" fill="#ff3ea5"/><rect x="24" y="30" width="26" height="48" fill="#ffa25e" stroke="#1f1640" stroke-width="3"/><rect x="100" y="30" width="26" height="48" fill="#ffa25e" stroke="#1f1640" stroke-width="3"/><path d="M50 40 Q75 48 100 38 M50 52 Q75 62 100 50 M50 64 Q75 70 100 62" fill="none" stroke="#ff7a1a" stroke-width="1.5"/>','太热或耗材受潮','喷头移动时滴出细丝。温度调低一点，把耗材烘干、放进密封袋。'],
+['下垂一团','<rect x="10" y="78" width="130" height="8" fill="#ff3ea5"/><rect x="62" y="30" width="26" height="48" fill="#ffa25e" stroke="#1f1640" stroke-width="3"/><rect x="20" y="22" width="110" height="12" fill="#ffa25e" stroke="#1f1640" stroke-width="3"/><path d="M24 36 q5 18 10 2 q5 22 10 0 q5 18 10 0 M98 36 q5 20 10 0 q5 18 10 2 q4 14 8 -2" fill="none" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/>','悬空没有托住','加支撑，或者换个朝向，让平的那面朝下。'],
+['一道道台阶','<rect x="10" y="78" width="130" height="8" fill="#ff3ea5"/><path d="M30 78 V66 H40 V54 H52 V44 H66 V36 H84 V44 H98 V54 H110 V66 H120 V78 Z" fill="#ffa25e" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>','层高太大','圆圆的地方要更光滑，就把层高调小，比如 0.20 改成 0.12。'],
+['装不进去','<rect x="20" y="50" width="44" height="30" fill="#a46bff" stroke="#1f1640" stroke-width="3"/><rect x="86" y="50" width="44" height="30" fill="#a46bff" stroke="#1f1640" stroke-width="3"/><rect x="58" y="14" width="34" height="34" fill="#ffa25e" stroke="#1f1640" stroke-width="3"/><path d="M110 18 l14 14 m0 -14 l-14 14" stroke="#ff4d5e" stroke-width="4" stroke-linecap="round"/>','塑料胖了一点点','打出来的孔会变小、凸起会变大。在模型里留 0.2 mm 左右的间隙。'],
+['一团面条','<rect x="10" y="78" width="130" height="8" fill="#ff3ea5"/><path d="M30 76 C20 40 70 70 60 40 C50 10 100 60 90 30 C84 12 130 40 112 76 C100 50 70 80 50 60" fill="none" stroke="#ff7a1a" stroke-width="3"/>','模型中途掉了','模型从平台上脱开，喷头只能对着空气挤。先看第一层粘牢了再走开，必要时加 brim。']];
+$('#syms').innerHTML=SY.map((s,i)=>`<div class="sym"><svg viewBox="0 0 150 90" role="img" aria-label="${s[0]}的样子">${s[1]}</svg><h3 class="disp">${s[0]}</h3><button class="btn lem" data-y="${i}">看原因</button><div class="why" hidden><b>原因：${s[2]}</b>${s[3]}</div></div>`).join('');
+$$('#syms [data-y]').forEach(b=>b.onclick=()=>{const d=b.parentElement;$('.why',d).hidden=false;d.classList.add('open');b.hidden=true});
+
+/* 9-6 只改一个条件 */
+const VAR=[['temp','温度',['230 ℃','220 ℃','210 ℃']],['lh','层高',['0.20','0.12']],['spd','速度',['普通','慢']],['col','耗材颜色',['橙色','蓝色']]];
+const cur={temp:0,lh:0,spd:0,col:0};let runs=0;const log=[];
+$('#lab').innerHTML=VAR.map(v=>`<div class="ctl"><span>${v[1]}</span><div class="row">${v[2].map((t,j)=>`<button class="btn" data-v="${v[0]}" data-j="${j}" aria-pressed="${j===0}">${t}</button>`).join('')}</div></div>`).join('');
+const changed=()=>VAR.filter(v=>cur[v[0]]!==0);
+function labUpd(){const c=changed();$('#labCnt').textContent=`和原来比，改了 ${c.length} 个条件`;$$('#lab .btn').forEach(b=>b.setAttribute('aria-pressed',cur[b.dataset.v]===+b.dataset.j))}
+$$('#lab .btn').forEach(b=>b.onclick=()=>{cur[b.dataset.v]=+b.dataset.j;labUpd()});
+$('#labReset').onclick=()=>{Object.keys(cur).forEach(k=>cur[k]=0);labUpd()};
+function towers(n,col){let s=`<rect x="6" y="84" width="128" height="8" fill="#ff3ea5"/><rect x="18" y="26" width="24" height="58" fill="${col}" stroke="#1f1640" stroke-width="3"/><rect x="98" y="26" width="24" height="58" fill="${col}" stroke="#1f1640" stroke-width="3"/>`;
+for(let i=0;i<n;i++){const y=34+i*7;s+=`<path d="M42 ${y} Q70 ${y+6+(i%2)*4} 98 ${y-2}" fill="none" stroke="${col}" stroke-width="1.6"/>`}return s}
+$('#labRun').onclick=()=>{const c=changed(),f=$('#labFb');
+if(c.length===0){f.className='fb on fn';f.textContent='什么都没改，打出来当然和原来一样。先改一个条件吧！';return}
+runs++;let res,strings=7;
+if(c.length>1){f.className='fb on fn';f.textContent=`你一次改了 ${c.length} 个条件（${c.map(v=>v[1]).join('、')}）。就算变好了，也说不清是谁的功劳。这次不算，改回只剩一个再试！`;res='改太多，看不出原因';
+log.push([runs,c.map(v=>v[1]+' → '+v[2][cur[v[0]]]).join('，'),res]);drawLog();$('#labCmp').hidden=true;return}
+const v=c[0];
+if(v[0]==='temp'){strings=cur.temp===1?3:0;res=cur.temp===1?'拉丝少了一些':'几乎没有拉丝了！';f.className='fb on fy';f.textContent=`公平比较！只改了温度：${res}说明温度太高就是原因之一。`}
+else{res='拉丝和原来差不多';f.className='fb on fy';f.textContent=`公平比较！只改了${v[1]}，${res}，说明问题不在${v[1]}，划掉它，再试别的条件。`}
+const col=cur.col===1?'#38bdff':'#ffa25e';$('#cmpA').innerHTML=towers(7,'#ffa25e');$('#cmpB').innerHTML=towers(strings,col);$('#labCmp').hidden=false;
+log.push([runs,v[1]+' → '+v[2][cur[v[0]]],res]);drawLog()};
+function drawLog(){$('#labLog').innerHTML=`<table class="stack"><thead><tr><th>第几次</th><th>改了什么</th><th>结果</th></tr></thead><tbody>${log.map(r=>`<tr><th>第 ${r[0]} 次</th><td data-l="改了什么">${r[1]}</td><td data-l="结果">${r[2]}</td></tr>`).join('')}</tbody></table>`}
+
+/* 游戏 */
+quiz($('#game'),{title:'游戏 · 打印医生',sub:'打坏的小样来看病了！该开哪一张“药方”？',ask:'这个小样应该……',
+opts:[{k:'a',t:'加支撑 / 换朝向',c:'#38bdff'},{k:'b',t:'调低温度 / 烘干耗材',c:'#ff8fa3'},{k:'c',t:'擦平台 / 查第一层',c:'#9be22d'}],
+badge:['回去翻翻第 5 题的病历，再来当医生！','不错的打印医生，再细心一点就满分了！','金牌打印医生！看一眼就知道病因！'],
+cards:[{q:'蘑菇的帽檐下面垂下来乱糟糟的一团',a:'a',why:'帽檐悬空没人托，要加支撑。'},
+{q:'两座小塔之间全是细细的蜘蛛丝',a:'b',why:'拉丝多半是太热或耗材受潮。'},
+{q:'方块的一个角翘起来，离开了平台',a:'c',why:'第一层没粘牢，先把平台擦干净。'},
+{q:'打到一半，模型被喷头撞倒，后面全是一团面条',a:'c',why:'模型从平台上掉了，要让第一层粘牢。'},
+{q:'拱门顶上那段很长的横梁塌下来了',a:'a',why:'太长的桥要托住，或者换个方向摆。'},
+{q:'耗材在窗边放了一个月，打出来表面起泡、还拉丝',a:'b',why:'耗材吸了水，要烘干，用完放回密封袋。'},
+{q:'第一层的线一条一条分开，中间有缝，没压扁',a:'c',why:'第一层出了问题，检查平台和第一层设置。'},
+{q:'机器人伸出去的手臂下面全是乱线',a:'a',why:'手臂悬空，需要支撑。'},
+{q:'尖尖的耳朵之间挂着一根根细毛',a:'b',why:'细毛就是拉丝，温度调低一点试试。'},
+{q:'有人用手摸过平台，这次模型一点都粘不住',a:'c',why:'手指上的油会让塑料粘不住，洗干净平台。'}]});
+}
+</script>
+</body></html>

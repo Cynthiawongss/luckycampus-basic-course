@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 07 课 · 认识 3D 打印与 Bambu Studio · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 07 课专用 */
+.guess{font-weight:800;background:#fff;border-radius:18px;padding:10px 14px;margin-bottom:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--q) 50%,#fff)}
+.rv{animation:popIn .35s ease-out}
+.viz{display:block;width:100%;height:auto;background:#fff;border-radius:20px}
+#nozzle{transition:transform .32s ease-in-out}
+.spool{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.lbl{background:#fff;border-radius:18px;padding:12px;border:3px dashed var(--dk);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lbl h3{grid-column:1/-1;font-size:20px;text-align:center}
+.lb{font:inherit;font-weight:900;font-size:16px;min-height:46px;border:0;border-radius:14px;background:var(--well);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #e2dcf7;padding:6px 8px}
+.lb[aria-pressed=true]{background:var(--q);color:var(--dk);box-shadow:0 4px 0 color-mix(in srgb,var(--q) 60%,#1d1235)}
+.say{min-height:70px;margin-top:12px;font-size:17px}
+.vd{margin-top:10px;border-radius:18px;padding:11px 15px;background:#fff;font-weight:800;min-height:48px}
+.vd.ok{background:var(--lime)}.vd.bad{background:#ffc2cf}
+.stats{display:grid;gap:8px;margin-top:12px}
+.stats .bar{grid-template-columns:5.2em minmax(0,1fr) 5.6em}
+.sn.open small{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.legend .btn{min-height:40px;padding:4px 14px;font-size:15px}
+.legend .btn i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-1px;border:2px solid #1d1235}
+.slic{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center}
+.slic h4{margin:0 0 4px;font-size:14px;color:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--pink);height:30px}
+.readout{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.readout span{background:#fff;border-radius:999px;padding:4px 12px;font-weight:900;font-size:15px}
+@media(max-width:600px){.spool,.slic{grid-template-columns:minmax(0,1fr)}.spool svg{max-width:150px;margin:0 auto}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../06/"><b>‹</b>第 06 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../08/"><b>›</b>第 08 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-07" style="--c:var(--orange)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 07 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">3D 打印机：一层一层，把图变成真东西</h1>
+<p class="lead">电脑里的模型怎么变成能拿在手里的小玩意？今天我们认识打印机和它吃的“塑料面条”，再学会用 Bambu Studio 把模型切成薄片、看懂预览，然后再按下打印。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="一台 3D 打印机正在一层一层打印橙色小火箭，旁边是一卷耗材和蓝色的小码">
+<rect width="500" height="400" fill="#8fd8ff"/>
+<circle cx="440" cy="62" r="38" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<rect y="336" width="500" height="64" fill="#9be22d" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<rect x="150" y="58" width="226" height="282" rx="22" fill="#fff"/>
+<rect x="170" y="92" width="186" height="196" rx="12" fill="#2b1f5c"/>
+<rect x="170" y="112" width="186" height="12" fill="#a46bff"/>
+<rect x="180" y="262" width="166" height="14" rx="4" fill="#ff3ea5"/>
+<rect x="208" y="248" width="110" height="14" rx="4" fill="#ff7a1a"/>
+<rect x="212" y="234" width="102" height="14" rx="4" fill="#ffa25e"/>
+<rect x="220" y="220" width="86" height="14" rx="4" fill="#ff7a1a"/>
+<rect x="226" y="206" width="74" height="14" rx="4" fill="#ffa25e"/>
+<rect x="232" y="192" width="62" height="14" rx="4" fill="#ff7a1a"/>
+<rect x="236" y="104" width="54" height="34" rx="8" fill="#ffd21f"/>
+<path d="M252 138 L274 138 L263 158 Z" fill="#ff7a1a"/>
+<rect x="190" y="304" width="60" height="18" rx="9" fill="#14d3c0"/>
+<circle cx="340" cy="313" r="10" fill="#ff3ea5"/>
+</g>
+<path d="M263 160 L263 176" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round"/>
+<path d="M120 150 C150 100 210 70 252 104" fill="none" stroke="#ff7a1a" stroke-width="5"/>
+<g stroke="#1f1640" stroke-width="4"><circle cx="86" cy="160" r="58" fill="#ff7a1a"/><circle cx="86" cy="160" r="40" fill="#ffa25e"/><circle cx="86" cy="160" r="16" fill="#fff"/></g>
+<path d="M54 140 A40 40 0 0 1 104 124" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<rect x="56" y="226" width="64" height="26" rx="6" fill="#fff" stroke="#1f1640" stroke-width="3"/><text x="88" y="245" text-anchor="middle" font-size="16" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">PLA</text>
+<use href="#bCode" x="384" y="196" width="112" height="132"/>
+<g><rect x="340" y="110" width="140" height="56" rx="20" fill="#fff" stroke="#1f1640" stroke-width="4"/><path d="M420 164 L430 186 L440 164" fill="#fff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/><rect x="418" y="160" width="24" height="8" fill="#fff"/><text x="410" y="146" text-anchor="middle" font-size="20" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">一层又一层！</text></g>
+<g fill="#ff3ea5" stroke="#1f1640" stroke-width="3"><rect x="30" y="40" width="18" height="18" rx="4" transform="rotate(20 39 49)"/><circle cx="30" cy="310" r="9"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q07-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">打印机怎样把图变成物体？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<svg class="viz" viewBox="0 0 340 280" role="img" aria-label="打印机喷头一层一层地在平台上叠出小火箭">
+<rect x="10" y="20" width="320" height="16" rx="8" fill="#a46bff" stroke="#1f1640" stroke-width="3"/>
+<g id="layers"></g>
+<rect x="40" y="236" width="260" height="16" rx="5" fill="#ff3ea5" stroke="#1f1640" stroke-width="4"/>
+<g id="nozzle" style="transform:translate(170px,150px)"><rect x="-6" y="-150" width="12" height="110" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><rect x="-24" y="-46" width="48" height="30" rx="7" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/><path d="M-10 -16 L10 -16 L0 0 Z" fill="#ff7a1a" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/></g>
+<text x="170" y="272" text-anchor="middle" font-size="15" font-weight="900" fill="#5b5275" font-family="PingFang SC,sans-serif">打印平台</text>
+</svg>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="pBtn">开始打印</button><span class="note" id="pN">喷头在等你按按钮</span></div></div>
+<div class="kid"><p class="guess">先猜一猜：打印机是一下子“变”出整个东西，还是慢慢做出来的？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>3D 打印机像一支<b>会挤热塑料的笔</b>。塑料丝被送进<b>很烫的喷头</b>，化成软软的细线挤出来。</p>
+<p>它先在平台上画好<b>第一层</b>，再往上一点点画第二层、第三层……几百层叠起来，就成了真东西。这叫<b>一层一层叠加</b>。</p>
+<p>喷头有两百多度，打印时<b>手不要伸进去</b>。</p>
+<p class="big disp">记住：3D 打印 = 一层一层盖楼。</p></div></div></div></article>
+
+<article class="q" id="q07-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">耗材是什么，为什么看线轴标签？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box"><div class="spool">
+<svg viewBox="0 0 150 150" role="img" aria-label="一卷橙色塑料丝耗材"><circle cx="75" cy="75" r="68" fill="#ff7a1a" stroke="#1f1640" stroke-width="4"/><circle cx="75" cy="75" r="50" fill="#ffa25e" stroke="#1f1640" stroke-width="3"/><g fill="none" stroke="#ff7a1a" stroke-width="3" opacity=".8"><circle cx="75" cy="75" r="44"/><circle cx="75" cy="75" r="37"/><circle cx="75" cy="75" r="30"/></g><circle cx="75" cy="75" r="20" fill="#fff" stroke="#1f1640" stroke-width="4"/><path d="M118 104 C134 120 140 134 146 146" fill="none" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="lbl" id="label"><h3 class="disp">线轴标签</h3>
+<button class="lb" data-l="mat">PLA</button><button class="lb" data-l="dia">Ø 1.75 mm</button>
+<button class="lb" data-l="noz">喷头 190–230 ℃</button><button class="lb" data-l="bed">热床 45–60 ℃</button>
+<button class="lb" data-l="wt">净重 1 kg</button><button class="lb" data-l="col">颜色：橙</button></div></div>
+<div class="say" id="lSay">点标签上的一格，听听它在说什么。</div></div>
+<div class="kid"><p class="guess">先猜一猜：打印机吃的“墨水”长什么样？标签上的数字有什么用？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p><b>耗材</b>就是打印机的“墨水”：一根长长的塑料丝，绕在<b>线轴</b>上。</p>
+<p>课上最常用 <b>PLA</b>：好打印、气味小。还有 <b>PETG</b>（更耐热、更韧）和 <b>TPU</b>（软软的，像橡皮）。</p>
+<p>看标签，是为了在软件里选对<b>材料和温度</b>，丝的<b>粗细</b>也要和打印机对上。用完把耗材放回<b>密封袋</b>，它怕潮。</p>
+<p class="big disp">记住：先看线轴标签，再装上机器。</p></div></div></div></article>
+
+<article class="q" id="q07-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">什么形状容易打，什么形状需要托住？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row" id="shapeBtns" style="margin-bottom:10px"></div>
+<svg class="viz" viewBox="0 0 300 220" id="shapeSvg" role="img" aria-label="选中的形状放在打印平台上"></svg>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="shPrint">打印看看</button><button class="btn mnt" id="shSup" aria-pressed="false">加支撑</button></div>
+<div class="vd" id="shVd">先选一个形状，猜猜它会不会塌，再按“打印看看”。</div></div>
+<div class="kid"><p class="guess">先猜一猜：方块、金字塔、蘑菇、T 字、拱门，哪个最容易“塌”？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>打印机每一层都要<b>踩在下一层上面</b>。下面空空的地方，软塑料会掉下来，这叫<b>悬空</b>。</p>
+<p>斜坡不太陡（和竖直方向比<b>不超过约 45°</b>）能自己站住；平平伸出去的部分要加<b>支撑</b>，像盖楼的脚手架，打完再掰掉。</p>
+<p>短短的<b>桥</b>喷头能直接拉过去。还有一招：<b>换个方向摆</b>，让平的那面朝下贴着平台。</p>
+<p class="big disp">记住：下面空，就要托。</p></div></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q07-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">Bambu Studio 在哪一步出场？</h2><span class="min">10 分钟</span></div>
+<div class="qb one"><div class="route" id="route"></div><div class="say" id="routeSay"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="routePrev">上一步</button><button class="btn hot" id="routeNext">下一步</button><span class="note" id="routeN"></span></div>
+<div class="kid" style="margin-top:16px"><p class="guess">先猜一猜：建好模型，能直接发给打印机吗？问号那一站是谁？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>不能直接发！打印机看不懂“一个火箭”，它只听得懂<b>一步一步的走路指令</b>。</p>
+<p><b>Bambu Studio</b> 是<b>切片软件</b>：它把模型切成几百片很薄的“面包片”，再给每一片写好喷头怎么走、走多快、加热到多少度。它出场在<b>建好模型之后、打印机开工之前</b>。</p>
+<p class="big disp">记住：模型 → 切片 → 打印。</p></div></div></div></article>
+
+<article class="q" id="q07-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">朝向和层高会改变什么？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="ctl"><span>一把 8 厘米长的小尺子，怎么摆？</span><div class="row" id="oriBtns"><button class="btn" data-o="0" aria-pressed="true">平躺</button><button class="btn" data-o="1" aria-pressed="false">竖立</button></div></div>
+<div class="ctl"><span>层高（每层多厚）</span><div class="row" id="lhBtns"><button class="btn" data-h="0.08" aria-pressed="false">0.08 mm</button><button class="btn" data-h="0.12" aria-pressed="false">0.12 mm</button><button class="btn" data-h="0.2" aria-pressed="true">0.20 mm</button><button class="btn" data-h="0.28" aria-pressed="false">0.28 mm</button></div></div>
+<svg class="viz" viewBox="0 0 340 200" id="oriSvg" role="img" aria-label="尺子在平台上的摆法，和放大的圆角台阶"></svg>
+<div class="stats" id="oriStats"><p class="note">点一下上面的按钮，看看层数、时间和结实程度怎么变。</p></div></div>
+<div class="kid"><p class="guess">先猜一猜：同一把尺子，躺着打和站着打，哪个快？哪个更不容易断？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p><b>层高</b>是每一层有多厚。层越薄，表面越<b>光滑</b>，可是层数变多、打得<b>更慢</b>。常用 <b>0.2 mm</b>，又快又好看。</p>
+<p><b>朝向</b>是模型怎么摆。站着的长尺子层数多、容易晃，而且<b>层和层之间最容易断</b>。躺平打，又快又结实。</p>
+<p class="big disp">记住：薄层更光滑，平放更结实。</p></div></div></div></article>
+
+<article class="q" id="q07-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">怎样读切片预览？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="slic"><div><h4>侧面看：小蘑菇一共 30 层</h4><svg class="viz" viewBox="0 0 300 250" id="sideSvg" role="img" aria-label="蘑菇模型的切片侧视图"></svg></div>
+<div><h4>从上往下看：当前这一层</h4><svg class="viz" viewBox="0 0 220 220" id="topSvg" role="img" aria-label="当前层的俯视图"></svg></div></div>
+<label class="note" for="lay" style="display:block;margin-top:8px">拖动看第几层：<b id="layN">第 1 层</b></label>
+<input type="range" id="lay" min="1" max="30" value="1">
+<div class="legend" id="legend"></div>
+<div class="readout"><span>预计时间 约 48 分钟</span><span>用料 约 12 g</span><span>层高 0.20 mm</span></div>
+<div class="hl" id="readQs" style="margin-top:12px"></div></div>
+<div class="kid"><p class="guess">先猜一猜：按下“打印”之前，屏幕上要先看哪里？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>切好片后点<b>预览</b>，就能看到每一层是怎么画的。<b>不同颜色代表不同的线</b>：外墙、填充、顶面和底面、支撑。</p>
+<p>拖动<b>层数滑块</b>，从第一层一直看到最后一层：第一层铺满了吗？悬空的地方有支撑吗？</p>
+<p>再看看<b>预计时间</b>和<b>用料</b>，觉得合适再开打。</p>
+<p class="big disp">记住：先看预览，再按打印。</p></div></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--orange)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../06/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../08/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'图变物体'],[15,'耗材标签'],[15,'要不要托'],0,[10,'Bambu 出场'],[15,'朝向层高'],[15,'切片预览']],'q07-');
+const ink='#1f1640';
+
+/* 揭晓答案：按钮后面紧跟的 .rv */
+$$('.rvb').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.hidden=true});
+
+/* 7-1 一层一层打印 */
+const LW=[120,120,112,104,96,96,96,96,88,70,48,24],LH=14,BED=236,CX=170;let pt;
+function lay(i){const w=LW[i],y=BED-LH*(i+1);$('#layers').insertAdjacentHTML('beforeend',`<rect x="${CX-w/2}" y="${y}" width="${w}" height="${LH}" rx="5" fill="${i%2?'#ffa25e':'#ff7a1a'}" stroke="${ink}" stroke-width="3"/>`);return y}
+function nz(x,y){$('#nozzle').style.transform=`translate(${x}px,${y}px)`}
+$('#pBtn').onclick=()=>{clearInterval(pt);$('#layers').innerHTML='';$('#pBtn').textContent='重新打印';
+if(calm){LW.forEach((w,i)=>lay(i));nz(CX,BED-LH*LW.length-20);$('#pN').textContent=`打印完成！一共 ${LW.length} 层`;return}
+let i=0;pt=setInterval(()=>{if(i>=LW.length){clearInterval(pt);nz(CX,BED-LH*LW.length-40);$('#pN').textContent=`打印完成！一共 ${LW.length} 层`;return}
+const y=lay(i);nz(CX+(i%2?-1:1)*LW[i]/2,y);$('#pN').textContent=`正在画第 ${i+1} / ${LW.length} 层`;i++},420)};
+
+/* 7-2 线轴标签 */
+const LB={mat:'<b>PLA</b>：材料的名字。一种常见的塑料，很多是用玉米这样的植物做的，气味小、好打印，新手首选。',
+dia:'<b>1.75 mm</b>：塑料丝有多粗。要和打印机配套才能塞进喷头，Bambu 的打印机用的就是 1.75 mm。',
+noz:'<b>喷头温度</b>：喷头要把塑料加热到这么热才能化开。太低挤不出来，太高会拉出细丝。',
+bed:'<b>热床温度</b>：打印平台微微加热，第一层才能牢牢粘住，不翘边。',
+wt:'<b>1 kg</b>：这一卷塑料丝有多重。一个钥匙扣只用几克，一卷能打很多小作品。',
+col:'<b>颜色</b>：打出来就是这个颜色。想换颜色，就换一卷耗材。'};
+$$('#label .lb').forEach(b=>b.onclick=()=>{$$('#label .lb').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#lSay').innerHTML=LB[b.dataset.l]});
+
+/* 7-3 形状要不要托 */
+const S='stroke="#1f1640" stroke-width="4" stroke-linejoin="round"',F='fill="#ff7a1a"';
+const SH=[
+{n:'方块',need:0,body:`<rect x="100" y="100" width="100" height="100" ${F} ${S}/>`,v:'稳稳的！每一层都踩在下一层上面，不用托。'},
+{n:'金字塔',need:0,body:`<polygon points="70,200 230,200 150,90" ${F} ${S}/>`,v:'越往上越小，每层都有地方踩。斜得不陡（大约 36°），不用托。'},
+{n:'蘑菇',need:1,body:`<rect x="130" y="120" width="40" height="80" ${F} ${S}/><path d="M66 120 Q66 56 150 56 Q234 56 234 120 Z" ${F} ${S}/>`,
+ sup:`<g fill="none" stroke="#2fb34a" stroke-width="3"><path d="M74 124V200M86 124V200M98 124V200M110 124V200M122 124V200M178 124V200M190 124V200M202 124V200M214 124V200M226 124V200"/><path d="M70 160H126M174 160H230" stroke-dasharray="4 4"/></g>`,
+ droop:`<path d="M70 122 q6 26 12 4 q6 30 14 2 q8 28 14 0 q6 22 12 0 M178 122 q6 24 12 2 q8 30 14 0 q6 28 14 2 q6 22 10 -2" fill="none" stroke="#ff4d5e" stroke-width="5" stroke-linecap="round"/>`,
+ v:'帽檐悬在空中，下面什么都没有，软塑料会垂下来！要加支撑。'},
+{n:'T 字',need:1,body:`<rect x="130" y="90" width="40" height="110" ${F} ${S}/><rect x="56" y="60" width="188" height="30" rx="4" ${F} ${S}/>`,
+ sup:`<g fill="none" stroke="#2fb34a" stroke-width="3"><path d="M64 94V200M78 94V200M92 94V200M106 94V200M120 94V200M180 94V200M194 94V200M208 94V200M222 94V200M236 94V200"/></g>`,
+ droop:`<path d="M60 92 q6 28 12 2 q8 30 14 0 q6 26 14 0 q6 24 14 0 M176 92 q6 28 14 0 q8 30 14 2 q6 26 14 0 q6 20 12 0" fill="none" stroke="#ff4d5e" stroke-width="5" stroke-linecap="round"/>`,
+ v:'两只“胳膊”平平地伸出去，下面是空的，要加支撑。或者把 T 字躺平放，就不用托了！'},
+{n:'拱门',need:0,body:`<path d="M80 200 V80 H220 V200 H180 V112 H120 V200 Z" ${F} ${S}/>`,v:'中间是一段短短的桥，喷头能像拉绳子一样搭过去，一般不用托。很长的桥才要托。'}];
+let sh=0,sup=false,printed=false;
+$('#shapeBtns').innerHTML=SH.map((s,i)=>`<button class="btn" data-s="${i}" aria-pressed="${i===0}">${s.n}</button>`).join('');
+function drawSh(){const s=SH[sh];$('#shapeSvg').innerHTML=`<rect x="20" y="200" width="260" height="14" rx="4" fill="#ff3ea5" ${S}/>`+(sup&&s.sup?s.sup:'')+s.body+(printed&&s.need&&!sup?s.droop:'');
+const v=$('#shVd');if(!printed){v.className='vd';v.textContent=`「${s.n}」会不会塌？先猜一猜，再按“打印看看”。`;return}
+if(s.need&&!sup){v.className='vd bad';v.textContent='塌了！'+s.v}else if(s.need){v.className='vd ok';v.textContent='加了支撑，帽檐和胳膊都托住了，打完把绿色的支撑掰掉就好。'}else{v.className='vd ok';v.textContent='成功！'+s.v}}
+$$('#shapeBtns .btn').forEach(b=>b.onclick=()=>{sh=+b.dataset.s;printed=false;$$('#shapeBtns .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSh()});
+$('#shPrint').onclick=()=>{printed=true;drawSh()};
+$('#shSup').onclick=()=>{sup=!sup;$('#shSup').setAttribute('aria-pressed',sup);drawSh()};drawSh();
+
+/* 7-4 Bambu Studio 出场路线 */
+const IC={idea:'<circle cx="25" cy="21" r="13" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><rect x="19" y="33" width="12" height="9" rx="2" fill="#a46bff" stroke="#1f1640" stroke-width="3"/>',
+cube:'<path d="M25 8 L41 16 L41 34 L25 42 L9 34 L9 16 Z" fill="#38bdff" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M9 16 L25 24 L41 16 M25 24 V42" fill="none" stroke="#1f1640" stroke-width="3"/>',
+file:'<path d="M13 6 H31 L39 14 V44 H13 Z" fill="#fff" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><text x="26" y="34" text-anchor="middle" font-size="10" font-weight="900" fill="#1f1640">STL</text>',
+slice:'<g stroke="#1f1640" stroke-width="3"><rect x="8" y="10" width="34" height="7" rx="3" fill="#ff7a1a"/><rect x="8" y="21" width="34" height="7" rx="3" fill="#9be22d"/><rect x="8" y="32" width="34" height="7" rx="3" fill="#ff3ea5"/></g>',
+ask:'<text x="25" y="35" text-anchor="middle" font-size="30" font-weight="900" fill="#1f1640">?</text>',
+prn:'<rect x="8" y="8" width="34" height="34" rx="6" fill="#fff" stroke="#1f1640" stroke-width="3"/><rect x="18" y="14" width="14" height="8" fill="#ffd21f" stroke="#1f1640" stroke-width="2"/><rect x="12" y="34" width="26" height="4" fill="#ff3ea5"/>',
+star:'<path d="M25 6 L30 19 L44 19 L33 28 L37 42 L25 34 L13 42 L17 28 L6 19 L20 19 Z" fill="#ffd21f" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>'};
+const ST=[['idea','想好做什么','先想清楚：我要做一个能挂在书包上的小火箭钥匙扣，大约 5 厘米长。'],
+['cube','建模型','在 Blender 这样的建模软件里，把小火箭搭出来（下节课就学）。'],
+['file','导出文件','把模型存成 STL 或 3MF 文件，打印机这边的软件才能打开它。'],
+['slice','切片 Bambu Studio','就是这一站！Bambu Studio 把模型切成几百层薄片，选好耗材、层高、支撑，算出喷头每一步怎么走。'],
+['prn','打印机开工','把切好的文件发送给打印机，它照着指令一层一层画。'],
+['star','取下成品','等平台凉一点，把作品取下来，掰掉支撑，检查一下。']];
+let rs=0,seen=false;
+function route(){if(rs===3)seen=true;$('#route').innerHTML=ST.map((s,i)=>{const hid=i===3&&!seen;return `<div class="st ${i===rs?'on':i<rs?'done':''}"><div class="dot"><svg viewBox="0 0 50 50">${IC[hid?'ask':s[0]]}</svg></div>${i+1}. ${hid?'？？？':s[1]}</div>`}).join('');
+$('#routeSay').textContent=ST[rs][2];$('#routeN').textContent=`第 ${rs+1} 站 / 共 ${ST.length} 站`;$('#routePrev').disabled=rs===0;$('#routeNext').textContent=rs===ST.length-1?'从头再走':'下一步'}
+$('#routeNext').onclick=()=>{rs=rs===ST.length-1?0:rs+1;route()};$('#routePrev').onclick=()=>{if(rs>0){rs--;route()}};route();
+
+/* 7-5 朝向和层高 */
+let ori=0,lh=0.2,touched=false;
+function drawOri(){const n=ori?Math.round(80/lh):Math.round(4/lh);
+let g=`<rect x="10" y="176" width="200" height="12" rx="4" fill="#ff3ea5" stroke="${ink}" stroke-width="3"/>`;
+const rect=ori?{x:96,y:36,w:28,h:140}:{x:30,y:156,w:160,h:20};
+g+=`<rect x="${rect.x}" y="${rect.y}" width="${rect.w}" height="${rect.h}" fill="#ffa25e" stroke="${ink}" stroke-width="3"/>`;
+const shown=Math.min(n,ori?70:10),step=rect.h/shown;let ls='';for(let k=1;k<shown;k++)ls+=`M${rect.x} ${(rect.y+rect.h-k*step).toFixed(1)}h${rect.w}`;
+g+=`<path d="${ls}" stroke="#c2410c" stroke-width="1.2"/>`;
+/* 放大镜：圆角的台阶 */
+const R=58,cx=240,cy=140,s=lh*150;let p=`M${cx} ${cy-R}`,y=0;
+while(y<R){const ny=Math.min(R,y+s),x=Math.sqrt(Math.max(0,R*R-(y+ny)/2*((y+ny)/2)));p+=`H${(cx+x).toFixed(1)}V${(cy-R+ny).toFixed(1)}`;y=ny}
+p+=`H${cx}Z`;
+g+=`<circle cx="270" cy="110" r="64" fill="#fff" stroke="${ink}" stroke-width="4"/><clipPath id="zc"><circle cx="270" cy="110" r="60"/></clipPath><g clip-path="url(#zc)"><path d="M${cx} ${cy-R} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="#38bdff" stroke-width="3" stroke-dasharray="6 5"/><path d="${p}" fill="#ffa25e" stroke="${ink}" stroke-width="2.5"/></g><text x="270" y="194" text-anchor="middle" font-size="13" font-weight="900" fill="#5b5275" font-family="PingFang SC,sans-serif">放大看圆角</text>`;
+$('#oriSvg').innerHTML=g;
+if(!touched)return;
+const t=Math.round(18*(0.2/lh)*(ori?1.6:1)),tmax=Math.round(18*(0.2/0.08)*1.6),smooth=Math.round((0.32-lh)/0.24*100);
+$('#oriStats').innerHTML=`<div class="bar"><span>层数</span><div class="tr"><i style="width:${Math.min(100,n/1000*100)}%"></i></div><em>${n} 层</em></div>
+<div class="bar"><span>时间</span><div class="tr"><i style="width:${t/tmax*100}%;background:var(--orange)"></i></div><em>约 ${t} 分</em></div>
+<div class="bar"><span>光滑度</span><div class="tr"><i class="pick" style="width:${smooth}%"></i></div><em>${smooth>70?'很滑':smooth>40?'还行':'有台阶'}</em></div>
+<div class="vd ${ori?'bad':'ok'}">${ori?'竖着站：又高又细，容易晃；一掰就会沿着层和层之间断开。':'平躺：层数少、打得快，长长的方向是整根连着的线，很结实。'}</div>`}
+$$('#oriBtns .btn').forEach(b=>b.onclick=()=>{ori=+b.dataset.o;touched=true;$$('#oriBtns .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));drawOri()});
+$$('#lhBtns .btn').forEach(b=>b.onclick=()=>{lh=+b.dataset.h;touched=true;$$('#lhBtns .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));drawOri()});drawOri();
+
+/* 7-6 切片预览 */
+const TY={wall:['外墙','#ff7a1a'],fill:['填充','#ff4d5e'],skin:['顶面/底面','#2f6bff'],sup:['支撑','#2fb34a']};
+const vis={wall:true,fill:true,skin:true,sup:true};
+const NL=30,LHp=7,BASE=236;
+function lw(L){return L<=18?40:Math.round(180*Math.sqrt(Math.max(0.05,1-((L-19)/12)**2)))}
+function kind(L){return L<=3||L>=28?'skin':'fill'}
+$('#legend').innerHTML=Object.keys(TY).map(k=>`<button class="btn" data-t="${k}" aria-pressed="true"><i style="background:${TY[k][1]}"></i>${TY[k][0]}</button>`).join('');
+$$('#legend .btn').forEach(b=>b.onclick=()=>{const k=b.dataset.t;vis[k]=!vis[k];b.setAttribute('aria-pressed',vis[k]);drawSlice()});
+function drawSlice(){const cur=+$('#lay').value;$('#layN').textContent=`第 ${cur} 层`;
+let g=`<rect x="20" y="${BASE}" width="260" height="10" rx="3" fill="#d9d3ee" stroke="${ink}" stroke-width="2"/>`;
+for(let L=1;L<=cur;L++){const y=BASE-L*LHp,w=lw(L),x=150-w/2,k=kind(L);
+ if(L<=18&&vis.sup)g+=`<rect x="66" y="${y}" width="58" height="${LHp-1}" fill="${TY.sup[1]}" opacity=".75"/><rect x="176" y="${y}" width="58" height="${LHp-1}" fill="${TY.sup[1]}" opacity=".75"/>`;
+ if(vis[k])g+=`<rect x="${x+5}" y="${y}" width="${w-10}" height="${LHp-1}" fill="${TY[k][1]}"/>`;
+ if(vis.wall)g+=`<rect x="${x}" y="${y}" width="5" height="${LHp-1}" fill="${TY.wall[1]}"/><rect x="${x+w-5}" y="${y}" width="5" height="${LHp-1}" fill="${TY.wall[1]}"/>`}
+const cy=BASE-cur*LHp;g+=`<rect x="14" y="${cy-1}" width="272" height="${LHp+1}" fill="none" stroke="#ff3ea5" stroke-width="3" rx="3"/>`;
+$('#sideSvg').innerHTML=g;
+/* 俯视 */
+const r=lw(cur)/2,k=kind(cur);let t=`<rect width="220" height="220" fill="#f7f5ff"/><defs><clipPath id="inC"><circle cx="110" cy="110" r="${r-5}"/></clipPath><clipPath id="supC"><path clip-rule="evenodd" d="M110 12a98 98 0 1 0 0.1 0Z M110 82a28 28 0 1 1 -0.1 0Z"/></clipPath></defs>`;
+if(cur<=18&&vis.sup){let sl='';for(let x=14;x<210;x+=12)sl+=`M${x} 10V210`;t+=`<g clip-path="url(#supC)"><path d="${sl}" stroke="${TY.sup[1]}" stroke-width="3"/></g>`}
+let ln='';if(k==='skin'){for(let d=-220;d<220;d+=7)ln+=`M${d} 0L${d+220} 220`}else{for(let d=0;d<=220;d+=16)ln+=`M${d} 0V220M0 ${d}H220`}
+if(vis[k])t+=`<g clip-path="url(#inC)"><path d="${ln}" stroke="${TY[k][1]}" stroke-width="${k==='skin'?3:2.5}"/></g>`;
+if(vis.wall)t+=`<circle cx="110" cy="110" r="${r-2.5}" fill="none" stroke="${TY.wall[1]}" stroke-width="5"/>`;
+$('#topSvg').innerHTML=t}
+$('#lay').oninput=drawSlice;drawSlice();
+const RQ=[['支撑从第几层开始，到第几层结束？','第 1 层到第 18 层。绿色支撑从平台一直长到帽檐下面，把帽檐托住。'],
+['中间为什么是网格，不是实心的？','里面的红色网格叫“填充”，常用 15% 左右：省料、省时间，又够结实。'],
+['第一层是什么样子？','第 1 层是密密的蓝色斜线（底面），要铺满、贴紧平台，后面的层才站得稳。']];
+$('#readQs').innerHTML=RQ.map(q=>`<button class="sn">${q[0]}<small>${q[1]}</small></button>`).join('');
+$$('#readQs .sn').forEach(b=>b.onclick=()=>{b.classList.add('open');b.setAttribute('aria-pressed','true')});
+
+/* 游戏 */
+quiz($('#game'),{title:'游戏 · 打印小管家',sub:'模型来排队了！每一个该怎么处理？',ask:'这个模型应该……',
+opts:[{k:'a',t:'直接打',c:'#9be22d'},{k:'b',t:'加支撑',c:'#38bdff'},{k:'c',t:'先改设置',c:'#ffd21f'}],
+badge:['回去看看第 3、5 题，再来当管家！','不错的小管家，再细心一点就满分了！','金牌打印管家！一张都没打坏！'],
+cards:[{q:'一个方方正正的骰子，平放在平台上',a:'a',why:'每一层都踩在下一层上面，稳稳的。'},
+{q:'一个小蘑菇，帽檐比柄宽很多',a:'b',why:'帽檐下面是空的，要支撑托住。'},
+{q:'一个底大顶小的金字塔',a:'a',why:'斜得不陡，每层都有地方踩。'},
+{q:'线轴标签写着 PETG，可软件里选的是 PLA',a:'c',why:'材料不同，温度也不同，要先在软件里改对耗材。'},
+{q:'一个机器人，两只胳膊平平地向两边伸出去',a:'b',why:'胳膊悬在空中，需要支撑。'},
+{q:'想让小猫雕像的圆脑袋表面更光滑',a:'c',why:'把层高调小一点，台阶就变细了。'},
+{q:'一把长长的尺子，竖着站在平台上',a:'c',why:'改一下朝向，让它平躺：更快、更结实。'},
+{q:'一扇拱门，中间横梁只有 1 厘米长',a:'a',why:'短短的桥，喷头能直接拉过去。'},
+{q:'切片预览里，一个伸出的屋檐下面空空的，没有绿色',a:'b',why:'预览告诉我们这里悬空，要打开支撑。'},
+{q:'预览显示要打 9 个小时，可我只想先试试大小',a:'c',why:'先把模型缩小或只打一小块试一试，省时间也省料。'}]});
+}
+</script>
+</body></html>

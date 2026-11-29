@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 15 课 · 作品集 2 · 讲清怎样做出来 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+.rv{display:none}.rv.on{display:block;animation:popIn .35s ease-out}
+.fbk{border-radius:18px;padding:11px 16px;background:#fff;font-weight:800;font-size:17px;min-height:50px;margin-top:12px}
+.fbk:empty{display:none}
+.fbk.ok{background:var(--lime)}.fbk.nope{background:#ffc2cf}
+/* 1 只看成品 */
+.exh{position:relative;background:#fff;border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--dk)}
+.exh svg{display:block;width:100%;height:auto}
+.exh .proc{opacity:0;transition:opacity .5s}.exh.full .proc{opacity:1}
+.thinks{display:grid;gap:8px;margin-top:12px}
+.thinks .bub{max-width:100%;background:#fff;box-shadow:4px 4px 0 var(--q)}
+.thinks .bub.good{background:var(--lime)}
+/* 2 关键一步 */
+.stepl{display:grid;gap:8px}
+.stepl .sn{display:flex;gap:10px;align-items:center}
+.stepl .sn i{flex:none;font-style:normal;font-weight:900;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--q)}
+.stepl .sn.key{background:var(--lime)}
+.stepl .sn.near{background:var(--lemon)}
+/* 3 对比滑块 */
+.cmp{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 var(--dk);--x:50%}
+.cmp svg{display:block;width:100%;height:auto}
+.cmp .cmpTop{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--dk)}
+.cmp .ln:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--lemon);border:3px solid var(--dk);display:grid;place-items:center;font-weight:900;font-size:16px}
+.cmp .tagL,.cmp .tagR{position:absolute;top:10px;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px;background:var(--dk);color:#fff}
+.cmp .tagL{left:10px}.cmp .tagR{right:10px;background:var(--pink);color:var(--dk)}
+.cmp .pot{transform-box:fill-box;transition:transform .6s cubic-bezier(.5,0,.6,1.4)}
+.cmp .p1{transform-box:view-box;transform-origin:178px 190px}.cmp.push .p1{transform:rotate(-90deg)}
+.cmp.push .p2{animation:wob 1s ease-in-out}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(8deg)}55%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}}
+.cmp.push .p2{transform-origin:50% 100%}
+input[type=range]{width:100%;accent-color:var(--pink);margin-top:12px;height:28px}
+.fair{display:grid;gap:8px;margin-top:14px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 4px 0 #e2dcf7}
+.fr p{font-weight:800;font-size:16px}
+.fr .row .btn{min-height:40px;padding:4px 14px;font-size:15px}
+.fr small{grid-column:1/-1;display:none;font-weight:800;font-size:15px}
+.fr.done small{display:block}
+.fr.y{background:#e6fbc8}.fr.n{background:#ffe1ec}
+/* 4 句子 */
+.sent{margin-top:12px;line-height:1.6}
+.sent .gap{display:inline-block;min-width:4em;border-bottom:3px dashed var(--soft);color:var(--soft)}
+/* 6 贡献饼图 */
+.contrib{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:14px;align-items:start}
+.diary{display:grid;gap:8px}
+.dr{background:#fff;border-radius:16px;padding:8px 10px;display:grid;gap:6px;box-shadow:0 3px 0 #e2dcf7}
+.dr p{font-weight:700;font-size:15px;line-height:1.45}
+.dr .who3{display:flex;gap:6px}
+.dr .who3 button{font:inherit;font-size:14px;font-weight:900;border:0;border-radius:999px;padding:3px 12px;min-height:34px;background:#f1eefc;color:var(--dk);cursor:pointer}
+.dr .who3 button[aria-pressed=true]{background:var(--w);box-shadow:0 3px 0 color-mix(in srgb,var(--w) 60%,#1d1235)}
+.dr.bad{outline:3px solid var(--red)}
+.pie{width:150px;aspect-ratio:1;border-radius:50%;border:4px solid var(--dk);margin:0 auto;background:#ece8ff;transition:background .3s}
+.legend{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-weight:900;font-size:15px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:18px;height:18px;border-radius:6px;border:2px solid var(--dk)}
+.credit{margin-top:12px;border-radius:20px;background:var(--lemon);padding:12px 16px;font-weight:800}
+@media(max-width:720px){.contrib{grid-template-columns:minmax(0,1fr)}.fr{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="potV2" viewBox="0 0 120 150"><g stroke="#1f1640" stroke-width="4" stroke-linejoin="round"><path d="M34 16 L40 3 L46 16Z" fill="#ffe6a8"/><rect x="34" y="16" width="12" height="54" fill="#ffd21f"/><path d="M54 10 L60 -2 L66 10Z" fill="#cfe0ff"/><rect x="54" y="10" width="12" height="58" fill="#2f6bff"/><path d="M74 22 L80 9 L86 22Z" fill="#ffd0e6"/><rect x="74" y="22" width="12" height="48" fill="#ff3ea5"/><rect x="10" y="122" width="100" height="22" rx="9" fill="#e85f00"/><path d="M24 60 L30 30 L48 52 L72 52 L90 30 L96 60 V118 Q96 128 86 128 H34 Q24 128 24 118Z" fill="#ff7a1a"/><circle cx="46" cy="82" r="6" fill="#1f1640"/><circle cx="74" cy="82" r="6" fill="#1f1640"/><path d="M54 96 Q60 102 66 96" fill="none" stroke-linecap="round"/></g><circle cx="35" cy="98" r="5" fill="#ffb27f"/><circle cx="85" cy="98" r="5" fill="#ffb27f"/></symbol>
+<symbol id="potV1" viewBox="0 0 120 150"><g stroke="#1f1640" stroke-width="4" stroke-linejoin="round"><path d="M42 18 L47 6 L52 18Z" fill="#ffe6a8"/><rect x="42" y="18" width="10" height="50" fill="#ffd21f"/><path d="M55 10 L60 -1 L65 10Z" fill="#cfe0ff"/><rect x="55" y="10" width="10" height="58" fill="#2f6bff"/><path d="M68 20 L73 8 L78 20Z" fill="#ffd0e6"/><rect x="68" y="20" width="10" height="48" fill="#ff3ea5"/><path d="M38 60 L42 38 L52 54 L68 54 L78 38 L82 60 V138 Q82 146 74 146 H46 Q38 146 38 138Z" fill="#ff7a1a"/><circle cx="51" cy="80" r="5" fill="#1f1640"/><circle cx="69" cy="80" r="5" fill="#1f1640"/><path d="M55 93 Q60 97 65 93" fill="none" stroke-linecap="round"/></g></symbol>
+</defs></svg>
+
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../14/"><b>‹</b>第 14 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../16/"><b>›</b>第 16 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-15" style="--c:var(--aqua)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 15 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">讲讲我的作品是怎么一步步做出来的</h1>
+<p class="lead">小雨的猫咪笔筒，第一版一放笔就倒了！今天我们帮她做作品集的过程页：挑出关键一步，公平地比较两个版本，讲好一次失败，还要诚实写清自己、同伴和 AI 各做了什么。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="一条小路从草图走到倒下的第一版，再走到站稳的第二版，小码拿着扳手在旁边">
+<rect width="500" height="400" fill="#14d3c0"/>
+<circle cx="70" cy="60" r="34" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<path d="M-10 360 C120 360 110 250 230 260 S380 200 400 120 S470 70 520 70" fill="none" stroke="#1f1640" stroke-width="40" stroke-linecap="round"/>
+<path d="M-10 360 C120 360 110 250 230 260 S380 200 400 120 S470 70 520 70" fill="none" stroke="#fff4d6" stroke-width="32" stroke-linecap="round"/>
+<path d="M-10 360 C120 360 110 250 230 260 S380 200 400 120 S470 70 520 70" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-dasharray="12 14"/>
+<g transform="rotate(-8 70 300)"><rect x="34" y="262" width="76" height="62" rx="6" fill="#fff" stroke="#1f1640" stroke-width="4"/><path d="M52 310 L56 282 L66 296 H78 L88 282 L92 310Z" fill="none" stroke="#8a80b0" stroke-width="3" stroke-linejoin="round"/></g>
+<g transform="rotate(68 232 250)"><use href="#potV1" x="196" y="160" width="72" height="90"/></g>
+<g stroke="#1f1640" stroke-width="4"><circle cx="196" cy="186" r="20" fill="#ff4d5e"/><path d="M188 178 L204 194 M204 178 L188 194" stroke="#fff" stroke-linecap="round"/></g>
+<use href="#potV2" x="358" y="20" width="84" height="106"/>
+<path d="M460 30 l7 14 l15 2 l-11 10 l3 15 l-14 -8 l-14 8 l3 -15 l-11 -10 l15 -2z" fill="#ffd21f" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>
+<g font-family="PingFang SC,sans-serif" font-weight="900" font-size="18" text-anchor="middle" fill="#1f1640">
+<rect x="20" y="334" width="96" height="30" rx="15" fill="#fff" stroke="#1f1640" stroke-width="3"/><text x="68" y="355">草图</text>
+<rect x="200" y="290" width="96" height="30" rx="15" fill="#ff3ea5" stroke="#1f1640" stroke-width="3"/><text x="248" y="311">第 1 版</text>
+<rect x="352" y="136" width="96" height="30" rx="15" fill="#9be22d" stroke="#1f1640" stroke-width="3"/><text x="400" y="157">第 2 版</text></g>
+<use href="#bCode" x="340" y="228" width="130" height="152"/>
+<g transform="rotate(-30 330 270)"><rect x="300" y="262" width="54" height="12" rx="6" fill="#a46bff" stroke="#1f1640" stroke-width="3"/><circle cx="296" cy="268" r="13" fill="#a46bff" stroke="#1f1640" stroke-width="3"/><circle cx="292" cy="268" r="6" fill="#14d3c0" stroke="#1f1640" stroke-width="2"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q15-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">为什么要讲作品怎么做出来？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="exh" id="exh"><svg viewBox="0 0 400 220" role="img" aria-label="展台上放着猫咪笔筒，旁边可以贴上制作过程">
+<rect width="400" height="220" fill="#f7f5ff"/>
+<rect x="130" y="150" width="140" height="70" fill="#a46bff" stroke="#1f1640" stroke-width="4"/>
+<use href="#potV2" x="155" y="40" width="90" height="114"/>
+<g class="proc" font-family="PingFang SC,sans-serif" font-weight="900" font-size="13" fill="#1f1640">
+<rect x="14" y="20" width="96" height="44" rx="10" fill="#fff" stroke="#1f1640" stroke-width="3"/><text x="62" y="47" text-anchor="middle">① 画草图</text>
+<rect x="14" y="80" width="96" height="44" rx="10" fill="#ffc2cf" stroke="#1f1640" stroke-width="3"/><text x="62" y="107" text-anchor="middle">② 第一版倒了</text>
+<rect x="14" y="140" width="96" height="44" rx="10" fill="#9be22d" stroke="#1f1640" stroke-width="3"/><text x="62" y="167" text-anchor="middle">③ 加宽底座</text>
+<path d="M110 162 Q140 150 150 130" fill="none" stroke="#1f1640" stroke-width="3" stroke-dasharray="5 5"/>
+<rect x="290" y="30" width="96" height="70" rx="10" fill="#fff" stroke="#1f1640" stroke-width="3"/><text x="338" y="56" text-anchor="middle">共打印 3 次</text><text x="338" y="80" text-anchor="middle">用了 5 天</text></g>
+</svg></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="onlyBtn">只摆成品，观众会想……</button><button class="btn hot" id="procBtn">贴上制作过程</button></div>
+<div class="thinks" id="thinks"></div></div>
+<div class="kid"><p>只摆一个漂亮的成品，观众会说“哇”。可他们也会悄悄地想：这是<b>买来的</b>吗？是不是 AI <b>一下子</b>就变出来了？</p><p>把过程讲出来，观众才看得见<b>你动过的脑筋</b>。别人也能学会这样做。</p>
+<div class="rv" id="rv1"><p>过程页有三个用处：<b>证明是你做的</b>，<b>让人看见你怎么想</b>，<b>让别人也能学会</b>。</p></div>
+<p class="big disp">记住：成品让人说“哇”，过程让人说“原来如此”。</p></div></div></article>
+
+<article class="q" id="q15-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">怎样挑出过程中的关键一步？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">小雨写下了做笔筒的 8 件事。过程页只放得下一步特写，哪一步最关键？</p>
+<div class="stepl" id="stepl"></div>
+<div class="fbk" id="stepRes" role="status"></div></div>
+<div class="kid"><p>过程里的事情很多，不能每一步都一样长。要挑出<b>关键一步</b>，放大来讲。</p><p>有一个小测试：<b>如果删掉这一步，作品还会是现在的样子吗？</b>答案是“不会”，它就很关键。</p>
+<div class="rv" id="rv2"><p>关键一步常常是<b>转弯的地方</b>：发现了问题，然后做了一个决定，作品从此变了样。</p></div>
+<p class="big disp">记住：删掉它作品就变样，它就是关键一步。</p></div></div></article>
+
+<article class="q" id="q15-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">两版作品怎么比较才公平？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="cmp" id="cmp"><svg viewBox="0 0 400 230" aria-label="第 1 版笔筒"><g id="sceneA"></g><g class="pot p1"><use href="#potV1" x="140" y="44" width="120" height="150"/></g></svg>
+<div class="cmpTop"><svg viewBox="0 0 400 230" aria-label="第 2 版笔筒"><g id="sceneB"></g><g class="pot p2"><use href="#potV2" x="140" y="44" width="120" height="150"/></g></svg></div>
+<div class="ln"></div><span class="tagL">第 1 版</span><span class="tagR">第 2 版</span></div>
+<input type="range" min="0" max="100" value="50" id="cmpR" aria-label="左右拖动，比较两版">
+<div class="row"><button class="btn hot" id="pushBtn">两版各轻推一下</button><span class="note">左右拖滑块看看两版有什么不同</span></div>
+<div class="fbk" id="pushRes" role="status"></div>
+<p style="font-weight:900;margin-top:14px">下面这些比较方法，公平吗？</p>
+<div class="fair" id="fair"></div></div>
+<div class="kid"><p>说“第二版更好”，要拿出<b>证据</b>。可是比较的方法不公平，证据就不算数。</p><p>就像比谁跑得快，一个人穿跑鞋，另一个人穿拖鞋，这能比出谁快吗？</p>
+<div class="rv" id="rv3"><p>公平比较的规则：<b>只让一样东西不同</b>（这里是底座），其他的都一样：同一个角度拍、同样的灯光、同一把尺子、同样的测试方法。</p></div>
+<p class="big disp">记住：只让一样东西不同。</p></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q15-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">怎么写清“我为什么这样改”？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">每一行选一块积木，拼出一句“为什么这样改”：</p>
+<div class="slots" id="why"></div>
+<div class="sent" id="whySent"></div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="whyChk">读给评委听</button><button class="btn" id="whyReset">重来</button></div>
+<div class="fbk" id="whyRes" role="status"></div></div>
+<div class="kid"><p>“我改了一下”，别人听不懂你为什么改。好的说明像一条<b>小链子</b>，一环扣一环。</p><p>拼的时候想一想：哪一块是你<b>亲眼发现的事</b>？哪一块能<b>证明</b>改得有用？</p>
+<div class="rv" id="rv4"><p>万能句式：<b>因为</b>我发现了什么问题，<b>所以</b>我具体改了哪里，<b>结果</b>有了什么看得见的变化。</p></div>
+<p class="big disp">记住：因为、所以、结果，三环扣一环。</p></div></div></article>
+
+<article class="q" id="q15-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">如何讲一次失败和修正？</h2><span class="min">15 分钟</span></div>
+<div class="qb one"><div class="route" id="route"></div><div class="say" id="routeSay">点“下一步”，听小雨讲她的失败故事。</div>
+<div class="row" style="margin-top:12px"><button class="btn" id="routePrev">上一步</button><button class="btn hot" id="routeNext">下一步</button><span class="note" id="routeN"></span></div>
+<div class="kid rv" id="rv5" style="margin-top:14px"><p>失败一点也不丢人！讲失败的时候，要讲清：<b>原本以为 → 结果发生了 → 找到原因 → 怎样修正 → 现在怎样 → 学到什么</b>。这样，失败就成了作品集里最好看的一页。</p><p class="big disp">记住：失败 + 修正 = 最好看的一页。</p></div>
+</div></article>
+
+<article class="q" id="q15-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">怎么讲清自己、同伴和 AI 的贡献？</h2><span class="min">15 分钟</span></div>
+<div class="qb one"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">读读小雨的制作日记。每件事是谁做的？点“我 / 同伴 / AI”，饼图会跟着变：</p>
+<div class="contrib"><div class="diary" id="diary"></div>
+<div><div class="pie" id="pie" role="img" aria-label="贡献饼图"></div><ul class="legend"><li><i style="background:#ff7a1a"></i>小雨 <span id="nMe">0</span> 件</li><li><i style="background:#9be22d"></i>同伴阿乐 <span id="nPe">0</span> 件</li><li><i style="background:#38bdff"></i>AI <span id="nAi">0</span> 件</li><li><i style="background:#ece8ff"></i>还没分 <span id="nNo">8</span> 件</li></ul></div></div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="credBtn">核对并生成贡献说明</button></div>
+<div class="fbk" id="credRes" role="status"></div>
+<div class="credit rv" id="credit"></div></div>
+<div class="kid" style="margin-top:16px"><p>用了 AI 不丢人，<b>藏起来才不好</b>。说“全是我自己做的”，别人知道真相后，连你真正做的部分也不相信了。</p><p>也不要因为用了 AI，就觉得作品不算你的：<b>想点子、做决定、改参数、动手打印</b>，这些都是你的功劳。</p>
+<p class="big disp">记住：谁做的就写谁，AI 也要“署名”。</p></div></div></article>
+
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--aqua)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../14/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../16/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'为什么讲过程'],[15,'关键一步'],[15,'公平比较'],0,[10,'为什么改'],[15,'失败与修正'],[15,'谁的贡献']],'q15-');
+const show=id=>$(id).classList.add('on');
+const fb=(el,t,ok)=>{el.textContent=t;el.className='fbk '+(ok===true?'ok':ok===false?'nope':'')};
+
+/* 1 过程 */
+$('#onlyBtn').onclick=()=>{$('#exh').classList.remove('full');$('#thinks').innerHTML=['“是在商店买的吧？”','“是不是让 AI 一下子变出来的？”','“好看是好看，可我学不会。”'].map(t=>`<div class="bub">${t}</div>`).join('')};
+$('#procBtn').onclick=()=>{$('#exh').classList.add('full');$('#thinks').innerHTML=['“原来她打印了 3 次！”','“第一版倒了，她自己想办法加宽了底座。”','“我也想试试先画草图！”'].map(t=>`<div class="bub good">${t}</div>`).join('');show('#rv1')};
+
+/* 2 关键一步 */
+const ST=[['想到要做一个猫咪笔筒','这是起点，很重要。可就算删掉它，过程页也还能讲别的；它更适合放在介绍页里。',0],
+['请 AI 推荐几种可爱的造型','AI 给了点子，可最后用哪个是你定的。它不是作品变样的地方。',0],
+['在 Blender 里搭出猫咪形状','这是一大步工作，但每个 3D 作品都要建模，它不是“转弯”的地方。',0],
+['第一次打印，一放笔就倒了','很接近！这是发现问题的时刻。关键是接下来你做了什么决定。',2],
+['把底座从 5 cm 加宽到 7 cm','就是它！删掉这一步，笔筒还是会倒。发现问题后做的这个决定，让作品变了样。',1],
+['把橙色耗材换成粉色又换回来','颜色变来变去，可笔筒好不好用没有改变。',0],
+['中午吃了一碗面条','哈哈，这和作品没关系。',0],
+['第二次打印成功，拍照','这是结果，很开心！可让它成功的，是前面那个决定。',0]];
+$('#stepl').innerHTML=ST.map((s,k)=>`<button class="sn" data-k="${k}"><i>${k+1}</i>${s[0]}</button>`).join('');
+$$('#stepl .sn').forEach(b=>b.onclick=()=>{const s=ST[+b.dataset.k];$$('#stepl .sn').forEach(x=>x.setAttribute('aria-pressed',x===b));
+if(s[2]===1)b.classList.add('key');if(s[2]===2)b.classList.add('near');fb($('#stepRes'),s[1],s[2]===1?true:null);if(s[2]===1)show('#rv2')});
+
+/* 3 对比 */
+const scene='<rect width="400" height="230" fill="#fff4d6"/><rect y="194" width="400" height="36" fill="#ffd9a8"/><line x1="0" y1="194" x2="400" y2="194" stroke="#1f1640" stroke-width="3"/><g stroke="#1f1640" stroke-width="2"><rect x="30" y="40" width="22" height="154" fill="#ffd21f"/><path d="M30 60h10M30 80h14M30 100h10M30 120h14M30 140h10M30 160h14M30 180h10"/></g><circle cx="350" cy="40" r="18" fill="#fff" stroke="#1f1640" stroke-width="3"/><path d="M350 58 V80" stroke="#1f1640" stroke-width="3"/>';
+$('#sceneA').innerHTML=scene;$('#sceneB').innerHTML=scene;
+$('#cmpR').oninput=e=>$('#cmp').style.setProperty('--x',e.target.value+'%');
+let pushed=false;$('#pushBtn').onclick=()=>{const c=$('#cmp');if(pushed){c.classList.remove('push');pushed=false;$('#pushBtn').textContent='两版各轻推一下';fb($('#pushRes'),'');return}
+c.classList.add('push');pushed=true;$('#pushBtn').textContent='扶起来再试';fb($('#pushRes'),'同样的推法、同样插 3 支笔：第 1 版倒了，第 2 版晃一晃就站稳了。这就是公平的证据！',true)};
+const FR=[['两版都在同一张桌子、同一盏灯下，从正面拍。',1,'公平：只有笔筒不同，照片才比得出差别。'],['第 1 版拍在乱糟糟的床上，第 2 版拍在干净的白纸上。',0,'不公平：背景不一样，好看的可能是背景，不是笔筒。'],['第 1 版插了 12 支笔去推，第 2 版只插 1 支笔去推。',0,'不公平：笔的数量也变了，就不知道是底座的功劳还是笔少的功劳。'],['两版都插 12 支笔，用手指一样轻地推一下。',1,'公平：测试方法一样，结果才算数。']];
+$('#fair').innerHTML=FR.map((f,k)=>`<div class="fr" data-k="${k}"><p>${f[0]}</p><div class="row"><button class="btn mnt" data-a="1">公平</button><button class="btn" data-a="0">不公平</button></div><small></small></div>`).join('');
+let frDone=0;$$('#fair .fr').forEach(r=>$$('button',r).forEach(b=>b.onclick=()=>{const f=FR[+r.dataset.k],ok=+b.dataset.a===f[1];if(!r.classList.contains('done'))frDone++;
+r.classList.add('done');r.classList.remove('y','n');r.classList.add(f[1]?'y':'n');$('small',r).textContent=(ok?'判断对了！':'再想想：')+f[2];if(frDone===FR.length)show('#rv3')}));
+
+/* 4 为什么改 */
+const WHY=[['因为','var(--pink)',[['笔放多了，笔筒就往前倒',1,''],['我就是想改一改',0,'“想改”说不出你发现了什么问题。'],['AI 让我改的',0,'AI 的建议可以听，可要写出你自己看见的问题。']]],
+['所以我','var(--lemon)',[['把底座从 5 cm 加宽到 7 cm',1,''],['改了一些地方',0,'“一些地方”太模糊，要说清改了哪里、改了多少。'],['把颜色换成了粉色',0,'颜色和“会倒”没关系，改的方向不对。']]],
+['结果','var(--lime)',[['插 12 支笔、轻推一下也不倒了',1,''],['感觉好多了',0,'“感觉”不是证据，要说出看得见的变化。'],['老师说不错',0,'别人夸奖很开心，可还要说出作品本身的变化。']]]];
+let wp=[null,null,null];
+function why(){$('#why').innerHTML=WHY.map((w,k)=>`<div class="slot" style="--s:${w[1]}"><h3 class="disp"><i></i>${w[0]}……</h3><div class="pieces">${w[2].map((p,j)=>`<button class="pc2" data-r="${k}" data-j="${j}" aria-pressed="${wp[k]===j}">${p[0]}</button>`).join('')}</div></div>`).join('');
+$('#whySent').innerHTML=WHY.map((w,k)=>`${w[0]}<span class="${wp[k]===null?'gap':''}">${wp[k]===null?'？':`<mark>${w[2][wp[k]][0]}</mark>`}</span>`).join('，')+'。';
+$$('#why .pc2').forEach(b=>b.onclick=()=>{wp[+b.dataset.r]=+b.dataset.j;fb($('#whyRes'),'');why()})}
+$('#whySent').className='sent';why();
+$('#whyReset').onclick=()=>{wp=[null,null,null];fb($('#whyRes'),'');why()};
+$('#whyChk').onclick=()=>{if(wp.includes(null)){fb($('#whyRes'),'还有空着的环，三行都选一块吧。');return}
+const bad=WHY.map((w,k)=>w[2][wp[k]]).filter(p=>!p[1]);
+if(!bad.length){fb($('#whyRes'),'评委点头了：问题、改法、证据都清清楚楚！',true);show('#rv4')}else fb($('#whyRes'),'评委有点疑惑：'+bad.map(p=>p[2]).join(' '),false)};
+
+/* 5 失败故事 */
+const FS=[['想','原本以为','我以为笔筒做得高高的，就能放很多笔。'],['倒','结果发生了','第一次打印好，插了 8 支笔，“啪”一下往前倒了。'],['查','找到原因','我和阿乐一起看：笔筒太高，底座太窄，笔一多重心就歪了。'],['改','怎样修正','我把高度从 12 cm 降到 9 cm，底座从 5 cm 加宽到 7 cm。'],['稳','现在怎样','第二版插 12 支笔，轻轻推一下，晃一晃又站稳了！'],['学','学到什么','高的东西要有宽的“脚”。下次设计前，我会先想好它怎么站稳。']];
+let rs=-1;function route(){$('#route').innerHTML=FS.map((s,i)=>`<div class="st ${i===rs?'on':i<rs?'done':''}"><div class="dot disp" style="font-size:24px;${i<=rs?'background:var(--lemon)':''}">${i<=rs?s[0]:'?'}</div>${i<=rs?s[1]:'第 '+(i+1)+' 步'}</div>`).join('');
+$('#routeSay').textContent=rs<0?'点“下一步”，听小雨讲她的失败故事。':'小雨：'+FS[rs][2];$('#routeN').textContent=rs<0?`共 ${FS.length} 步`:`第 ${rs+1} 步 / 共 ${FS.length} 步`;$('#routePrev').disabled=rs<=0;$('#routeNext').textContent=rs===FS.length-1?'从头再讲':'下一步';if(rs===FS.length-1)show('#rv5')}
+$('#routeNext').onclick=()=>{rs=rs===FS.length-1?0:rs+1;route()};$('#routePrev').onclick=()=>{if(rs>0){rs--;route()}};route();
+
+/* 6 贡献 */
+const WHO={me:['我','#ff7a1a'],pe:['同伴','#9be22d'],ai:['AI','#38bdff']};
+const DI=[['星期一：我想到做一个猫咪笔筒，这样笔就不会到处滚了。','me','想点子'],['星期一：我在纸上画了猫耳朵的草图。','me','画草图'],['星期二：我请 AI 写了 Blender 建模代码的第一版。','ai','写建模代码初稿'],['星期二：我把代码里的高度从 12 改成 9，又调了耳朵的角度。','me','改尺寸参数'],['星期三：AI 推荐我用 PLA 耗材、层高 0.2 毫米。','ai','推荐耗材和层高'],['星期三：同桌阿乐试用后说：“底座太窄，容易倒。”','pe','试用并提意见'],['星期四：我重新打印，拆掉支撑，把边磨光滑。','me','打印和打磨'],['星期五：阿乐帮我拍了主图。','pe','拍主图']];
+const as=DI.map(()=>null);
+$('#diary').innerHTML=DI.map((d,k)=>`<div class="dr" data-k="${k}"><p>${d[0]}</p><div class="who3">${Object.keys(WHO).map(w=>`<button data-w="${w}" style="--w:${WHO[w][1]}" aria-pressed="false">${WHO[w][0]}</button>`).join('')}</div></div>`).join('');
+function pie(){const n={me:0,pe:0,ai:0};as.forEach(a=>{if(a)n[a]++});const no=DI.length-n.me-n.pe-n.ai;let acc=0;const seg=[];
+[['me','#ff7a1a'],['pe','#9be22d'],['ai','#38bdff']].forEach(([k,c])=>{if(n[k]){const a=acc,b=acc+n[k]/DI.length*360;seg.push(`${c} ${a}deg ${b}deg`);acc=b}});if(no)seg.push(`#ece8ff ${acc}deg 360deg`);
+$('#pie').style.background=`conic-gradient(${seg.join(',')})`;$('#nMe').textContent=n.me;$('#nPe').textContent=n.pe;$('#nAi').textContent=n.ai;$('#nNo').textContent=no}
+$$('#diary .dr').forEach(r=>$$('button',r).forEach(b=>b.onclick=()=>{as[+r.dataset.k]=b.dataset.w;$$('button',r).forEach(x=>x.setAttribute('aria-pressed',x===b));r.classList.remove('bad');pie()}));pie();
+$('#credBtn').onclick=()=>{if(as.includes(null)){fb($('#credRes'),'还有事情没分配，每一行都点一个吧。');return}
+let wrong=0;$$('#diary .dr').forEach((r,k)=>{const bad=as[k]!==DI[k][1];r.classList.toggle('bad',bad);if(bad)wrong++});
+if(wrong){fb($('#credRes'),`有 ${wrong} 件事分错了（红框）。再读一读日记：是谁动手做的？`,false);return}
+fb($('#credRes'),'全对！这就是一份诚实的贡献说明：',true);
+const list=w=>DI.filter(d=>d[1]===w).map(d=>d[2]).join('、');
+$('#credit').innerHTML=`<b>贡献说明</b><br>小雨（我）：${list('me')}。<br>同伴阿乐：${list('pe')}。<br>AI 助手：${list('ai')}；它的建议都由我检查、决定要不要用。`;show('#credit')};
+
+/* 游戏 */
+quiz($('#game'),{title:'游戏 · 诚实小记者',sub:'你是校报小记者，帮同学检查过程页上的句子！',ask:'这样写过程页，行不行？',
+opts:[{k:'y',t:'可以这样写',c:'#9be22d',icon:B('bCode')},{k:'n',t:'要改一改',c:'#ff9ad5',icon:B('bChat')}],
+badge:['再看看第 3～6 题，你会更厉害！','好记者！再细心一点就满分。','金牌诚实小记者！又清楚又诚实！'],
+cards:[{q:'“我的网页游戏全是我自己写的。”（其实大部分代码是 AI 写的）',a:'n',why:'要诚实：写清 AI 写了哪部分，你改了哪部分。'},
+{q:'“AI 写了第一版代码，我改了跳跃高度和颜色，还修好了一个 bug。”',a:'y',why:'分工清清楚楚，你的功劳也看得见。'},
+{q:'“第一版拍在乱桌上，第二版拍在白纸上，所以第二版更好。”',a:'n',why:'背景不一样，比较不公平。'},
+{q:'“两版都在同一个角度、同一盏灯下拍，第二版的猫脸更清楚。”',a:'y',why:'只有作品不同，这是公平的比较。'},
+{q:'“因为想改，所以改了。”',a:'n',why:'要说出发现了什么问题，改了哪里，结果怎样。'},
+{q:'“第一次打印到一半倒了。我发现底座太窄，加宽 2 cm，第二次成功了。”',a:'y',why:'失败、原因、修正、结果，一样不少！'},
+{q:'“失败的照片太丢人，全部删掉不放。”',a:'n',why:'失败和修正是过程页里最有价值的部分。'},
+{q:'“同桌阿乐帮我拍了主图，还提醒我底座太窄。谢谢他！”',a:'y',why:'同伴的贡献也要写进去。'},
+{q:'“过程页放了 40 张照片，每一步都一样大。”',a:'n',why:'挑出关键一步放大讲，其余的少放一点。'},
+{q:'“用了 AI 就不算我的作品了，干脆不写 AI。”',a:'n',why:'不写 AI 是不诚实；你做的决定和改动，本来就是你的功劳。'}]});
+}
+</script>
+</body></html>

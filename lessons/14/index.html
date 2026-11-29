@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 14 课 · 作品集 1 · 讲清作品是什么 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+.rv{display:none}.rv.on{display:block;animation:popIn .35s ease-out}
+.fbk{border-radius:18px;padding:11px 16px;background:#fff;font-weight:800;font-size:17px;min-height:50px;margin-top:12px}
+.fbk:empty{display:none}
+.fbk.ok{background:var(--lime)}.fbk.nope{background:#ffc2cf}
+/* 1 观众 */
+.viewers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.viewers .plug{min-height:132px;font-size:17px}
+.viewers .plug svg{width:64px;height:64px}
+.wants{margin-top:12px;border-radius:22px;background:#fff;padding:14px 16px;min-height:96px;box-shadow:5px 5px 0 var(--q);font-weight:700}
+.wants .qq{font-size:19px;font-weight:900}
+.wants .see{margin-top:6px;color:var(--soft)}
+.sand{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:900}
+.sand svg{width:42px;height:56px;flex:none}
+/* 2 一页介绍 */
+.onepage{background:#fff;border-radius:22px;padding:14px;box-shadow:6px 6px 0 var(--dk);display:grid;gap:10px}
+.onepage .bar1{height:12px;border-radius:999px;background:#ece8ff;width:40%}
+.slotx{font:inherit;text-align:left;display:flex;align-items:center;gap:10px;min-height:56px;border:3px dashed #c9c1e6;border-radius:16px;background:#faf9ff;padding:8px 12px;font-weight:800;font-size:16px;color:var(--soft);cursor:pointer;width:100%}
+.slotx i{flex:none;font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--q);color:var(--dk);font-weight:900}
+.slotx.f{border-style:solid;border-color:var(--dk);background:var(--lemon);color:var(--dk)}
+.slotx.ok{background:var(--lime)}.slotx.nope{background:#ffc2cf}
+.cands{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cands .pc2[disabled]{opacity:.35;cursor:default}
+/* 3 草图 */
+.sketches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sk{border:0;padding:6px;border-radius:16px;background:#fff;cursor:pointer;box-shadow:0 4px 0 #e2dcf7;transition:transform .15s}
+.sk svg{display:block;width:100%;height:auto}
+.sk:hover{transform:translateY(-3px) rotate(-1deg)}
+.sk[aria-pressed=true]{outline:4px solid var(--dk);transform:rotate(-2deg)}
+.sk small{display:block;font-weight:900;font-size:13px;color:var(--soft)}
+.final{margin-top:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center}
+.final.rv.on{display:grid}
+.final svg{width:100%;height:auto;display:block;border-radius:16px;box-shadow:5px 5px 0 var(--dk);background:#fff}
+/* 4 标题 */
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tc{font:inherit;font-weight:900;font-size:20px;line-height:1.35;min-height:110px;border:0;border-radius:22px;background:#fff;color:var(--dk);padding:14px;cursor:pointer;box-shadow:0 6px 0 #e2dcf7;transition:transform .15s}
+.tc:hover:not(:disabled){transform:translateY(-3px) rotate(-1deg)}
+.tc:disabled{cursor:default}
+.tc.ok{background:var(--lime);box-shadow:0 6px 0 color-mix(in srgb,var(--lime) 60%,#1d1235)}
+.tc.nope{background:#ffc2cf}
+.rnd{font-weight:900;color:var(--soft);font-size:15px}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:10px;border-radius:999px;background:#fff}.dots i.y{background:var(--lime)}.dots i.c{background:var(--dk)}
+/* 5 选主图 */
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.th{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 4px 0 #e2dcf7;transition:transform .15s}
+.th svg{display:block;width:100%;height:auto}
+.th b{position:absolute;left:6px;top:4px;font-size:13px;background:#fff;border-radius:999px;padding:0 7px}
+.th:hover{transform:translateY(-3px)}
+.th.on{outline:4px solid var(--dk);outline-offset:2px}
+.th.best{outline:5px solid var(--pink);outline-offset:2px;transform:rotate(-3deg) scale(1.04)}
+.th.seen:not(.best){opacity:.55}
+/* 6 图注 */
+.frame{background:#fff;border-radius:22px;padding:12px;box-shadow:6px 6px 0 var(--dk)}
+.frame svg{display:block;width:100%;height:auto;border-radius:14px}
+.frame .ms{opacity:0;transition:opacity .4s}.frame.meas .ms{opacity:1}
+.cap{margin-top:10px;border-radius:14px;background:#f7f5ff;padding:10px 14px;font-weight:800;min-height:48px;color:var(--soft)}
+.cap.f{color:var(--dk);background:var(--lemon)}
+.capopts{display:grid;gap:8px;margin-top:12px}
+@media(max-width:720px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.viewers{grid-template-columns:minmax(0,1fr)}.viewers .plug{min-height:80px;display:flex;justify-content:flex-start;gap:12px;padding:6px 16px}.viewers .plug svg{width:48px;height:48px}.final{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="potV2" viewBox="0 0 120 150"><g stroke="#1f1640" stroke-width="4" stroke-linejoin="round"><path d="M34 16 L40 3 L46 16Z" fill="#ffe6a8"/><rect x="34" y="16" width="12" height="54" fill="#ffd21f"/><path d="M54 10 L60 -2 L66 10Z" fill="#cfe0ff"/><rect x="54" y="10" width="12" height="58" fill="#2f6bff"/><path d="M74 22 L80 9 L86 22Z" fill="#ffd0e6"/><rect x="74" y="22" width="12" height="48" fill="#ff3ea5"/><rect x="10" y="122" width="100" height="22" rx="9" fill="#e85f00"/><path d="M24 60 L30 30 L48 52 L72 52 L90 30 L96 60 V118 Q96 128 86 128 H34 Q24 128 24 118Z" fill="#ff7a1a"/><circle cx="46" cy="82" r="6" fill="#1f1640"/><circle cx="74" cy="82" r="6" fill="#1f1640"/><path d="M54 96 Q60 102 66 96" fill="none" stroke-linecap="round"/></g><circle cx="35" cy="98" r="5" fill="#ffb27f"/><circle cx="85" cy="98" r="5" fill="#ffb27f"/></symbol>
+<filter id="blurIt"><feGaussianBlur stdDeviation="3.5"/></filter>
+</defs></svg>
+
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../13/"><b>‹</b>第 13 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../15/"><b>›</b>第 15 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-14" style="--c:var(--orange)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 14 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">一页纸，让别人一眼看懂我的作品</h1>
+<p class="lead">小雨用 3D 打印做了一个「会站稳的猫咪笔筒」。作品做好了，可是别人路过时，能马上看懂它是什么吗？今天我们帮她做作品集的第一页：选好标题、主图和图注。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="小聊指着一页作品介绍：上面有标题、猫咪笔筒主图和图注">
+<rect width="500" height="400" fill="#38bdff"/>
+<circle cx="440" cy="64" r="40" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<rect y="350" width="500" height="50" fill="#9be22d" stroke="#1f1640" stroke-width="4"/>
+<g transform="rotate(-4 300 200)">
+<rect x="166" y="34" width="290" height="318" rx="22" fill="#fff" stroke="#1f1640" stroke-width="4"/>
+<rect x="188" y="56" width="246" height="46" rx="12" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/>
+<text x="311" y="87" text-anchor="middle" font-size="23" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">会站稳的猫咪笔筒</text>
+<rect x="188" y="114" width="246" height="160" rx="12" fill="#ffe1ec" stroke="#1f1640" stroke-width="3"/>
+<use href="#potV2" x="262" y="122" width="100" height="146"/>
+<rect x="188" y="290" width="210" height="12" rx="6" fill="#d9d2f2"/><rect x="188" y="312" width="150" height="12" rx="6" fill="#d9d2f2"/>
+<g font-family="Fredoka,sans-serif" font-weight="700" font-size="20" text-anchor="middle" fill="#1f1640" stroke="#1f1640" stroke-width="3">
+<circle cx="182" cy="62" r="17" fill="#ff3ea5"/><text x="182" y="69" stroke="none">1</text>
+<circle cx="182" cy="124" r="17" fill="#ff3ea5"/><text x="182" y="131" stroke="none">2</text>
+<circle cx="182" cy="296" r="17" fill="#ff3ea5"/><text x="182" y="303" stroke="none">3</text></g>
+</g>
+<line x1="132" y1="236" x2="196" y2="170" stroke="#1f1640" stroke-width="6" stroke-linecap="round"/><circle cx="198" cy="168" r="8" fill="#ff3ea5" stroke="#1f1640" stroke-width="3"/>
+<use href="#bChat" x="6" y="190" width="150" height="176"/>
+<g fill="#ffd21f" stroke="#1f1640" stroke-width="3"><path d="M64 70 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 l18 -2z"/></g>
+<circle cx="120" cy="140" r="9" fill="#ff3ea5" stroke="#1f1640" stroke-width="3"/>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q14-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">作品集要让谁看懂什么？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">展览那天，三位观众走到小雨的作品前。点一位，听听 TA 心里在想什么：</p>
+<div class="viewers" id="viewers"></div>
+<div class="wants" id="wants"><span class="note">还没点观众哦。</span></div>
+<div class="sand"><svg viewBox="0 0 42 56" aria-hidden="true"><path d="M6 4 H36 M6 52 H36 M10 4 Q10 22 21 28 Q32 22 32 4 M10 52 Q10 34 21 28 Q32 34 32 52" fill="#fff" stroke="#1f1640" stroke-width="3.5" stroke-linecap="round"/><path d="M14 46 Q21 38 28 46 L30 50 H12Z" fill="#ffd21f"/></svg>每位观众只在一件作品前停留大约 30 秒。</div>
+</div>
+<div class="kid"><p>作品集不是只给自己看的相册，它像一封<b>写给别人的信</b>。</p><p>动手之前先问两件事：<b>谁会来看？</b>他们看完，最想<b>弄明白什么？</b></p>
+<div class="rv" id="rv1"><p>你发现了吗？三个人想知道的不一样，可都需要先看懂：<b>这是什么、是你做的哪部分</b>。</p></div>
+<p class="big disp">记住：先想谁来看，再想放什么。</p></div></div></article>
+
+<article class="q" id="q14-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">一页介绍该放哪三件事？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">这页纸只有三个格子。点下面的卡片放进去（点格子可以拿出来）：</p>
+<div class="onepage"><div class="bar1"></div>
+<button class="slotx" data-s="0"><i>1</i><span>空格子</span></button>
+<button class="slotx" data-s="1"><i>2</i><span>空格子</span></button>
+<button class="slotx" data-s="2"><i>3</i><span>空格子</span></button></div>
+<div class="cands" id="cands" style="--s:var(--lemon)"></div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="pageChk">检查这一页</button><button class="btn" id="pageReset">重来</button></div>
+<div class="fbk" id="pageRes" role="status"></div></div>
+<div class="kid"><p>一页介绍像一张<b>名片</b>：地方很小，只能放最要紧的事。</p><p>想一想：一个从没见过笔筒的人，第一眼最需要知道哪三件事？那些“很多很多”的东西，可以留到后面的过程页。</p>
+<div class="rv" id="rv2"><p>三件事就是：<br>① <b>它是什么</b>：名字加一句话<br>② <b>它长什么样</b>：一张最清楚的主图<br>③ <b>它有什么用</b>：解决了谁的什么麻烦</p></div>
+<p class="big disp">记住：一页只讲最要紧的事。</p></div></div></article>
+
+<article class="q" id="q14-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">为什么先画小草图？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row"><button class="btn hot" id="skBtn">用 3 分钟画 3 张小草图</button><span class="note" id="skNote">每张只要 1 分钟，用方块代表图、横线代表字</span></div>
+<div class="sketches" id="sketches" hidden></div>
+<div class="fbk" id="skRes" role="status"></div>
+<div class="final rv" id="skFinal"><svg viewBox="0 0 160 120" aria-label="按选中的草图做出来的正式页面" id="skBig"></svg>
+<div class="bars"><div class="bar"><span>改草图</span><span class="tr"><i class="pick" style="width:4%"></i></span><em>1 分</em></div><div class="bar"><span>改定稿</span><span class="tr"><i style="width:100%"></i></span><em>30 分</em></div></div></div>
+</div>
+<div class="kid"><p>草图就像出门前<b>试穿衣服</b>：先在小纸上摆一摆，不合适马上换。</p><p>草图要<b>小、快、多</b>：只画方块和线条，不用画好看。画三张，挑出最好的那张，再认真做。</p>
+<div class="rv" id="rv3"><p>看见那两根长条了吗？在草图上发现问题，<b>改一次只要 1 分钟</b>；等做完定稿再改，可能要重来半个小时。</p></div>
+<p class="big disp">记住：先在小纸上犯错，再在大页上做对。</p></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q14-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">标题怎样让人马上知道主题？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row" style="justify-content:space-between"><span class="rnd" id="abN">第 1 / 3 轮</span><span class="dots" id="abDots"></span></div>
+<p style="font-weight:800;margin-top:6px">观众走过只看 3 秒。哪个标题让人马上知道这是什么？</p>
+<div class="ab" id="ab"></div>
+<div class="fbk" id="abRes" role="status"></div>
+<div class="row" style="margin-top:10px"><button class="btn hot" id="abNext" hidden>下一轮</button></div></div>
+<div class="kid"><p>展览上观众走得很快，标题只有<b>3 秒钟</b>的机会。</p><p>“我的作品”“最终版 2”这样的标题，只有你自己知道说的是什么。玩完三轮，看看好标题有什么共同点。</p>
+<div class="rv" id="rv4"><p>好标题的秘诀：<b>它是什么</b> + <b>一个最特别的地方</b>。<br>例如：猫咪笔筒 + 一碰不倒。</p></div>
+<p class="big disp">记住：让陌生人 3 秒看懂主题。</p></div></div></article>
+
+<article class="q" id="q14-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">从十张图里怎么选一张主图？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">小雨拍了 10 张照片。点一点，找出最适合当主图的那一张：</p>
+<div class="thumbs" id="thumbs"></div>
+<div class="fbk" id="thRes" role="status"></div></div>
+<div class="kid"><p><b>主图</b>是整页最大的那张图，观众先看见它，再去读字。</p><p>别的照片不用扔掉！拍过程的、拍细节的，下节课的<b>过程页</b>还要用。</p>
+<div class="rv" id="rv5"><p>挑主图的三把尺子：<br><b>看得清</b>：不糊、不黑<br><b>拍得全</b>：整个作品都在画面里<br><b>一眼懂</b>：最好拍它正在被使用的样子</p></div>
+<p class="big disp">记住：主图要让作品当主角。</p></div></div></article>
+
+<article class="q" id="q14-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">图注怎样补上图片没说清的事？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="frame" id="frame"><svg viewBox="0 0 400 240" role="img" aria-label="猫咪笔筒的主图">
+<rect width="400" height="240" fill="#fff4d6"/><rect y="190" width="400" height="50" fill="#ffd9a8"/><line x1="0" y1="190" x2="400" y2="190" stroke="#1f1640" stroke-width="3"/>
+<use href="#potV2" x="140" y="34" width="120" height="170"/>
+<g class="ms" stroke="#2f6bff" stroke-width="3" fill="#2f6bff" font-family="PingFang SC,sans-serif" font-weight="900" font-size="16">
+<line x1="288" y1="70" x2="288" y2="197"/><line x1="280" y1="70" x2="296" y2="70"/><line x1="280" y1="197" x2="296" y2="197"/><text x="300" y="140" stroke="none">高 9 cm</text>
+<line x1="148" y1="218" x2="252" y2="218"/><text x="160" y="236" stroke="none" font-size="14">底座加宽 7 cm</text></g>
+</svg>
+<div class="cap" id="cap">图注：……（从下面选一句）</div></div>
+<div class="capopts" id="capopts"></div>
+<div class="fbk" id="capRes" role="status"></div></div>
+<div class="kid"><p>图片能告诉人“它长什么样”，可有很多事<b>照片拍不出来</b>。</p><p>比如：它有多大？用什么做的？怎么用？哪一部分是 AI 帮忙的？这些就交给<b>图注</b>。</p>
+<div class="rv" id="rv6"><p>好图注只写<b>照片看不出来的事</b>：尺寸、材料、用法、特别的设计，还有谁帮了忙。重复图片里已经有的，等于白写。</p></div>
+<p class="big disp">记住：图注不重复图片，只补图片没说的。</p></div></div></article>
+
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--orange)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../13/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../15/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'谁来看'],[15,'三件事'],[15,'小草图'],0,[10,'好标题'],[15,'选主图'],[15,'写图注']],'q14-');
+const show=id=>$(id).classList.add('on');
+const fb=(el,t,ok)=>{el.textContent=t;el.className='fbk '+(ok===true?'ok':ok===false?'nope':'')};
+
+/* 1 观众 */
+const face=(skin,hair,extra)=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="${skin}" stroke="#1f1640" stroke-width="3.5"/><path d="M10 30 Q14 8 32 10 Q52 8 54 30 Q44 18 32 20 Q20 18 10 30Z" fill="${hair}" stroke="#1f1640" stroke-width="3.5" stroke-linejoin="round"/><circle cx="24" cy="36" r="3" fill="#1f1640"/><circle cx="40" cy="36" r="3" fill="#1f1640"/><path d="M26 45 Q32 50 38 45" fill="none" stroke="#1f1640" stroke-width="3" stroke-linecap="round"/>${extra||''}</svg>`;
+const VW=[['同学',face('#ffd8b5','#ff7a1a'),'#ffd21f','“这个好玩吗？我也能做一个吗？”','想看懂：它是什么、怎么用。'],
+['家长',face('#f5c9a0','#5b3a1e','<rect x="16" y="30" width="14" height="10" rx="4" fill="none" stroke="#1f1640" stroke-width="2.5"/><rect x="34" y="30" width="14" height="10" rx="4" fill="none" stroke="#1f1640" stroke-width="2.5"/>'),'#9be22d','“孩子花了这么多时间，学到了什么？”','想看懂：你的努力和进步。'],
+['评委老师',face('#ffe0c4','#a46bff','<path d="M18 14 L32 4 L46 14" fill="#1f1640"/>'),'#38bdff','“哪些是她自己想的？哪些是 AI 帮的？”','想看懂：你的想法，还有真实的分工。']];
+$('#viewers').innerHTML=VW.map((v,k)=>`<button class="plug" style="--c:${v[2]}" aria-pressed="false" data-v="${k}">${v[1]}${v[0]}</button>`).join('');
+const seenV=new Set();
+$$('#viewers .plug').forEach(b=>b.onclick=()=>{const v=VW[+b.dataset.v];$$('#viewers .plug').forEach(x=>x.setAttribute('aria-pressed',x===b));seenV.add(b.dataset.v);
+$('#wants').innerHTML=`<div class="qq">${v[0]}心里想：${v[3]}</div><div class="see">${v[4]}</div>`;if(seenV.size===3)show('#rv1')});
+
+/* 2 一页介绍 */
+const CD=[['作品名 + 一句话说明',1,'对！观众先要知道“这是什么”。'],['一张最清楚的主图',1,'对！一张好图胜过很多字。'],['它解决了谁的什么麻烦',1,'对！说清它有什么用，观众才会在意。'],['全部 20 张过程照片',0,'太多啦，放不下。挑几张放到下节课的过程页。'],['打印机的全部参数',0,'太细了，第一页的观众还用不上。'],['我最喜欢的零食',0,'和作品没关系哦。'],['和 AI 的聊天记录全文',0,'太长了。AI 帮了什么，用一句话写在图注里就够。']];
+let slots=[null,null,null];
+function page(){$$('.slotx').forEach((s,k)=>{const c=slots[k];s.className='slotx'+(c!==null?' f':'');$('span',s).textContent=c!==null?CD[c][0]:'空格子'});
+$('#cands').innerHTML=rnd(CD.map((c,k)=>k)).map(k=>`<button class="pc2" data-c="${k}" ${slots.includes(k)?'disabled':''}>${CD[k][0]}</button>`).join('');
+$$('#cands .pc2').forEach(b=>b.onclick=()=>{const e=slots.indexOf(null);if(e<0){fb($('#pageRes'),'三个格子都满了。点一个格子把卡片拿出来再换。');return}slots[e]=+b.dataset.c;fb($('#pageRes'),'');page()})}
+$$('.slotx').forEach(s=>s.onclick=()=>{slots[+s.dataset.s]=null;fb($('#pageRes'),'');page()});
+$('#pageReset').onclick=()=>{slots=[null,null,null];fb($('#pageRes'),'');page()};
+$('#pageChk').onclick=()=>{if(slots.includes(null)){fb($('#pageRes'),'还有空格子，先放满三张卡片。');return}
+let g=0;const msg=slots.map(c=>{if(CD[c][1])g++;return CD[c][0]+'：'+CD[c][2]});
+$$('.slotx').forEach((s,k)=>s.classList.add(CD[slots[k]][1]?'ok':'nope'));
+fb($('#pageRes'),(g===3?'满分！三件最要紧的事都在。':`放对了 ${g} / 3 件。`)+' '+msg.join(' '),g===3);if(g===3)show('#rv2')};
+page();
+
+/* 3 草图 */
+const SK=[['A','左图右字','<rect x="10" y="12" width="140" height="16" rx="4" fill="#ffd21f"/><rect x="10" y="36" width="70" height="72" rx="6" fill="#ffc2e0"/><rect x="88" y="40" width="62" height="8" rx="4" fill="#cfc7ea"/><rect x="88" y="56" width="50" height="8" rx="4" fill="#cfc7ea"/><rect x="88" y="72" width="58" height="8" rx="4" fill="#cfc7ea"/>','图和字都看得清，排得很稳，可以选它！',true],
+['B','大图在上','<rect x="10" y="10" width="140" height="66" rx="6" fill="#ffc2e0"/><rect x="10" y="82" width="140" height="12" rx="4" fill="#ffd21f"/><rect x="10" y="100" width="90" height="7" rx="3" fill="#cfc7ea"/>','主图又大又醒目，第一眼就吸引人，这张也很好！',true],
+['C','字多图小','<rect x="10" y="8" width="140" height="30" rx="4" fill="#ffd21f"/><rect x="10" y="44" width="140" height="8" rx="4" fill="#cfc7ea"/><rect x="10" y="56" width="140" height="8" rx="4" fill="#cfc7ea"/><rect x="10" y="68" width="140" height="8" rx="4" fill="#cfc7ea"/><rect x="10" y="80" width="140" height="8" rx="4" fill="#cfc7ea"/><rect x="118" y="94" width="32" height="20" rx="4" fill="#ffc2e0"/>','图太小、字太挤，观众看不清作品。幸好只花了 1 分钟就发现了，换一张吧！',false]];
+const skSvg=s=>`<svg viewBox="0 0 160 120" aria-hidden="true"><rect x="2" y="2" width="156" height="116" rx="8" fill="#fff" stroke="#1f1640" stroke-width="3" stroke-dasharray="6 4"/>${s}</svg>`;
+$('#skBtn').onclick=()=>{$('#sketches').hidden=false;$('#skBtn').disabled=true;$('#skNote').textContent='画好了！点一张你觉得最好的。';
+$('#sketches').innerHTML=SK.map((s,k)=>`<button class="sk" data-k="${k}" aria-pressed="false">${skSvg(s[2])}<small>草图 ${s[0]} · ${s[1]}</small></button>`).join('');
+$$('.sk').forEach(b=>b.onclick=()=>{const s=SK[+b.dataset.k];$$('.sk').forEach(x=>x.setAttribute('aria-pressed',x===b));fb($('#skRes'),s[3],s[4]);
+if(s[4]){const r=s[2].match(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" rx="6" fill="#ffc2e0"\/>/);
+$('#skBig').innerHTML=s[2].replace(/#cfc7ea/g,'#8a80b0')+(r?`<use href="#potV2" x="${+r[1]+(+r[3])/2-(+r[4])*0.35}" y="${+r[2]+2}" width="${(+r[4])*0.7}" height="${+r[4]-4}"/>`:'');
+show('#skFinal');show('#rv3')}})};
+
+/* 4 标题 A/B */
+const AB=[[['我的作品',0,'“我的作品”可以是任何东西，观众猜不到。'],['会站稳的猫咪笔筒',1,'一看就知道：是笔筒，而且会站稳！']],
+[['3D 打印猫咪笔筒：笔再也不滚下桌',1,'说清了“是什么”和“有什么用”。'],['project_final_最终版2',0,'这是文件名，只有你自己知道它是什么。']],
+[['超级无敌宇宙第一可爱的东西！！！',0,'很热闹，可还是不知道它是什么。'],['猫咪笔筒：宽底座，一碰不倒',1,'是什么 + 最特别的地方，3 秒就懂。']]];
+let ar=0,aok=[];
+function abDraw(){const r=AB[ar];$('#abN').textContent=`第 ${ar+1} / ${AB.length} 轮`;$('#abDots').innerHTML=AB.map((x,k)=>`<i class="${k<ar?'y':k===ar?'c':''}"></i>`).join('');
+$('#ab').innerHTML=rnd(r).map(t=>`<button class="tc" data-ok="${t[1]}" data-w="${t[2]}">${t[0]}</button>`).join('');fb($('#abRes'),'');$('#abNext').hidden=true;
+$$('#ab .tc').forEach(b=>b.onclick=()=>{$$('#ab .tc').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.ok==='1'?'ok':'nope')});const ok=b.dataset.ok==='1';
+fb($('#abRes'),(ok?'选对了！':'换一个想想：')+b.dataset.w,ok);
+if(ar<AB.length-1){$('#abNext').hidden=false;$('#abNext').textContent='下一轮'}else{show('#rv4');$('#abNext').hidden=false;$('#abNext').textContent='再玩一遍'}})}
+$('#abNext').onclick=()=>{ar=ar<AB.length-1?ar+1:0;abDraw()};abDraw();
+
+/* 5 选主图 */
+const P=(x,y,s)=>`<use href="#potV2" x="${x}" y="${y}" width="${s*0.8}" height="${s}"/>`;
+const bg='<rect width="120" height="90" fill="#fff4d6"/>';
+const TH=[
+[bg+`<g filter="url(#blurIt)">${P(40,14,66)}</g>`,'拍糊了，看不清猫脸。',0],
+[bg+P(78,10,80),'作品被切掉一半，拍得不全。',0],
+[bg+P(36,12,70)+'<rect width="120" height="90" fill="#1d1235" opacity=".72"/>','太黑了，颜色都看不出来。',0],
+['<rect width="120" height="90" fill="#e8d6ff"/><rect x="6" y="40" width="30" height="40" fill="#ff7a1a" stroke="#1f1640" stroke-width="2"/><rect x="84" y="20" width="30" height="60" fill="#38bdff" stroke="#1f1640" stroke-width="2"/><circle cx="20" cy="22" r="12" fill="#9be22d" stroke="#1f1640" stroke-width="2"/><rect x="40" y="62" width="40" height="18" fill="#ffd21f" stroke="#1f1640" stroke-width="2"/>'+P(62,58,24),'桌上东西太多，笔筒只是一个小角落。',0],
+['<rect width="120" height="90" fill="#dfe6ef"/><rect x="14" y="6" width="92" height="80" rx="6" fill="#5b5275" stroke="#1f1640" stroke-width="3"/><rect x="22" y="14" width="76" height="62" fill="#c9d3e0"/><rect x="40" y="56" width="40" height="20" fill="#ff7a1a" stroke="#1f1640" stroke-width="2"/><rect x="50" y="18" width="20" height="10" fill="#1f1640"/>','打印到一半的照片，很适合放进过程页。',0],
+['<rect width="120" height="90" fill="#1d1235"/><g stroke="#38bdff" stroke-width="1.5"><path d="M30 80 H90 M32 70 H88 M34 60 H86 M36 50 H84 M38 40 H82 M40 30 H80"/></g><rect x="4" y="4" width="22" height="82" fill="#5b5275"/>','切片软件截图，观众看不出成品长什么样。可以放进过程页。',0],
+['<rect width="120" height="90" fill="#fff"/><rect y="70" width="120" height="20" fill="#ffe1ec"/>'+P(37,4,82),'就是它！看得清、拍得全，还插着笔，一眼就懂它是笔筒。',1],
+['<rect width="120" height="90" fill="#c4f27a"/><circle cx="54" cy="46" r="36" fill="#ffd8b5" stroke="#1f1640" stroke-width="3"/><circle cx="42" cy="42" r="4" fill="#1f1640"/><circle cx="64" cy="42" r="4" fill="#1f1640"/><path d="M44 60 Q54 68 64 60" fill="none" stroke="#1f1640" stroke-width="3"/>'+P(96,64,22),'这是自拍，主角变成了脸，笔筒太小了。',0],
+['<rect width="120" height="90" fill="#fffdf6"/><g fill="none" stroke="#8a80b0" stroke-width="2.5" stroke-linecap="round"><path d="M38 30 L44 14 L54 26 H66 L76 14 L82 30 V74 H38Z"/><circle cx="52" cy="44" r="3"/><circle cx="68" cy="44" r="3"/></g>','这是最早的草图，适合讲“我怎样想到的”。',0],
+['<rect width="120" height="90" fill="#ff7a1a"/><circle cx="60" cy="45" r="26" fill="#1f1640"/><circle cx="68" cy="37" r="8" fill="#fff"/>','太近了，只拍到一只猫眼睛，适合当细节图。',0]];
+$('#thumbs').innerHTML=TH.map((t,k)=>`<button class="th" data-k="${k}" aria-label="照片 ${k+1}"><svg viewBox="0 0 120 90" aria-hidden="true">${t[0]}</svg><b>${k+1}</b></button>`).join('');
+$$('#thumbs .th').forEach(b=>b.onclick=()=>{const t=TH[+b.dataset.k];$$('#thumbs .th').forEach(x=>x.classList.remove('on'));b.classList.add('on','seen');
+fb($('#thRes'),`照片 ${+b.dataset.k+1}：${t[1]}`,t[2]?true:null);if(t[2]){b.classList.add('best');show('#rv5')}});
+
+/* 6 图注 */
+const CP=[['这是我的猫咪笔筒。',0,'照片里已经看得出来了，这句等于没说。'],['超级好看，大家都喜欢！',0,'这是感受，观众读完还是不知道新东西。'],['高 9 cm，能放 12 支笔；底座加宽到 7 cm，轻轻碰也不会倒。',1,'补上了照片看不出来的尺寸、容量和特别设计！'],['用 PLA 耗材打印了 3 小时；猫耳造型是我画的，建模代码初稿是 AI 写的。',1,'写清了材料、时间，还诚实说了 AI 帮了哪里，很棒！']];
+$('#capopts').innerHTML=CP.map((c,k)=>`<button class="sn" data-k="${k}">${c[0]}</button>`).join('');
+$$('#capopts .sn').forEach(b=>b.onclick=()=>{const c=CP[+b.dataset.k];$$('#capopts .sn').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const cp=$('#cap');cp.textContent='图注：'+c[0];cp.classList.add('f');fb($('#capRes'),c[2],!!c[1]);$('#frame').classList.toggle('meas',!!c[1]&&b.dataset.k==='2');if(c[1])show('#rv6')});
+
+/* 游戏 */
+quiz($('#game'),{title:'游戏 · 一眼看懂大挑战',sub:'每张卡是一页作品介绍。找出最该先改的地方！',ask:'这一页最该先改……',
+opts:[{k:'t',t:'标题',c:'#ffd21f'},{k:'p',t:'主图',c:'#ff9ad5'},{k:'c',t:'图注',c:'#8fd8ff'}],
+badge:['先回去看看第 4～6 题，再来挑战！','眼睛很尖！再细心一点就满分了。','金牌作品集编辑！一眼就找到问题！'],
+cards:[{q:'标题写着“作品 1”，主图很清楚，图注写了尺寸和材料。',a:'t',why:'“作品 1”说不出主题，换成“是什么 + 特别之处”。'},
+{q:'标题“会唱歌的闹钟网页”，可主图是一张黑乎乎、看不清的截图。',a:'p',why:'主图要看得清，换一张网页正在运行的截图。'},
+{q:'标题“给小狗的自动喂食器”，主图清楚，图注只写了“这是喂食器”。',a:'c',why:'图注重复了图片，应该补上大小、怎么用这些看不出来的事。'},
+{q:'标题是“新建文件夹(3)”。',a:'t',why:'这是电脑自动起的名字，观众完全猜不到主题。'},
+{q:'主图里，作品只占画面一个小角落，旁边全是杂物。',a:'p',why:'主图要让作品当主角，清理桌面再拍一张。'},
+{q:'图注写着：“很好看，我很喜欢。”',a:'c',why:'这是感受，不是信息。写写尺寸、材料、用法吧。'},
+{q:'标题是一串英文文件名“IMG_2041_final”。',a:'t',why:'文件名不是标题，用观众看得懂的中文说清主题。'},
+{q:'主图放的是切片软件截图，看不出成品长什么样。',a:'p',why:'切片图留给过程页，主图放成品的照片。'},
+{q:'海报是 AI 画的，可图注没提 AI，观众以为全是手绘。',a:'c',why:'图注要诚实写出 AI 帮了哪一部分。'}]});
+}
+</script>
+</body></html>

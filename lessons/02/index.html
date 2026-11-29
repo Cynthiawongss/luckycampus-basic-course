@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 02 课 · 打字练习 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 小编辑器：光标、改错字 */
+.ed{position:relative;background:#fff;border-radius:20px;padding:16px 18px;min-height:72px;font-size:30px;font-weight:900;letter-spacing:.04em;cursor:text;box-shadow:5px 5px 0 var(--violet);line-height:1.4;word-break:break-all}
+.ed .ch{cursor:text;border-radius:6px}
+.ed .ch:hover{background:#f1ebff}
+.caret{display:inline-block;width:3px;height:1.05em;vertical-align:-.15em;background:var(--pink);margin:0 1px;border-radius:2px;animation:blink 1s steps(1) infinite}
+.ptr{position:absolute;width:30px;height:38px;pointer-events:none;filter:drop-shadow(2px 2px 0 #1d123555)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.key{font:inherit;font-weight:900;font-size:17px;min-width:52px;min-height:50px;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 12px;box-shadow:0 5px 0 #c9c2dd;transition:transform .1s,box-shadow .1s}
+.key:active{transform:translateY(4px);box-shadow:0 1px 0 #c9c2dd}
+.key.wide{min-width:96px}
+.key.hot{background:var(--lemon);box-shadow:0 5px 0 color-mix(in srgb,var(--lemon) 60%,#1d1235)}
+.msg{margin-top:12px;border-radius:20px;padding:12px 16px;font-weight:800;background:#fff;min-height:50px}
+.msg.ok{background:var(--lime);color:var(--dk);animation:popIn .35s ease-out}
+/* 中英切换 */
+.ime{display:inline-flex;align-items:center;gap:10px;background:#1d1235;color:#fff;border-radius:999px;padding:6px 8px 6px 16px;font-weight:900}
+.ime b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:var(--dk);font-size:20px;transition:transform .3s}
+.ime.en b{background:var(--sky);transform:rotate(360deg)}
+.pout{background:#fff;border-radius:20px;padding:12px 14px;min-height:72px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;box-shadow:5px 5px 0 var(--violet)}
+.pout span{font-size:30px;font-weight:900;line-height:1.2;border-radius:8px;padding:0 1px;animation:popIn .25s ease-out}
+.pout .z{background:#ffd9ec}.pout .e{background:#d6f3ff}
+.pout .note{font-size:15px}
+.qz{display:grid;gap:8px;margin-top:12px}
+.qz div{background:#fff;border-radius:18px;padding:10px 14px;font-weight:800}
+.qz code,.addr code{font-family:ui-monospace,Menlo,monospace}
+.qz small{display:block;margin-top:4px;color:#d4006f;font-weight:900;animation:popIn .35s ease-out}
+/* 代码配对 */
+.term .ln{display:block;font-size:19px;white-space:pre-wrap;word-break:break-all}
+.term .slot{display:inline-block;min-width:1.2em;text-align:center;border-radius:6px;background:#ffd21f;color:#1d1235;text-decoration:none;animation:blink 1.2s steps(1) infinite}
+.term .put{border-radius:6px;padding:0 2px;color:#1d1235}
+.term .put.g{background:#9be22d}.term .put.r{background:#ff8fa3}
+.term .out{display:block;margin-top:8px;min-height:3.6em}
+.term .err{color:#ff8fa3}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+/* 网址 */
+.brw{background:#fff;border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--violet)}
+.brw .tb{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#ece8ff}
+.brw .tb i{width:12px;height:12px;border-radius:50%;background:var(--pink);flex:none}.brw .tb i+i{background:var(--lemon)}.brw .tb i+i+i{background:var(--lime)}
+.addr{flex:1;background:#fff;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:800;word-break:break-all}
+.addr mark{background:#ff8fa3;border-radius:4px;padding:0 2px}
+.pg{min-height:170px;padding:16px;display:grid;place-items:center;text-align:center;font-weight:800}
+.pg svg{width:120px;height:90px}
+.pg h3{font-size:22px}
+.urls{display:grid;gap:8px;margin-top:12px}
+.urls .btn{text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:15px;--b:#fff;word-break:break-all}
+.urls .btn[aria-pressed=true]{--b:var(--lemon)}
+/* 键盘指法 */
+.kbd{display:grid;gap:6px;background:#1d1235;border-radius:22px;padding:14px;box-shadow:6px 6px 0 var(--violet)}
+.kr{display:flex;gap:6px;justify-content:center}
+.kr:nth-child(2){padding-left:3%}.kr:nth-child(3){padding-left:7%}
+.k{flex:0 1 46px;aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:#efeaff;color:var(--dk);font-weight:900;font-size:16px;position:relative;transition:background .25s,transform .25s}
+.k.bump:after{content:"";position:absolute;bottom:18%;width:30%;height:3px;border-radius:2px;background:#1d1235}
+.k.on{background:var(--f);transform:translateY(-3px)}
+.k.sp{flex:0 1 260px;aspect-ratio:auto;height:40px}
+.fing{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fing .btn{font-size:15px;min-height:40px;padding:6px 12px;--b:#fff}
+.fing .btn[aria-pressed=true]{--b:var(--f)}
+/* 打字游戏 */
+.tgt{font:900 clamp(24px,4vw,40px)/1.5 ui-monospace,Menlo,monospace;letter-spacing:.06em;word-break:break-all}
+.tgt span{border-radius:6px;padding:0 1px}
+.tgt .y{background:var(--lime)}.tgt .n{background:#ff8fa3;text-decoration:underline wavy #d4006f}
+.tgt .c{box-shadow:inset 0 -5px 0 var(--pink)}
+.tin{width:100%;font:800 24px ui-monospace,Menlo,monospace;padding:14px 18px;border-radius:20px;border:4px solid var(--g);background:#fff;color:var(--ink)}
+.tin:focus{outline:4px solid var(--blue);outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:color-mix(in srgb,var(--g) 14%,#fff);border-radius:20px;padding:10px;text-align:center;font-weight:800}
+.stats b{display:block;font-size:28px;font-family:"ZCOOL KuaiLe",sans-serif;font-weight:400}
+@media(max-width:600px){.k{font-size:13px;border-radius:7px}.kr{gap:4px}.ed{font-size:24px}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../01/"><b>‹</b>第 01 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../03-05/#lesson-3"><b>›</b>第 03 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-02" style="--c:var(--violet)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 02 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">手指去旅行：先打得准，再打得快</h1>
+<p class="lead">以后我们要给 AI 写提示词、写代码、输网址，全靠一双手。今天弄清楚：字为什么出现在那里、中英文怎么切、错字怎么改、符号为什么要成对，最后来一场真正的打字小比赛！</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="小码趴在一个大键盘上打字，F 和 J 键上有小凸起，括号和标点从键盘里飞出来">
+<rect width="500" height="400" fill="#ff7a1a"/>
+<circle cx="440" cy="60" r="70" fill="#ffd93b" stroke="#1f1640" stroke-width="4"/>
+<rect x="26" y="26" width="270" height="62" rx="20" fill="#fff" stroke="#1f1640" stroke-width="4"/>
+<text x="46" y="68" font-size="28" font-weight="900" fill="#1f1640" font-family="ui-monospace,Menlo,monospace">Hi 你好！</text><rect x="214" y="42" width="5" height="32" rx="2" fill="#ff3ea5"/>
+<g transform="rotate(-8 250 300)">
+<rect x="20" y="230" width="460" height="170" rx="26" fill="#a46bff" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4" font-family="Fredoka,PingFang SC,sans-serif" font-weight="700" font-size="24" text-anchor="middle">
+<rect x="44" y="252" width="44" height="44" rx="10" fill="#fff"/><rect x="96" y="252" width="44" height="44" rx="10" fill="#fff"/><rect x="148" y="252" width="44" height="44" rx="10" fill="#fff"/><rect x="200" y="252" width="44" height="44" rx="10" fill="#ffd93b"/><rect x="252" y="252" width="44" height="44" rx="10" fill="#fff"/><rect x="304" y="252" width="44" height="44" rx="10" fill="#ffd93b"/><rect x="356" y="252" width="44" height="44" rx="10" fill="#fff"/><rect x="408" y="252" width="44" height="44" rx="10" fill="#fff"/>
+<rect x="70" y="306" width="44" height="44" rx="10" fill="#ff7cbd"/><rect x="122" y="306" width="44" height="44" rx="10" fill="#ff7cbd"/><rect x="174" y="306" width="44" height="44" rx="10" fill="#ff7cbd"/><rect x="226" y="306" width="44" height="44" rx="10" fill="#35e0a1"/><rect x="278" y="306" width="44" height="44" rx="10" fill="#35e0a1"/><rect x="330" y="306" width="44" height="44" rx="10" fill="#4cc9ff"/><rect x="382" y="306" width="44" height="44" rx="10" fill="#4cc9ff"/>
+<g stroke="none" fill="#1f1640"><text x="66" y="283">A</text><text x="118" y="283">S</text><text x="170" y="283">D</text><text x="222" y="283">F</text><text x="274" y="283">G</text><text x="326" y="283">J</text><text x="378" y="283">K</text><text x="430" y="283">L</text></g>
+<g stroke="none" fill="#1f1640" font-size="22"><text x="92" y="336">(</text><text x="144" y="336">)</text><text x="196" y="336">"</text><text x="248" y="336">，</text><text x="300" y="336">。</text><text x="352" y="336">.</text><text x="404" y="336">/</text></g>
+</g>
+<g fill="#1f1640"><rect x="212" y="288" width="20" height="4" rx="2"/><rect x="316" y="288" width="20" height="4" rx="2"/></g>
+<rect x="100" y="360" width="300" height="28" rx="10" fill="#fff" stroke="#1f1640" stroke-width="4"/>
+</g>
+<use href="#bCode" x="300" y="88" width="130" height="152"/>
+<g font-family="ui-monospace,Menlo,monospace" font-weight="900" font-size="30" stroke="#1f1640" stroke-width="4">
+<g><circle cx="80" cy="150" r="30" fill="#9be22d"/><text x="80" y="161" text-anchor="middle" stroke="none" fill="#1f1640">( )</text></g>
+<g><circle cx="190" cy="130" r="26" fill="#4cc9ff"/><text x="190" y="142" text-anchor="middle" stroke="none" fill="#1f1640">"</text></g>
+<g><rect x="200" y="176" width="86" height="40" rx="14" fill="#fff"/><text x="243" y="205" text-anchor="middle" stroke="none" fill="#1f1640" font-size="22">www.</text></g>
+</g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+<article class="q" id="q02-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">光标在哪里，字就出现在哪里吗？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">任务：把句子改成"我喜欢吃<b>大</b>苹果"。鼠标箭头已经指在"苹"上了……</p>
+<div style="position:relative"><div class="ed" id="ed1"></div>
+<svg class="ptr" id="ptr" viewBox="0 0 30 38" style="left:62%;top:44px"><path d="M3 2l22 20-10 1 6 12-5 2-6-12-7 7z" fill="#fff" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div class="keys"><button class="key" id="c1L" aria-label="光标左移">←</button><button class="key" id="c1R" aria-label="光标右移">→</button><button class="key hot wide" id="c1T">打一个"大"</button><button class="key wide" id="c1Re">重来</button></div>
+<div class="msg" id="m1" role="status">先想一想：直接打字，"大"会出现在箭头那里吗？</div>
+</div>
+<div class="kid"><p>文字框里那根<b>一闪一闪的竖线</b>叫<b>光标</b>，它是"写字的笔尖"。</p><p><b>鼠标箭头</b>只是"手指"，指一指不算数。要在想写的地方<b>点一下</b>，光标才会搬过去。也可以用键盘上的<b>方向键 ← →</b>挪动它。</p><p>小心：如果先<b>选中</b>了一段字再打字，新字会把选中的字换掉。</p><p class="big disp">记住：先放好光标，再打字。</p></div></div></article>
+
+<article class="q" id="q02-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">中英文和标点怎样切换？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row"><span class="ime" id="ime">输入法 <b id="imeB">中</b></span><button class="key hot wide" id="shift">Shift</button><span class="note">按 Shift 切换，再按下面的标点键</span></div>
+<div class="keys" id="pkeys"></div>
+<div class="pout" id="pout"><span class="note" style="animation:none">打出来的标点会出现在这里</span></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="pClr">清空</button></div>
+<div class="qz"><div>写作文：今天天气真好<b>＿</b>我们去春游吧<b>＿</b><small hidden>用中文模式：，和 。　中文句子配中文标点。</small></div><div>写代码：<code>print<b>＿</b>"hi"<b>＿</b></code><small hidden>用英文模式：( 和 )　代码里只认英文符号。</small></div></div>
+<div class="row" style="margin-top:10px"><button class="btn lem" id="qzBtn">考考你 · 看答案</button></div>
+</div>
+<div class="kid"><p>同一个键，在<b>中文模式</b>和<b>英文模式</b>下打出来的东西不一样。</p><p>大多数中文输入法，按一下 <b>Shift</b> 就能切换中/英。屏幕角落有个小图标（"中/英"或"拼/A"），告诉你现在是哪种。</p><p>仔细看：中文标点<b>胖胖的</b>，占一个汉字宽；英文标点<b>瘦瘦的</b>。</p><p class="big disp">记住：中文配中文标点，代码网址用英文。</p></div></div></article>
+
+<article class="q" id="q02-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">怎样改掉一处错字？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box" style="padding-bottom:70px">
+<p style="font-weight:800;margin-bottom:10px">这句话有一个错字，找到它、改掉它：</p>
+<div class="ed" id="ed3"></div>
+<div class="keys"><button class="key" id="c3L" aria-label="光标左移">←</button><button class="key" id="c3R" aria-label="光标右移">→</button><button class="key wide" id="c3B">⌫ 退格</button><button class="key wide" id="c3D">Delete</button><button class="key hot" id="c3T">园</button><button class="key wide" id="c3U">↶ 撤销</button></div>
+<div class="msg" id="m3" role="status">点一点字，看看光标会跳到哪里。</div>
+<span class="stamp disp" id="st3">改好了！</span></div>
+<div class="kid"><p>改错字三步：</p><ul class="steps"><li><i style="background:var(--lemon)">找</i>读一遍，找到写错的字</li><li><i style="background:var(--sky)">放</i>把光标放到错字<b>后面</b></li><li><i style="background:var(--pink)">删</i>按<b>退格键 ⌫</b>删掉它，再打上对的字</li></ul><p>退格键删光标<b>左边</b>的字；Delete 键删光标<b>右边</b>的字（Mac 上是 fn + delete）。删错了别慌，<b>撤销</b>（Ctrl+Z，Mac 是 ⌘+Z）能退回一步。</p><p class="big disp">记住：先放光标，再删再写。</p></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q02-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">为什么代码里的符号要成对？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="lv" id="lv"></div>
+<div class="term"><span class="ln" id="codeLn"></span><span class="out" id="codeOut"><span style="color:#a99fd0">黄色的 ? 处少了点什么。选一个符号补上，小码就会运行它。</span></span></div>
+<div class="keys" id="codeOpts"></div>
+</div>
+<div class="kid"><p>括号和引号像<b>一双鞋</b>：有左脚，就要有右脚。</p><p>电脑读代码是从左往右<b>一个一个数</b>的。看到 <b>(</b> 它就等着 <b>)</b>；看到一个引号，就等着另一个。<b>少一只</b>，它就不知道这句话到哪儿结束，只好报错。</p><p>还有：代码里要用<b>英文符号</b>，中文的（）和“”电脑不认识。</p><p class="big disp">记住：有开就有关，成双又成对。</p></div></div></article>
+
+<article class="q" id="q02-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">为什么网址只差一个字符就打不开？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="brw"><div class="tb"><i></i><i></i><i></i><div class="addr" id="addr"><code>点下面一个网址，按"前往"</code></div></div>
+<div class="pg" id="pg"><div><svg viewBox="0 0 120 90"><rect x="10" y="10" width="100" height="70" rx="10" fill="#f1ebff" stroke="#c9c2dd" stroke-width="3" stroke-dasharray="7 5"/><text x="60" y="54" text-anchor="middle" font-size="26" font-weight="900" fill="#b3aacb">?</text></svg><p>我们要去"恐龙乐园"网站。哪个能到？</p></div></div></div>
+<div class="urls" id="urls"></div>
+<p class="note" style="margin-top:8px">课堂示意：example.com 是专门留给举例用的网址。</p>
+</div>
+<div class="kid"><p>网址就像<b>家庭住址</b>。快递员不会猜"你大概是想去隔壁"，电脑也不会猜。</p><p><b>差一个字符，就是另一个地址</b>：可能根本没有这个地方，可能这一页不存在，还可能跑到一个<b>长得很像的假网站</b>！</p><p>所以输网址要<b>一个字一个字核对</b>，能点链接或复制粘贴就更好。</p><p class="big disp">记住：网址一个字符也不能错。</p></div></div></article>
+
+<article class="q" id="q02-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">怎样从打得准过渡到打得快？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="kbd" id="kbd"></div>
+<p style="font-weight:800;margin-top:12px">点一根手指，看看它负责哪些键：</p>
+<div class="fing" id="fing"></div>
+</div>
+<div class="kid"><p>先把手放在<b>基准键</b>上：左手 A S D F，右手 J K L ;。F 和 J 上有<b>小凸起</b>，不看也摸得到。</p><p>每根手指<b>只管自己那几个键</b>，打完回到基准键。</p><ul class="steps"><li><i style="background:var(--lemon)">一</i>看着键盘，慢慢打准</li><li><i style="background:var(--sky)">二</i>眼睛看屏幕，错得很少了</li><li><i style="background:var(--pink)">三</i>准了以后，再一点点加快</li></ul><p>每天练 10 分钟，比一次练两小时更管用。</p><p class="big disp">记住：先准后快，眼睛看屏幕。</p></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--lime)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../01/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../03-05/#lesson-3"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'光标'],[15,'中英切换'],[15,'改错字'],0,[10,'符号成对'],[15,'网址'],[15,'准到快']],'q02-');
+
+/* 小编辑器 */
+function Ed(el,text,cb){let a=[...text],cur=a.length,hist=[];
+const o={get v(){return a.join('')},get cur(){return cur},
+reset(t){a=[...t];cur=a.length;hist=[];draw()},
+save(){hist.push([a.slice(),cur])},
+undo(){const h=hist.pop();if(h){[a,cur]=h;draw()}},
+ins(c){o.save();a.splice(cur,0,...c);cur+=[...c].length;draw()},
+back(){if(cur>0){o.save();a.splice(cur-1,1);cur--;draw()}},
+del(){if(cur<a.length){o.save();a.splice(cur,1);draw()}},
+mv(d){cur=Math.max(0,Math.min(a.length,cur+d));draw()}};
+function draw(){el.innerHTML=a.map((c,k)=>(k===cur?'<i class="caret"></i>':'')+`<span class="ch" data-i="${k}">${c}</span>`).join('')+(cur===a.length?'<i class="caret"></i>':'');
+$$('.ch',el).forEach(s=>s.onclick=e=>{e.stopPropagation();const k=+s.dataset.i;cur=e.offsetX>s.offsetWidth/2?k+1:k;draw();cb&&cb('move')});cb&&cb('draw')}
+el.onclick=()=>{cur=a.length;draw();cb&&cb('move')};draw();return o}
+
+/* 02-1 光标 */
+const S1='我喜欢吃苹果',G1='我喜欢吃大苹果';let typed1=false,e1=null;
+e1=Ed($('#ed1'),S1,w=>{if(!e1)return;if(w==='move'&&!typed1)$('#m1').textContent=(e1.cur?`光标现在在第 ${e1.cur} 个字后面。`:'光标现在在最前面。')+'箭头还停在原地，没关系。'});
+$('#c1L').onclick=()=>e1.mv(-1);$('#c1R').onclick=()=>e1.mv(1);
+$('#c1T').onclick=()=>{e1.ins('大');typed1=true;const m=$('#m1');
+if(e1.v===G1){m.className='msg ok';m.textContent='成功！"大"出现在光标那里，不是箭头那里。字只跟着光标走。'}
+else{m.className='msg';m.textContent=`"大"跑到了光标那里：${e1.v}。箭头指着"苹"也没用哦！点"重来"，先把光标放到"苹"前面。`}};
+$('#c1Re').onclick=()=>{e1.reset(S1);typed1=false;$('#m1').className='msg';$('#m1').textContent='先在"苹"的前面点一下，放好光标。'};
+
+/* 02-2 中英文标点 */
+const PK=[[',','，',','],['.','。','.'],['?','？','?'],['!','！','!'],['(','（','('],['"','“','"']];
+let zh=true;
+function ime(){$('#ime').classList.toggle('en',!zh);$('#imeB').textContent=zh?'中':'英'}
+$('#shift').onclick=()=>{zh=!zh;ime()};
+$('#pkeys').innerHTML=PK.map((p,k)=>`<button class="key" data-p="${k}">${p[0]}</button>`).join('');
+$$('#pkeys .key').forEach(b=>b.onclick=()=>{const p=PK[+b.dataset.p],o=$('#pout');if($('.note',o))o.innerHTML='';o.insertAdjacentHTML('beforeend',`<span class="${zh?'z':'e'}" title="${zh?'中文标点':'英文标点'}">${zh?p[1]:p[2]}</span>`)});
+$('#pClr').onclick=()=>{$('#pout').innerHTML='<span class="note" style="animation:none">打出来的标点会出现在这里</span>'};
+$('#qzBtn').onclick=()=>{$$('.qz small').forEach(s=>s.hidden=false);$('#qzBtn').disabled=true};ime();
+
+/* 02-3 改错字 */
+const S3='我今天去公圆玩',G3='我今天去公园玩';let n3=0,e3=null;
+e3=Ed($('#ed3'),S3,w=>{if(!e3)return;chk3()});
+function chk3(){const m=$('#m3'),done=e3.v===G3;$('#st3').classList.toggle('on',done);
+if(done){m.className='msg ok';m.textContent=`改好了！一共按了 ${n3} 次键。"公园"的"园"有个"元"，是园子的园。`}
+else{m.className='msg';m.textContent=n3===0?'点一点字，看看光标会跳到哪里。':`现在是：${e3.v}　（光标在第 ${e3.cur} 个字后面）`}}
+const k3=f=>()=>{n3++;f();chk3()};
+$('#c3L').onclick=k3(()=>e3.mv(-1));$('#c3R').onclick=k3(()=>e3.mv(1));$('#c3B').onclick=k3(()=>e3.back());$('#c3D').onclick=k3(()=>e3.del());$('#c3T').onclick=k3(()=>e3.ins('园'));$('#c3U').onclick=k3(()=>e3.undo());
+
+/* 02-4 符号成对 */
+const LV=[{pre:'print("我会编程"',post:'',ok:'我会编程',o:[[')',1],[']',0,"closing parenthesis ']' does not match opening parenthesis '('",'括号不配对：( 要配 )，不能配 ]。'],['"',0,'unterminated string literal','引号多开了一个，没有关上。']]},
+{pre:'colors = ["红", "黄", "蓝"',post:'\nprint(colors)',ok:"['红', '黄', '蓝']",o:[[']',1],[')',0,"closing parenthesis ')' does not match opening parenthesis '['",'方括号 [ 要配 ]。'],['}',0,"closing parenthesis '}' does not match opening parenthesis '['",'花括号 } 和方括号 [ 不是一对。']]},
+{pre:'print("生日快乐',post:')',ok:'生日快乐',o:[['"',1],[')',0,'unterminated string literal','引号只开不关，电脑以为后面全是要打印的字。'],['(',0,'unterminated string literal','还是少了关上的引号。']]},
+{pre:'print（"你好"）',post:'',fix:1,ok:'你好',o:[['换成英文的 ( )',1],['再加一个 （',0,"invalid character '（' (U+FF08)",'电脑不认识中文括号，再加也没用。'],['不用改',0,"invalid character '（' (U+FF08)",'看着像，其实是中文括号，电脑不认。']]}];
+let li=0;const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function lvl(){const L=LV[li];$('#lv').innerHTML=LV.map((x,k)=>`<button class="btn" aria-pressed="${k===li}" data-l="${k}">第 ${k+1} 关</button>`).join('');
+$('#codeLn').innerHTML=L.fix?`<span class="put r">${esc(L.pre)}</span>`:esc(L.pre)+'<u class="slot">?</u>'+esc(L.post);
+$('#codeOut').innerHTML=`<span style="color:#a99fd0">${L.fix?'这行代码看着没问题，可是一运行就报错。该怎么改？':'黄色的 ? 处少了点什么。选一个符号补上，小码就会运行它。'}</span>`;
+$('#codeOpts').innerHTML=L.o.map((x,k)=>`<button class="key wide" data-o="${k}" style="font-family:ui-monospace,Menlo,monospace">${esc(x[0])}</button>`).join('');
+$$('#lv .btn').forEach(b=>b.onclick=()=>{li=+b.dataset.l;lvl()});
+$$('#codeOpts .key').forEach(b=>b.onclick=()=>{const x=L.o[+b.dataset.o],good=x[1];
+if(L.fix)$('#codeLn').innerHTML=good?'print<span class="put g">(</span>"你好"<span class="put g">)</span>':`<span class="put r">${esc(L.pre)}</span>`;
+else $('#codeLn').innerHTML=esc(L.pre)+`<span class="put ${good?'g':'r'}">${esc(x[0])}</span>`+esc(L.post);
+$('#codeOut').innerHTML=good?`<span class="ok">✓ 运行成功</span><br>${esc(L.ok)}<br><span style="color:#a99fd0">${li<LV.length-1?'点上面的下一关继续！':'四关全过，你是符号配对小能手！'}</span>`:`<span class="err">✗ SyntaxError: ${esc(x[2])}</span><br><span style="color:#ffd21f">小码翻译：${x[3]}</span>`})}
+lvl();
+
+/* 02-5 网址 */
+const GOOD='https://www.example.com/dino';
+const UR=[[GOOD,'ok'],['https://www.exarnple.com/dino','fake'],['https://www.example.con/dino','none'],['https://www.example .com/dino','space'],['https://www.example.com/dimo','404']];
+const PG={ok:['#9be22d','恐龙乐园欢迎你！','一个字符都没错，顺利到达。','<path d="M20 78q8-40 40-34q18-24 34-6q-10 3-16 10q18 6 26 30z" fill="#9be22d" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/><circle cx="82" cy="42" r="3.5" fill="#1f1640"/>'],
+fake:['#ff8fa3','小心！这是另一个网站','"r" 和 "n" 挤在一起，看着像 "m"。这是骗子常用的招数：长得像，其实是别人家。','<path d="M60 10l48 72H12z" fill="#ffd21f" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/><path d="M60 36v22" stroke="#1f1640" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="70" r="4" fill="#1f1640"/>'],
+none:['#ece8ff','找不到这个网站','网址最后应该是 ".com"，没有 ".con" 这种结尾。浏览器根本找不到这个地址。','<circle cx="60" cy="45" r="32" fill="#fff" stroke="#1f1640" stroke-width="4"/><path d="M48 36l8 8M56 36l-8 8M66 36l8 8M74 36l-8 8M46 62q14-10 28 0" stroke="#1f1640" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+space:['#ffe98a','变成了"搜索"','网址里不能有空格。浏览器以为你在搜索一句话，就打开了搜索结果，没有去恐龙乐园。','<circle cx="52" cy="40" r="24" fill="#fff" stroke="#1f1640" stroke-width="5"/><path d="M70 58l24 24" stroke="#1f1640" stroke-width="9" stroke-linecap="round"/>'],
+'404':['#d6f3ff','404 · 这一页不存在','网站找到了！可是 "dino" 打成了 "dimo"，网站里没有这一页。','<text x="60" y="58" text-anchor="middle" font-size="40" font-weight="900" fill="#1f1640" font-family="Fredoka,sans-serif">404</text>']};
+const diff=u=>{let h='';for(let i=0;i<u.length;i++)h+=u[i]!==GOOD[i]?`<mark>${u[i]}</mark>`:u[i];return h};
+const mk=u=>{if(u==='https://www.example .com/dino')return 'https://www.example<mark>&nbsp;</mark>.com/dino';if(u.includes('exarnple'))return 'https://www.exa<mark>rn</mark>ple.com/dino';return diff(u)};
+$('#urls').innerHTML=rnd(UR).map(u=>`<button class="btn" aria-pressed="false" data-u="${u[0]}" data-r="${u[1]}">前往 › ${u[0]}</button>`).join('');
+$$('#urls .btn').forEach(b=>b.onclick=()=>{$$('#urls .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));const p=PG[b.dataset.r];
+$('#addr').innerHTML='<code>'+mk(b.dataset.u)+'</code>';
+$('#pg').style.background=p[0];$('#pg').innerHTML=`<div style="animation:popIn .35s ease-out"><svg viewBox="0 0 120 90">${p[3]}</svg><h3 class="disp">${p[1]}</h3><p>${p[2]}</p></div>`});
+
+/* 02-6 指法 */
+const FG=[['左小指','var(--pink)'],['左无名指','var(--orange)'],['左中指','var(--lemon)'],['左食指','var(--lime)'],['右食指','var(--sky)'],['右中指','var(--violet)'],['右无名指','var(--aqua)'],['右小指','#ff8fa3'],['大拇指','#c9c2dd']];
+const COL=[0,1,2,3,3,4,4,5,6,7];
+const ROWS=['QWERTYUIOP','ASDFGHJKL;','ZXCVBNM,./'];
+$('#kbd').innerHTML=ROWS.map(r=>`<div class="kr">${[...r].map((c,i)=>`<span class="k${c==='F'||c==='J'?' bump':''}" data-f="${COL[i]}" style="--f:${FG[COL[i]][1]}">${c}</span>`).join('')}</div>`).join('')+`<div class="kr"><span class="k sp" data-f="8" style="--f:${FG[8][1]}">空格</span></div>`;
+$('#fing').innerHTML=FG.map((f,k)=>`<button class="btn" data-g="${k}" aria-pressed="false" style="--f:${f[1]}">${f[0]}</button>`).join('')+'<button class="btn lem" id="fAll">全部显示</button>';
+function fpaint(){const on=$$('#fing [data-g]').filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.g);$$('#kbd .k').forEach(k=>k.classList.toggle('on',on.includes(k.dataset.f)))}
+$$('#fing [data-g]').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');fpaint()});
+$('#fAll').onclick=()=>{const all=$$('#fing [data-g]').every(b=>b.getAttribute('aria-pressed')==='true');$$('#fing [data-g]').forEach(b=>b.setAttribute('aria-pressed',!all));$('#fAll').textContent=all?'全部显示':'全部收起';fpaint()};
+
+/* 游戏 · 手指小火车（真实打字练习） */
+const TR=[['基准键','fjfj dkdk slsl a;a;'],['基准键单词','a sad lad asks dad'],['短句','the sun is hot'],['代码','print("hi")'],['网址','www.example.com']];
+const best=TR.map(()=>0);let gi=0,T0=0,typed=0,errs=0,prev='',comp=false,doneG=false;
+const G=$('#game');
+function gdraw(){const T=TR[gi][1];doneG=false;T0=0;typed=0;errs=0;prev='';
+G.innerHTML=`<div class="gh"><div><h2 class="disp">游戏 · 手指小火车</h2><p>五个站，一站一行字。照着打，先求准，再求快！</p></div><div class="score mis">${TR.map((t,k)=>`<button class="btn" aria-pressed="${k===gi}" data-s="${k}">${k+1} ${t[0]}${best[k]?' '+'★'.repeat(best[k]):''}</button>`).join('')}</div></div>
+<div class="gb"><div class="card"><p class="sub">第 ${gi+1} 站 · ${TR[gi][0]}：照着打下面这行（切到英文模式）</p><p class="tgt" id="tgt"></p></div>
+<input class="tin" id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="在这里打字" placeholder="点这里，开始打字">
+<div class="stats"><div>用时<b id="gT">0.0 秒</b></div><div>准确率<b id="gA">—</b></div><div>速度<b id="gS">—</b></div></div>
+<div class="fb" id="gF" role="status"></div><div class="row"><button class="btn" id="gRe">重打这一站</button><button class="btn hot" id="gNx" hidden>下一站</button></div></div>`;
+$$('[data-s]',G).forEach(b=>b.onclick=()=>{gi=+b.dataset.s;gdraw()});
+const inp=$('#tin');inp.addEventListener('compositionstart',()=>comp=true);inp.addEventListener('compositionend',()=>{comp=false;gin()});inp.addEventListener('input',()=>{if(!comp)gin()});
+$('#gRe').onclick=gdraw;$('#gNx').onclick=()=>{gi=(gi+1)%TR.length;gdraw();$('#tin').focus()};paint('')}
+function paint(v){const T=TR[gi][1];$('#tgt').innerHTML=[...T].map((c,i)=>`<span class="${i<v.length?(v[i]===c?'y':'n'):i===v.length?'c':''}">${c===' '?'&nbsp;':esc(c)}</span>`).join('')}
+let tick;function gin(){if(doneG)return;const T=TR[gi][1],v=$('#tin').value;if(!T0){T0=performance.now();clearInterval(tick);tick=setInterval(()=>{if(!doneG&&T0)$('#gT').textContent=((performance.now()-T0)/1000).toFixed(1)+' 秒'},100)}
+for(let i=prev.length;i<v.length;i++){typed++;if(v[i]!==T[i])errs++}prev=v;paint(v);
+const acc=typed?Math.max(0,Math.round((typed-errs)/typed*100)):100;$('#gA').textContent=acc+'%';
+const f=$('#gF');if(/[　-〿＀-￯一-鿿]/.test(v)){f.className='fb on fn';f.textContent='好像打出了中文或中文标点！按一下 Shift 切回英文模式，再删掉重打。'}else if(f.classList.contains('fn')&&!doneG){f.className='fb'}
+if(v===T){doneG=true;clearInterval(tick);const s=(performance.now()-T0)/1000,spd=Math.round(T.length/(s/60)),st=acc>=95?3:acc>=85?2:1;best[gi]=Math.max(best[gi],st);
+$('#gT').textContent=s.toFixed(1)+' 秒';$('#gS').textContent=spd+' 字符/分';$('#tin').disabled=true;
+f.className='fb on fy';f.textContent=`${'★'.repeat(st)}${'☆'.repeat(3-st)}　到站啦！准确率 ${acc}%，${st===3?'又准又稳，可以试着再快一点！':st===2?'不错！下次少按错几个，就能拿三颗星。':'先别急着快，慢慢打准，星星就来了。'}`;
+$('#gNx').hidden=false;$('#gNx').textContent=gi===TR.length-1?'回到第 1 站':'下一站';$$('[data-s]',G)[gi].textContent=`${gi+1} ${TR[gi][0]} ${'★'.repeat(best[gi])}`;$('#gNx').focus()}}
+gdraw();
+}
+</script>
+</body></html>

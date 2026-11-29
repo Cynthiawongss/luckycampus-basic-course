@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 18 课 · Java 后端 / 从 web 端走向软件 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 18 课：舞台和后台。网页 = 舞台前面，Java 后端 = 幕后工作室；后半节把作品装进行李箱变成软件 */
+.scene{background:#fff;border-radius:22px;padding:6px;box-shadow:5px 5px 0 var(--orange);overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.cur-l,.cur-r{transition:transform 1s ease-in-out}
+.open .cur-l{transform:translateX(-215px)}
+.open .cur-r{transform:translateX(215px)}
+.route.r6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.st .dot b{font-size:24px;font-family:"ZCOOL KuaiLe",sans-serif;font-weight:400;color:var(--dk)}
+.ct{border-radius:24px;background:#fff;border:3px solid var(--dk);overflow:hidden;box-shadow:6px 6px 0 var(--violet)}
+.ct .hd{background:var(--violet);color:var(--dk);padding:8px 14px;font-weight:900;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ct .hd code{background:#fff;border-radius:999px;padding:1px 10px;font:800 14px ui-monospace,Menlo,monospace}
+.ct .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ct .two>div{padding:10px 14px}
+.ct .two>div+div{border-left:3px dashed #d8d0f5}
+.ct h3{font-size:18px;margin-bottom:4px}
+.ct ul{margin:0;padding-left:1.1em;font-size:15px}
+.ct code,.mono{font:14px ui-monospace,Menlo,monospace}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.pick label,.fm label{display:grid;gap:2px;font-weight:900;font-size:14px}
+.pick select,.fm input,.fm select,.nb input{font:inherit;font-size:16px;border:3px solid #d8d0f5;border-radius:14px;padding:6px 10px;min-height:44px;background:#fff;color:var(--ink)}
+.pick select:focus,.fm input:focus,.nb input:focus{border-color:var(--blue);outline:none}
+.term pre{margin:0;white-space:pre-wrap;font:inherit}
+.java{display:none;margin-top:10px}
+.java.on{display:block;animation:popIn .35s ease-out}
+.fm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.rules{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.rules li{background:#fff;border-radius:14px;padding:7px 12px;font-weight:800;font-size:16px;display:flex;gap:8px;align-items:center}
+.rules li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;background:#ece8ff;color:var(--soft)}
+.rules li.y i{background:var(--lime);color:var(--dk)}
+.rules li.n{background:#ffe1ec}.rules li.n i{background:var(--red);color:#fff}
+.reply{margin-top:10px;border-radius:20px;padding:12px 16px;background:#fff;font-weight:800;min-height:56px;box-shadow:4px 4px 0 var(--orange)}
+.lan{border-radius:24px;padding:14px;background:#fff}
+.lan h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.lan h3 svg{width:46px;height:46px;flex:none}
+.lan ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:s}
+.lan li{counter-increment:s;border-radius:14px;padding:6px 10px 6px 40px;position:relative;background:var(--well);font-weight:700;font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.lan li:before{content:counter(s);position:absolute;left:8px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--l);display:grid;place-items:center;font-weight:900;font-size:13px;color:var(--dk)}
+.lan li.on{opacity:1;transform:none}
+.lan .tm{margin-top:8px;font-weight:900;min-height:26px}
+.bag{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start}
+.bag svg{width:100%;height:auto}
+.hl .sn{display:block;width:100%}
+.shown .sn.yes small{color:#1f8a3a}.shown .sn.no small{color:#d4006f}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.app{font:inherit;font-weight:900;font-size:15px;border:0;border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;padding:10px 6px;display:grid;justify-items:center;gap:4px;box-shadow:0 5px 0 #e2dcf7;min-height:110px}
+.app svg{width:52px;height:52px}
+.app:hover{transform:translateY(-3px)}
+.sw{display:flex;align-items:center;gap:12px;font-weight:900}
+.sw button{width:84px;height:44px;border-radius:999px;border:3px solid var(--dk);background:var(--lime);position:relative;cursor:pointer}
+.sw button:after{content:"";position:absolute;top:4px;left:44px;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--dk);transition:left .25s}
+.sw button[aria-pressed=false]{background:#d8d0f5}
+.sw button[aria-pressed=false]:after{left:4px}
+.nb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nb input{flex:1 1 12em}
+.q2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.q2>div{border-radius:18px;padding:10px 12px;background:#fff;min-height:86px}
+.q2 h3{font-size:15px;color:var(--soft)}
+.q2 ul{margin:4px 0 0;padding-left:1.1em;font-size:15px;font-weight:700}
+@media(max-width:720px){.pick,.fm,.apps{grid-template-columns:minmax(0,1fr)}.ct .two,.q2{grid-template-columns:minmax(0,1fr)}.ct .two>div+div{border-left:0;border-top:3px dashed #d8d0f5}.bag{grid-template-columns:minmax(0,1fr)}.bag svg{max-width:160px;margin:0 auto}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../17/"><b>‹</b>第 17 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../19/"><b>›</b>第 19 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-18" style="--c:var(--orange)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 18 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">幕后的 Java 后端，和会“搬家”的软件</h1>
+<p class="lead">网页是舞台，你看到的按钮和图片都在台前；真正算账、检查、存东西的，是幕后的后端程序，很多就是用 Java 写的。后半节，我们把作品装进行李箱，看看它怎样变成装在电脑里、断网也能打开的软件。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="舞台上小聊在表演，幕后小码在一台写着 Java 的机器旁工作，旁边是一个装满东西的行李箱">
+<rect width="500" height="400" fill="#ff7a1a"/>
+<rect x="0" y="0" width="500" height="44" fill="#a46bff" stroke="#1f1640" stroke-width="4"/>
+<path d="M0 44 q31 26 62 0 q31 26 62 0 q31 26 62 0 q31 26 62 0 q31 26 62 0 q31 26 62 0 q31 26 62 0 q31 26 62 0" fill="#a46bff" stroke="#1f1640" stroke-width="4"/>
+<rect x="20" y="70" width="250" height="250" rx="16" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<text x="145" y="104" text-anchor="middle" font-size="22" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">台前：网页</text>
+<rect x="48" y="120" width="194" height="52" rx="14" fill="#fff" stroke="#1f1640" stroke-width="4"/>
+<rect x="138" y="134" width="90" height="26" rx="13" fill="#ff3ea5" stroke="#1f1640" stroke-width="3"/>
+<text x="183" y="153" text-anchor="middle" font-size="15" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">下单</text>
+<use href="#bChat" x="70" y="178" width="110" height="130"/>
+<rect x="270" y="70" width="14" height="250" fill="#ff3ea5" stroke="#1f1640" stroke-width="4"/>
+<rect x="284" y="70" width="200" height="250" rx="16" fill="#1f1640" stroke="#1f1640" stroke-width="4"/>
+<text x="384" y="104" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="PingFang SC,sans-serif">幕后：后端</text>
+<g stroke="#1f1640" stroke-width="4"><circle cx="440" cy="160" r="30" fill="#9be22d"/><circle cx="440" cy="160" r="10" fill="#1f1640"/></g>
+<g fill="#9be22d" stroke="#1f1640" stroke-width="3"><rect x="434" y="120" width="12" height="14" rx="3"/><rect x="434" y="186" width="12" height="14" rx="3"/><rect x="400" y="154" width="14" height="12" rx="3"/><rect x="466" y="154" width="14" height="12" rx="3"/></g>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round"><path d="M300 130 h70 l-8 56 h-54 z" fill="#fff"/><path d="M370 142 q22 4 0 30" fill="none"/></g>
+<path d="M322 124 q-6 -12 2 -20 M342 124 q-6 -12 2 -20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="335" y="166" text-anchor="middle" font-size="18" font-weight="900" fill="#1f1640" font-family="Fredoka,sans-serif">Java</text>
+<use href="#bCode" x="320" y="196" width="100" height="118"/>
+<rect x="0" y="320" width="500" height="80" fill="#38bdff" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round"><rect x="190" y="300" width="130" height="86" rx="16" fill="#ff3ea5"/><path d="M230 300 v-16 h50 v16" fill="none"/><path d="M190 340 h130" fill="none"/></g>
+<rect x="232" y="328" width="46" height="22" rx="6" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/>
+<text x="255" y="344" text-anchor="middle" font-size="13" font-weight="900" fill="#1f1640" font-family="Fredoka,sans-serif">APP</text>
+<g fill="#ffd21f" stroke="#1f1640" stroke-width="3"><circle cx="40" cy="350" r="9"/><path d="M450 352 l10 -18 l10 18z"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q18-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">Java 后端在幕后负责什么？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="scene" id="stage"><svg viewBox="0 0 430 200" role="img" aria-label="一个舞台，红色幕布后面藏着后端的工作">
+<rect width="430" height="200" fill="#1f1640"/>
+<g font-family="PingFang SC,sans-serif" font-weight="900" font-size="15" text-anchor="middle">
+<g stroke="#1f1640" stroke-width="3"><rect x="18" y="30" width="120" height="56" rx="14" fill="#9be22d"/><rect x="155" y="30" width="120" height="56" rx="14" fill="#ffd21f"/><rect x="292" y="30" width="120" height="56" rx="14" fill="#38bdff"/>
+<rect x="18" y="104" width="120" height="56" rx="14" fill="#ff7a1a"/><rect x="155" y="104" width="120" height="56" rx="14" fill="#a46bff"/><rect x="292" y="104" width="120" height="56" rx="14" fill="#ff3ea5"/></g>
+<text x="78" y="64" fill="#1f1640">认出你是谁</text><text x="215" y="64" fill="#1f1640">检查规则</text><text x="352" y="64" fill="#1f1640">算钱算分</text>
+<text x="78" y="138" fill="#1f1640">存取数据库</text><text x="215" y="138" fill="#1f1640">保管秘密</text><text x="352" y="138" fill="#1f1640">联系别的服务</text>
+<text x="215" y="188" fill="#fff" font-size="13">幕后工作室：Java 后端</text></g>
+<g class="cur-l"><rect x="0" y="0" width="215" height="200" fill="#ff3ea5" stroke="#1f1640" stroke-width="4"/><path d="M40 0 v200 M90 0 v200 M140 0 v200 M190 0 v200" stroke="#d4006f" stroke-width="5"/></g>
+<g class="cur-r"><rect x="215" y="0" width="215" height="200" fill="#ff3ea5" stroke="#1f1640" stroke-width="4"/><path d="M240 0 v200 M290 0 v200 M340 0 v200 M390 0 v200" stroke="#d4006f" stroke-width="5"/></g>
+</svg></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="curtain">拉开幕布</button><button class="btn lem" id="ordNext">跟着一张订单走</button></div>
+<div class="route r6" id="ordRoute" style="margin-top:14px"></div>
+<p class="say" id="ordSay">先拉开幕布，再跟着订单走一遍：在网页上用 10 元优惠券买一本 30 元的书。</p>
+</div>
+<div class="kid"><p>网页上你能看到、能点的部分叫<b>前端</b>，像舞台上的演出。</p><p>你点“下单”以后，真正干活的是幕后的<b>后端</b>：认出你是谁、检查规则、算钱、把订单存进数据库，再把结果告诉网页。</p><p><b>Java</b> 是一种很常用的编程语言，很多银行、购物网站、学校系统的后端都是用它写的，因为它<b>稳定</b>、能扛住很多人一起用。</p><p class="big disp">记住：台前好看，幕后靠谱。</p></div></div></article>
+
+<article class="q" id="q18-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">接口怎样约定“问什么、答什么”？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="ct"><div class="hd">借书接口 <code>POST /api/borrow</code></div><div class="two">
+<div><h3 class="disp">问什么（请求要带）</h3><ul><li><code>studentId</code>：学号，要写<b>数字</b></li><li><code>bookId</code>：书的编号，要写<b>数字</b></li></ul></div>
+<div><h3 class="disp">答什么（回复会给）</h3><ul><li>成功：<code>ok: true</code> 和还书日期</li><li>失败：<code>ok: false</code> 和一句原因</li></ul></div></div></div>
+<div class="pick">
+<label>地址<select id="apiUrl"><option value="/api/borrow">/api/borrow</option><option value="/api/borow">/api/borow</option></select></label>
+<label>studentId<select id="apiStu"><option value="7">7</option><option value="&quot;小明&quot;">"小明"（写成名字）</option><option value="">不写</option></select></label>
+<label>bookId<select id="apiBook"><option value="3">3</option><option value="99">99</option><option value="">不写</option></select></label></div>
+<div class="row"><button class="btn hot" id="apiSend">发送假请求</button><button class="btn" id="javaBtn">看看 Java 里怎么写</button></div>
+<div class="term" id="apiTerm" style="margin-top:12px"><p class="wait"><span class="dim">$</span> 选好上面三项，发一个请求试试…<span class="cur"></span></p></div>
+<div class="term java" id="javaCode"><pre><span class="dim">// 一个最简单的 Java 借书接口（Spring 写法，简化版）</span>
+@PostMapping("/api/borrow")
+public Reply borrow(@RequestBody Ask ask) {
+    <span class="dim">// 问什么：ask.studentId 和 ask.bookId</span>
+    if (ask.bookId == null) return Reply.fail("请告诉我要借哪本书");
+    <span class="dim">// ……查数据库、登记借书……</span>
+    return Reply.ok("12月13日前还");  <span class="dim">// 答什么</span>
+}</pre></div>
+</div>
+<div class="kid"><p>前端和后端经常是不同的人写的，所以要先<b>签一份约定</b>，叫<b>接口</b>（API）。</p><p>约定里写清楚：去哪个<b>地址</b>问，问的时候要带哪些<b>东西</b>、写成什么样子（数字还是文字），后端会<b>回答</b>什么。</p><p>双方都按约定来，就能对上暗号。不按约定，后端只能回一句“你问错了”。</p><p class="big disp">记住：接口就是前后端的暗号本。</p></div></div></article>
+
+<article class="q" id="q18-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">后端怎样处理不合规则的输入？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p class="prompt">运动会报名表：名字不能空，年龄是 6 到 18 的整数，年级是 1 到 9。</p>
+<div class="row" id="preset"><button class="btn" data-f="0">年龄 = -3</button><button class="btn" data-f="1">名字空着</button><button class="btn" data-f="2">年龄写“十岁”</button><button class="btn" data-f="3">绕过网页：年龄 999</button><button class="btn" data-f="4">全部填对</button></div>
+<div class="fm"><label>名字<input id="vName" value="小明"></label><label>年龄<input id="vAge" value="-3"></label><label>年级<input id="vGrade" value="4"></label></div>
+<div class="row"><button class="btn hot" id="vSend">交给后端检查</button><span class="note" id="vNote"></span></div>
+<ul class="rules" id="vRules"><li><i>?</i>名字不能是空的</li><li><i>?</i>年龄必须是整数</li><li><i>?</i>年龄在 6 到 18 之间</li><li><i>?</i>年级在 1 到 9 之间</li></ul>
+<div class="reply" id="vReply">后端还没收到报名表。</div>
+</div>
+<div class="kid"><p>用户什么都可能填：手滑写成 -3，写汉字“十岁”，或者干脆空着。后端就像<b>门卫</b>，每一份数据进门前都要<b>按规则检查</b>。</p><p>不合规则就<b>拒绝</b>，不存进数据库，同时回一句<b>友好的提示</b>：说清哪里错、该怎么改，而不是只丢一句“错误”。</p><p>网页上也可以先检查一遍，但有人能<b>绕过网页</b>直接发请求，所以后端一定要再查一次。</p><p class="big disp">记住：后端不轻信，查完才放行。</p></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时：从 web 端走向软件</p></article>
+
+<article class="q" id="q18-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">网页和安装的软件怎样启动？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="vs">
+<div class="lan" style="--l:var(--sky)"><h3 class="disp"><svg viewBox="0 0 46 46"><rect x="3" y="6" width="40" height="34" rx="6" fill="#38bdff" stroke="#1f1640" stroke-width="3"/><path d="M3 16 h40" stroke="#1f1640" stroke-width="3"/><circle cx="9" cy="11" r="2" fill="#1f1640"/></svg>网页版</h3>
+<ol id="webSteps"><li>打开浏览器</li><li>输入网址或点书签</li><li>向服务器要网页文件</li><li>下载 HTML、CSS、JS 和图片</li><li>浏览器把它们画成页面</li></ol><p class="tm" id="webTm"></p></div>
+<div class="lan" style="--l:var(--lime)"><h3 class="disp"><svg viewBox="0 0 46 46"><rect x="5" y="5" width="36" height="36" rx="10" fill="#9be22d" stroke="#1f1640" stroke-width="3"/><path d="M16 15 l14 8 l-14 8 z" fill="#1f1640"/></svg>安装版</h3>
+<ol id="appSteps"><li>双击桌面上的图标</li><li>系统在硬盘里找到程序</li><li>把程序读进内存</li><li>打开它自己的窗口</li></ol><p class="tm" id="appTm"></p></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="launch">同时启动！</button><span class="note">看看两边各走了哪几步。</span></div>
+<p class="say" id="launchSay" style="margin-top:12px">按下按钮，比一比它们是怎么打开的。</p>
+</div>
+<div class="kid"><p><b>网页</b>住在服务器上。每次打开，浏览器都要先去网上把文件取回来（常用的会缓存一点），所以一定要有浏览器和网络。</p><p><b>安装的软件</b>在安装时就把文件搬到了你的电脑里，以后双击图标，系统直接从<b>硬盘</b>读出来运行，不用每次去网上拿。</p><p>所以：网页“随开随用、不用安装”，软件“装一次、打开快、能用电脑更多本领”。</p><p class="big disp">记住：网页每次去取，软件早已到家。</p></div></div></article>
+
+<article class="q" id="q18-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">打包时要把哪些东西带走？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="bag"><svg viewBox="0 0 150 170" role="img" aria-label="行李箱"><g stroke="#1f1640" stroke-width="4" stroke-linejoin="round"><path d="M50 30 v-16 h50 v16" fill="none"/><rect x="10" y="30" width="130" height="126" rx="18" fill="#ff7a1a"/><rect id="fill" x="18" y="148" width="114" height="0" rx="10" fill="#ffd21f" stroke="none"/><path d="M10 74 h130" fill="none"/><circle cx="38" cy="162" r="6" fill="#1f1640"/><circle cx="112" cy="162" r="6" fill="#1f1640"/></g>
+<text id="bagN" x="75" y="122" text-anchor="middle" font-size="26" font-weight="900" fill="#1f1640" font-family="Fredoka,sans-serif">0</text><text x="75" y="58" text-anchor="middle" font-size="14" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">我的 App</text></svg>
+<div class="hl" id="bagList"></div></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="bagCheck">检查行李</button><button class="btn" id="bagReset">重新装</button></div>
+<p class="res" id="bagRes"></p>
+</div>
+<div class="kid"><p>把作品变成别人电脑上能用的软件，叫<b>打包</b>。就像出门旅行收拾行李箱：</p><p>要带的是软件<b>运行时真正用得到</b>的：编译好的程序、图片图标、声音字体、默认设置、用到的工具包，Java 软件还要带上<b>运行环境</b>（或者让对方先装好）。</p><p>不用带的：开发工具、草稿和超大的调试记录。<b>绝对不能带</b>的：密码和私人钥匙，因为软件会被很多人拿到。</p><p class="big disp">记住：带够能跑的，不带秘密的。</p></div></div></article>
+
+<article class="q" id="q18-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">为什么有的软件断网还能用？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="sw"><button id="net" aria-pressed="true" aria-label="网络开关"></button><span id="netTx">现在：联网中</span></div>
+<div class="apps">
+<button class="app" data-a="0"><svg viewBox="0 0 52 52"><rect x="4" y="4" width="44" height="44" rx="12" fill="#ff3ea5" stroke="#1f1640" stroke-width="3"/><path d="M14 36 l8 -14 l7 9 l5 -6 l6 11 z" fill="#fff" stroke="#1f1640" stroke-width="2.5" stroke-linejoin="round"/></svg>画图板</button>
+<button class="app" data-a="1"><svg viewBox="0 0 52 52"><rect x="4" y="4" width="44" height="44" rx="12" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><rect x="13" y="14" width="26" height="24" rx="4" fill="#fff" stroke="#1f1640" stroke-width="2.5"/><path d="M18 22 h16 M18 29 h10" stroke="#1f1640" stroke-width="2.5"/></svg>单词卡</button>
+<button class="app" data-a="2"><svg viewBox="0 0 52 52"><rect x="4" y="4" width="44" height="44" rx="12" fill="#38bdff" stroke="#1f1640" stroke-width="3"/><path d="M21 16 l14 10 l-14 10 z" fill="#fff" stroke="#1f1640" stroke-width="2.5" stroke-linejoin="round"/></svg>直播视频</button></div>
+<p class="say" id="appSay" style="margin-top:12px">先决定开不开网，再点一个 App 试试能不能用。</p>
+<div class="nb"><input id="noteIn" value="明天带跳绳" aria-label="笔记内容"><button class="btn lem" id="noteSave">在笔记 App 里保存</button></div>
+<div class="q2"><div><h3>只存在本机，等着同步</h3><ul id="qLocal"></ul></div><div><h3>已经同步到云端服务器</h3><ul id="qCloud"></ul></div></div>
+</div>
+<div class="kid"><p>软件能不能断网用，要看它要的东西<b>放在哪里</b>：</p><p>程序和资料都在你电脑里（<b>本地</b>），比如画图板，断网照样用。</p><p>有些软件会提前把常用内容存一份，叫<b>缓存</b>；断网时先用这份，改动先记在本机，等联网再<b>同步</b>到服务器。</p><p>直播、聊天、多人游戏，内容每秒都从服务器来，断网就不行了。</p><p class="big disp">记住：东西在本地，断网也不怕。</p></div></div></article>
+
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--orange)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../17/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../19/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'后端干什么'],[15,'接口约定'],[15,'检查输入'],0,[10,'怎样启动'],[15,'打包行李'],[15,'断网能用']],'q18-');
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 18-1 幕布 + 订单路线 */
+$('#curtain').onclick=()=>{const o=$('#stage').classList.toggle('open');$('#curtain').textContent=o?'拉上幕布':'拉开幕布'};
+const ORD=[['前端','发请求','你点了“下单”。网页把“我要买书 2048 号，用优惠券 A10”寄给后端。'],['后端','认出你','后端先看登录小票：你是小明，已经登录了，可以继续。'],['后端','检查规则','优惠券过期了吗？没有。书还有库存吗？还有 3 本。规则都通过！'],['后端','算钱','30 元 − 10 元 = 20 元。价钱必须后端自己算，不能相信网页传来的数字。'],['数据库','存下来','后端写进一条订单记录，再把这本书的库存从 3 改成 2。'],['前端','收到回答','后端回信：“下单成功，订单号 7731，付 20 元。”网页把这句话显示给你。']];
+let os=-1;
+function drawOrd(){$('#ordRoute').innerHTML=ORD.map((s,i)=>`<div class="st ${i===os?'on':i<os?'done':''}"><div class="dot">${i<=os?`<svg><use href="#${s[0]==='前端'?'bChat':s[0]==='后端'?'bCode':'bAgent'}"/></svg>`:'<b>?</b>'}</div>${i<=os?`${i+1}. ${s[1]}`:`${i+1}. ？`}</div>`).join('')}
+$('#ordNext').onclick=()=>{os=os>=ORD.length-1?0:os+1;drawOrd();$('#ordSay').textContent=`${ORD[os][0]}：${ORD[os][2]}`;$('#ordNext').textContent=os===ORD.length-1?'从头再走':'下一步'};
+drawOrd();
+
+/* 18-2 假请求 */
+$('#apiSend').onclick=async()=>{const u=$('#apiUrl').value,s=$('#apiStu').value,b=$('#apiBook').value;
+const body=[s!==''?`  "studentId": ${s}`:null,b!==''?`  "bookId": ${b}`:null].filter(Boolean).join(',\n');
+let code,res;
+if(u!=='/api/borrow'){code='404';res='{ "ok": false, "msg": "没有这个接口，地址拼错了吗？" }'}
+else if(s===''){code='400';res='{ "ok": false, "msg": "请带上 studentId（学号）" }'}
+else if(isNaN(+s)){code='400';res='{ "ok": false, "msg": "studentId 要写数字，不是名字" }'}
+else if(b===''){code='400';res='{ "ok": false, "msg": "请告诉我要借哪本书（bookId）" }'}
+else if(b==='99'){code='404';res='{ "ok": false, "msg": "没有编号 99 的书" }'}
+else{code='200';res='{ "ok": true, "returnDate": "12月13日" }'}
+const t=$('#apiTerm');t.innerHTML=`<pre><span class="dim">→ 问：</span>POST ${esc(u)}\n{\n${esc(body)}\n}</pre>`;
+await wait(700);
+t.insertAdjacentHTML('beforeend',`<pre style="margin-top:8px"><span class="${code==='200'?'ok':'dim'}">← 答：${code} ${code==='200'?'成功':code==='404'?'找不到':'请求不合约定'}</span>\n${esc(res)}</pre>`)};
+$('#javaBtn').onclick=()=>{const o=$('#javaCode').classList.toggle('on');$('#javaBtn').textContent=o?'收起 Java 代码':'看看 Java 里怎么写'};
+
+/* 18-3 输入检查 */
+const PRE=[['小明','-3','4',''],['','10','4',''],['小明','十岁','4',''],['小明','999','4','有人没用网页，直接给后端发了请求，网页上的检查被跳过了。'],['小明','10','4','']];
+$$('#preset .btn').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.f];$('#vName').value=p[0];$('#vAge').value=p[1];$('#vGrade').value=p[2];$('#vNote').textContent=p[3];
+$$('#vRules li').forEach(li=>{li.className='';$('i',li).textContent='?'});$('#vReply').textContent='后端还没收到报名表。'});
+let vBusy=false;
+$('#vSend').onclick=async()=>{if(vBusy)return;vBusy=true;const n=$('#vName').value.trim(),a=$('#vAge').value.trim(),g=$('#vGrade').value.trim();
+const isInt=/^-?\d+$/.test(a),age=+a,gr=+g;
+const R=[[n!=='','请写上你的名字。'],[isInt,`年龄要写数字，比如 10，不能写“${a||'空'}”。`],[isInt&&age>=6&&age<=18,`年龄 ${a} 不太对哦，请填 6 到 18 之间的数字。`],[/^\d+$/.test(g)&&gr>=1&&gr<=9,'年级请填 1 到 9 之间的数字。']];
+const lis=$$('#vRules li');lis.forEach(li=>{li.className='';$('i',li).textContent='?'});$('#vReply').textContent='后端正在一条条检查……';
+for(let i=0;i<R.length;i++){await wait(380);lis[i].className=R[i][0]?'y':'n';$('i',lis[i]).textContent=R[i][0]?'✓':'✗'}
+const bad=R.filter(r=>!r[0]);
+$('#vReply').innerHTML=bad.length?`<span class="code mono" style="background:var(--lemon);border-radius:10px;padding:1px 8px">400</span> 没有存进数据库。后端回复：“${esc(bad[0][1])}”`:`<span class="code mono" style="background:var(--lime);border-radius:10px;padding:1px 8px">200</span> 全部通过，已存进数据库。后端回复：“${esc(n)}，报名成功！”`;vBusy=false};
+
+/* 18-4 启动对比 */
+let lBusy=false;
+$('#launch').onclick=async()=>{if(lBusy)return;lBusy=true;const w=$$('#webSteps li'),a=$$('#appSteps li');[...w,...a].forEach(l=>l.classList.remove('on'));$('#webTm').textContent='';$('#appTm').textContent='';$('#launchSay').textContent='启动中……';
+for(let i=0;i<5;i++){await wait(550);w[i].classList.add('on');if(a[i])a[i].classList.add('on');if(i===3)$('#appTm').textContent='打开了！文件本来就在硬盘里。'}
+$('#webTm').textContent='打开了！但每一步都离不开网络和浏览器。';
+$('#launchSay').textContent='网页要先去服务器取文件；安装版在安装时就把文件放进你的电脑了，所以少了“去网上取”这几步。';lBusy=false};
+
+/* 18-5 打包行李箱 */
+const ITEM=[['编译好的程序（.jar 文件）',1,'要带：没有它，软件根本跑不起来。'],['图标和图片',1,'要带：界面要用它们。'],['声音和字体',1,'要带：少了会没声音、字变样。'],['默认设置文件',1,'要带：第一次打开时按它来设置。'],['用到的工具包（依赖库）',1,'要带：程序里用了别人写好的工具，得一起带上。'],['Java 运行环境',1,'要带（或请对方先装好）：Java 程序要靠它才能运行。'],['开发工具（写代码的软件）',0,'不用带：用户只运行软件，不写代码。'],['草稿和测试笔记',0,'不用带：那是给你自己看的。'],['超大的调试记录',0,'不用带：又大又没用，会让安装包变胖。'],['数据库密码和私人钥匙',0,'绝对不能带！软件会被很多人拿到，秘密会泄露。']];
+const order=rnd(ITEM.map((_,i)=>i));
+function drawBag(){$('#bagList').classList.remove('shown');$('#bagList').innerHTML=order.map(i=>`<button class="sn ${ITEM[i][1]?'yes':'no'}" data-i="${i}" aria-pressed="false">${ITEM[i][0]}<small>${ITEM[i][2]}</small></button>`).join('');$('#bagRes').textContent='';count()}
+function count(){const n=$$('#bagList .sn[aria-pressed=true]').length;$('#bagN').textContent=n;const h=Math.round(n/ITEM.length*76);$('#fill').setAttribute('height',h);$('#fill').setAttribute('y',148-h)}
+$('#bagList').addEventListener('click',e=>{const b=e.target.closest('.sn');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');count()});
+$('#bagCheck').onclick=()=>{$('#bagList').classList.add('shown');let ok=0;$$('#bagList .sn').forEach(b=>{const need=ITEM[b.dataset.i][1]===1,inn=b.getAttribute('aria-pressed')==='true';if(need===inn)ok++});
+const leak=$$('#bagList .sn[aria-pressed=true]').some(b=>ITEM[b.dataset.i][0].includes('密码'));
+$('#bagRes').textContent=`10 样东西里，你放对了 ${ok} 样。`+(leak?'小心！密码被装进行李箱了，快拿出来！':ok===10?'完美的行李箱！':'看看每样东西下面的说明，再装一次吧。')};
+$('#bagReset').onclick=drawBag;drawBag();
+
+/* 18-6 断网 */
+const APP=[['画图板','程序和画都在你的电脑里（本地）。','程序和画都在你的电脑里，断网照样能画、能保存！'],['单词卡','能用，还能顺便更新今天的新单词。','能用！它提前缓存了已经下载的单词卡，只是今天的新单词要等联网才有。'],['直播视频','能看，画面一秒一秒从服务器传过来。','打不开……直播的画面每秒都要从服务器传过来，断网就断了。']];
+let online=true;
+$('#net').onclick=()=>{online=!online;$('#net').setAttribute('aria-pressed',online);$('#netTx').textContent=online?'现在：联网中':'现在：断网了';$('#appSay').textContent=online?'网络回来了！':'网断了。再点一个 App 试试。';if(online)sync()};
+$$('.app').forEach(b=>b.onclick=()=>{const a=APP[b.dataset.a];$('#appSay').textContent=`${a[0]}：${online?a[1]:a[2]}`});
+function sync(){const L=$$('#qLocal li');L.forEach(li=>$('#qCloud').appendChild(li));if(L.length)$('#appSay').textContent=`网络回来了！${L.length} 条笔记自动同步到了云端。`}
+$('#noteSave').onclick=()=>{const t=$('#noteIn').value.trim();if(!t)return;const li=document.createElement('li');li.textContent=t;
+if(online){$('#qCloud').appendChild(li);$('#appSay').textContent='笔记存在本机，同时马上同步到了云端。'}else{$('#qLocal').appendChild(li);$('#appSay').textContent='断网了也能保存！笔记先放在本机排队，等联网再同步。'}};
+
+/* 游戏 */
+quiz($('#game'),{title:'游戏 · 这活归谁？',sub:'每张卡是一件事。它发生在台前的网页、幕后的 Java 后端，还是装在电脑里的软件本身？',ask:'这件事主要由谁来做……',
+opts:[{k:'f',t:'网页前端',c:'#ff9ad5',icon:B('bChat')},{k:'b',t:'Java 后端',c:'#9db8ff',icon:B('bCode')},{k:'l',t:'本地软件',c:'#9be22d',icon:B('bAgent')}],
+badge:['再看看第 1 题和第 6 题，然后再来挑战！','分得挺清楚！再细心一点就满分了。','台前幕后全懂了！你是小小架构师！'],
+cards:[
+{q:'检查你输入的密码对不对',a:'b',why:'密码要和数据库里存的比对，只能在后端做，不能交给网页。'},
+{q:'鼠标放到按钮上，按钮变成粉色',a:'f',why:'这是你眼前的显示效果，网页前端就能完成。'},
+{q:'断网时，在电脑上的画图软件里修一张照片',a:'l',why:'程序和照片都在本机，不用服务器。'},
+{q:'算出购物车总价，再把订单写进数据库',a:'b',why:'算钱和存数据都要在幕后完成，才不会被人改价格。'},
+{q:'有人绕过网页发来“年龄 = 999”，要把它拦下',a:'b',why:'绕过网页的请求，只有后端这道门能拦住。'},
+{q:'把网页上的字号调大，让小朋友看得清',a:'f',why:'怎么显示是前端的事。'},
+{q:'单机游戏把存档存在电脑硬盘里',a:'l',why:'存档留在本机，不需要上网。'},
+{q:'按接口约定，回复 { "ok": true, "returnDate": "12月13日" }',a:'b',why:'按约定回答“答什么”的，是后端。'},
+{q:'双击桌面图标，从硬盘里把程序读进内存',a:'l',why:'安装好的软件就是这样自己启动的。'},
+{q:'在网页上显示一个报名用的输入框',a:'f',why:'输入框是台前看得见、能点的部分。'}]});
+}
+</script>
+</body></html>

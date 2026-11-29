@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 12 课 · 网址发布与域名部署 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 12 课：浏览器/网页/网站、点链接旅程、URL 拆解、本地 vs 公开、部署和域名、模型网站、搜索 vs 筛选 */
+.pick3{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wsvg{width:100%;height:auto;display:block}
+.wsvg .hz{transition:stroke .2s,stroke-width .2s}
+.wsvg .hz.on{stroke:#ff3ea5;stroke-width:8}
+.say small{display:block;font-size:15px;font-weight:700;color:var(--soft);margin-top:4px}
+.url{display:flex;flex-wrap:wrap;gap:4px;font:clamp(15px,1.7vw,19px)/1.4 ui-monospace,Menlo,monospace;font-weight:700;background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 0 #e2dcf7;word-break:break-all}
+.up{font:inherit;border:3px solid transparent;border-radius:10px;padding:2px 6px;cursor:pointer;background:color-mix(in srgb,var(--u) 30%,#fff);color:var(--dk)}
+.up[aria-pressed=true]{background:var(--u);border-color:#1f1640}
+.addr{display:grid;gap:10px}
+.ad{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 #e2dcf7}
+.ad code{display:block;font:15px ui-monospace,Menlo,monospace;font-weight:700;word-break:break-all;margin-bottom:6px}
+.ad .tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:900;background:var(--lime)}
+.ad .out2{margin-top:8px;border-radius:14px;padding:8px 12px;font-weight:800;font-size:15px;animation:popIn .35s ease-out}
+.ad .out2.no{background:#ffc2cf}.ad .out2.yes{background:var(--lime)}
+.ad .row{margin-top:6px}
+.dep svg{width:100%;height:auto;display:block}
+.dep .fly{transition:transform 1s ease-in-out,opacity .3s}
+.dep .shw{opacity:0;transition:opacity .4s}.dep .shw.on{opacity:1}
+.site{background:#fff;border-radius:20px;overflow:hidden;border:4px solid #1f1640;box-shadow:5px 5px 0 var(--violet);position:relative;font-size:14px}
+.site .sb{display:flex;gap:8px;align-items:center;background:#1f1640;color:#fff;padding:8px 10px;font-weight:900}
+.site .sb .sq{flex:1;background:#fff;color:var(--soft);border-radius:999px;padding:2px 12px;font-weight:700}
+.site .cats{display:flex;gap:6px;padding:8px 10px;flex-wrap:wrap}
+.site .cats span{border-radius:999px;padding:1px 10px;background:var(--well);font-weight:800}
+.site .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 10px 10px}
+.mc{border-radius:14px;background:var(--well);overflow:hidden}
+.mc svg{display:block;width:100%;height:auto}
+.mc p{padding:4px 8px;font-weight:800;line-height:1.3}
+.mc p small{display:block;color:var(--soft);font-weight:700;font-size:12px}
+.mc .tg2{display:flex;gap:4px;flex-wrap:wrap;padding:0 8px 6px}
+.mc .tg2 i{font-style:normal;font-size:11px;font-weight:900;background:#fff;border-radius:999px;padding:0 6px}
+.hs{position:relative;width:26px;height:26px;border-radius:50%;border:3px solid #1f1640;background:var(--lemon);color:var(--dk);font-weight:900;font-size:13px;cursor:pointer;display:inline-grid;place-items:center;box-shadow:2px 2px 0 #1f1640;padding:0;font-family:inherit;vertical-align:middle;margin:0 3px;flex:none}
+.mc{position:relative}.mc .hs.abs{position:absolute;left:6px;top:6px;margin:0}.mc .lic{padding:0 8px 8px;font-size:12px;font-weight:900;color:var(--soft)}
+.hs[aria-pressed=true]{background:var(--pink);color:#fff}
+.fbar{display:grid;gap:10px;margin-bottom:10px}
+.fbar input{font:inherit;font-weight:800;border:3px solid #1f1640;border-radius:999px;padding:8px 16px;width:100%;background:#fff}
+.fbar .row .pc2{min-height:38px;padding:4px 12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;min-height:150px}
+.gal .mc{background:#fff;animation:popIn .3s ease-out}
+.cnt{font-weight:900;margin:6px 0}
+.chal{display:grid;gap:8px;margin-top:12px}
+.chal .ch{background:#fff;border-radius:18px;padding:10px 14px;font-weight:800}
+.chal .ch p{margin-top:6px;color:#1d4fe0}
+/* 游戏：网址拼装机 */
+.ubox{border-radius:22px;background:#fff;padding:12px 14px;font:clamp(15px,1.8vw,20px) ui-monospace,Menlo,monospace;font-weight:800;word-break:break-all;box-shadow:0 4px 0 #e2dcf7;min-height:52px}
+.ubox span{border-radius:8px;padding:0 4px}
+.bw{border-radius:20px;border:4px solid #1f1640;overflow:hidden;background:#fff}
+.bw .bt{background:#1f1640;color:#fff;font:13px ui-monospace,Menlo,monospace;padding:4px 10px;display:flex;gap:6px;align-items:center}
+.bw .bt i{width:10px;height:10px;border-radius:50%;background:#ff4d5e}.bw .bt i+i{background:#ffd21f}.bw .bt i+i+i{background:#9be22d}
+.bw .bc{padding:16px;font-weight:800;font-size:18px;min-height:90px;display:grid;place-items:center;text-align:center}
+.bw .bc.ok{background:var(--lime)}.bw .bc.bad{background:#ffc2cf}
+@media(max-width:600px){.site .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site .grid .mc:nth-child(3){display:none}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../11/"><b>‹</b>第 11 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../13/"><b>›</b>第 13 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-12" style="--c:var(--aqua)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 12 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">让全世界都能打开你的作品：网址和发布</h1>
+<p class="lead">在自己电脑上能打开的网页，发给同桌却打不开，这是为什么？今天我们跟着一个链接去旅行，看懂网址的每一段，再把作品"部署"到网上、挂上好记的门牌，最后去 3D 模型网站学会又快又准地找模型。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="一个大浏览器窗口，地址栏里是彩色的网址，小聊坐着火箭从网址里飞向一台服务器">
+<rect width="500" height="400" fill="#ffd21f"/>
+<circle cx="440" cy="60" r="40" fill="#ff7a1a" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4"><rect x="30" y="40" width="360" height="250" rx="22" fill="#fff"/><path d="M30 62 Q30 40 52 40 H368 Q390 40 390 62 V86 H30 Z" fill="#14d3c0"/></g>
+<circle cx="56" cy="63" r="8" fill="#ff4d5e" stroke="#1f1640" stroke-width="3"/><circle cx="80" cy="63" r="8" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><circle cx="104" cy="63" r="8" fill="#9be22d" stroke="#1f1640" stroke-width="3"/>
+<rect x="124" y="50" width="252" height="26" rx="13" fill="#fff" stroke="#1f1640" stroke-width="3"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700"><rect x="132" y="55" width="54" height="16" rx="5" fill="#9be22d"/><text x="136" y="67" fill="#1f1640">https</text><rect x="190" y="55" width="104" height="16" rx="5" fill="#38bdff"/><text x="194" y="67" fill="#1f1640">github.io</text><rect x="298" y="55" width="70" height="16" rx="5" fill="#ff8fc8"/><text x="302" y="67" fill="#1f1640">/game/</text></g>
+<rect x="56" y="108" width="150" height="20" rx="10" fill="#a46bff"/><rect x="56" y="140" width="200" height="12" rx="6" fill="#ece8ff"/><rect x="56" y="162" width="170" height="12" rx="6" fill="#ece8ff"/>
+<g stroke="#1f1640" stroke-width="4"><rect x="56" y="192" width="90" height="72" rx="12" fill="#ff3ea5"/><rect x="160" y="192" width="90" height="72" rx="12" fill="#38bdff"/><rect x="264" y="192" width="100" height="72" rx="12" fill="#9be22d"/></g>
+<path d="M210 200 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-16 9 l3 -18 l-13 -12 l18 -2 z" fill="#ffd21f" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>
+<rect x="0" y="330" width="500" height="70" fill="#a46bff" stroke="#1f1640" stroke-width="4"/>
+<g transform="translate(-18 0)"><g stroke="#1f1640" stroke-width="4"><rect x="404" y="210" width="74" height="120" rx="10" fill="#1f1640"/><rect x="414" y="224" width="54" height="16" rx="4" fill="#9be22d"/><rect x="414" y="250" width="54" height="16" rx="4" fill="#9be22d"/><rect x="414" y="276" width="54" height="16" rx="4" fill="#38bdff"/></g>
+<circle cx="458" cy="310" r="5" fill="#9be22d"/>
+<text x="441" y="200" text-anchor="middle" font-size="15" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">服务器</text></g>
+<path d="M330 120 Q390 140 420 200" fill="none" stroke="#1f1640" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>
+<use href="#bChat" x="290" y="250" width="100" height="117"/>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q12-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">网页、网站和浏览器有什么区别？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<svg class="wsvg" viewBox="0 0 420 240" role="img" aria-label="一个浏览器窗口里打开着一页网页，后面叠着一摞属于同一个网站的网页">
+<g stroke="#1f1640" stroke-width="4"><rect x="250" y="20" width="150" height="190" rx="12" fill="#a46bff"/><rect x="236" y="32" width="150" height="190" rx="12" fill="#ff8fc8"/><rect x="222" y="44" width="150" height="190" rx="12" fill="#ffd21f"/></g>
+<rect class="hz" id="hzSite" x="214" y="14" width="194" height="226" rx="16" fill="none" stroke="transparent" stroke-width="0"/>
+<g stroke="#1f1640" stroke-width="4"><rect class="hz" id="hzBrowser" x="14" y="30" width="250" height="196" rx="16" fill="#14d3c0"/><rect class="hz" id="hzPage" x="28" y="66" width="222" height="146" rx="8" fill="#fff"/></g>
+<circle cx="34" cy="48" r="6" fill="#ff4d5e"/><circle cx="52" cy="48" r="6" fill="#ffd21f"/><circle cx="70" cy="48" r="6" fill="#9be22d"/><rect x="86" y="40" width="164" height="16" rx="8" fill="#fff"/>
+<rect x="42" y="80" width="120" height="16" rx="8" fill="#ff3ea5"/><rect x="42" y="106" width="190" height="10" rx="5" fill="#ece8ff"/><rect x="42" y="124" width="160" height="10" rx="5" fill="#ece8ff"/><rect x="42" y="146" width="90" height="52" rx="8" fill="#38bdff"/><rect x="142" y="146" width="90" height="52" rx="8" fill="#9be22d"/>
+<g font-family="PingFang SC,sans-serif" font-size="13" font-weight="900" fill="#1f1640" text-anchor="middle"><text x="300" y="120">首页</text><text x="300" y="140">第 11 课</text><text x="300" y="160">第 12 课</text><text x="300" y="180">……</text></g>
+</svg>
+<div class="pick3"><button class="btn" id="w1" data-w="0">浏览器是？</button><button class="btn" id="w2" data-w="1">网页是？</button><button class="btn" id="w3" data-w="2">网站是？</button></div>
+<div class="say" id="wSay" style="margin-top:12px">点上面三个按钮，看看图里哪一块亮起来。</div></div>
+<div class="kid"><p>拿"看书"来比一比：</p><ul class="steps"><li><i style="background:var(--aqua)">浏览器</i>看书用的"阅读机"，比如 Chrome、Edge、Safari</li><li><i style="background:var(--lemon)">网页</i>一页纸，一个网址打开的一页内容</li><li><i style="background:var(--violet)">网站</i>一整本书，很多网页装订在一起，用链接互相连着</li></ul><p>比如我们这门课就是一个<b>网站</b>：首页是一页，每一课又是一页，全都用<b>浏览器</b>打开。</p><p class="big disp">记住：浏览器是阅读机，网页是一页，网站是一本。</p></div></div></article>
+
+<article class="q" id="q12-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">点一个链接时发生了什么？</h2><span class="min">10 分钟</span></div>
+<div class="qb one"><div class="box">
+<div class="route" id="route"></div>
+<div class="say" id="rSay">点"出发"，跟着一个链接去旅行。</div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="rGo">出发</button><button class="btn" id="rBack">重来</button><span class="note">整趟旅行通常不到一秒钟！</span></div></div>
+<div class="kid"><p>你只是轻轻点了一下，背后却跑了一大圈：<b>浏览器</b>先读网址，再去问 <b>DNS</b>（像网上的电话本）这个域名住在哪台电脑上，然后去敲那台<b>服务器</b>的门，要回网页文件，最后把文件"画"成你看到的样子。</p><p class="big disp">记住：读网址 → 查地址 → 敲门 → 拿文件 → 画出来。</p></div></div></article>
+
+<article class="q" id="q12-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">URL 的哪部分告诉你去哪里？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:8px">这是本课真实的网址，点每一段颜色看看：</p>
+<div class="url" id="url"></div>
+<svg class="wsvg" viewBox="0 0 420 150" style="margin-top:12px" role="img" aria-label="一条路通向一栋楼，楼里有一扇门，门里有一张书签">
+<rect class="hz" id="uz0" x="10" y="110" width="140" height="26" rx="13" fill="#9be22d" stroke="#1f1640" stroke-width="3"/><path d="M60 100 v-14 a10 10 0 0 1 20 0 v14" fill="none" stroke="#1f1640" stroke-width="4"/><rect x="54" y="98" width="32" height="20" rx="4" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/>
+<rect class="hz" id="uz1" x="170" y="20" width="120" height="116" rx="8" fill="#38bdff" stroke="#1f1640" stroke-width="4"/>
+<g fill="#fff" stroke="#1f1640" stroke-width="2"><rect x="184" y="34" width="20" height="18"/><rect x="220" y="34" width="20" height="18"/><rect x="256" y="34" width="20" height="18"/><rect x="184" y="64" width="20" height="18"/><rect x="256" y="64" width="20" height="18"/></g>
+<rect class="hz" id="uz2" x="216" y="92" width="28" height="44" rx="4" fill="#ff8fc8" stroke="#1f1640" stroke-width="3"/>
+<path class="hz" id="uz3" d="M330 30 h40 v70 l-20 -14 l-20 14 z" fill="#ffd21f" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/>
+<g font-family="PingFang SC,sans-serif" font-size="13" font-weight="900" fill="#1f1640" text-anchor="middle"><text x="80" y="146">怎么走</text><text x="230" y="14">哪栋楼</text><text x="230" y="148">哪个房间</text><text x="350" y="122">哪一页书签</text></g>
+</svg>
+<div class="say" id="uSay" style="margin-top:8px">点网址里的一段。</div></div>
+<div class="kid"><p>网址（URL）就像信封上的地址，从左往右越来越具体：</p><ul class="steps"><li><i style="background:var(--lime)">协议</i>https:// 用什么方式走，s 表示一路加了锁</li><li><i style="background:var(--sky)">域名</i>去哪一台服务器，就像哪栋楼</li><li><i style="background:#ff8fc8">路径</i>楼里哪个房间，也就是哪个文件</li><li><i style="background:var(--lemon)">#</i>打开后直接跳到哪一段</li></ul><p><b>域名</b>告诉你去哪台电脑，<b>路径</b>告诉你拿哪个文件。差一个字母，就去错地方了。</p><p class="big disp">记住：域名找楼，路径找房间。</p></div></div></article>
+
+<article class="q" id="q12-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">为什么自己电脑上的页面别人打不开？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:8px">小明的游戏有三个地址，在他自己电脑上都能打开。发给同桌试试：</p>
+<div class="addr" id="addr"></div></div>
+<div class="kid"><p>前两个地址都指向<b>小明自己的电脑</b>：</p><p><b>file://</b> 是"我硬盘里的这个文件"；<b>localhost</b> 的意思是"这台电脑自己"。同桌在他的电脑上打开，找的是<b>同桌自己的电脑</b>，那里当然没有小明的游戏。</p><p>想让别人打开，就要把文件放到一台<b>一直开着、全世界都能找到的服务器</b>上，得到一个<b>公开网址</b>。</p><p class="big disp">记住：本地地址只给自己，公开网址给大家。</p></div></div></article>
+
+<article class="q" id="q12-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">部署和绑定域名各做了什么？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="dep"><svg viewBox="0 0 460 250" role="img" aria-label="左边是小明的电脑，右边是 GitHub Pages 服务器，部署时文件飞过去，绑定域名时服务器门口挂上门牌">
+<g stroke="#1f1640" stroke-width="4"><rect x="14" y="80" width="130" height="86" rx="10" fill="#1f1640"/><rect x="24" y="90" width="110" height="66" rx="5" fill="#ff8fc8"/><path d="M2 166 H156 L146 182 H12 Z" fill="#ffd21f" stroke-linejoin="round"/></g>
+<text x="79" y="206" text-anchor="middle" font-size="15" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">小明的电脑</text>
+<g stroke="#1f1640" stroke-width="4"><rect x="320" y="60" width="96" height="140" rx="12" fill="#1f1640"/><rect x="332" y="76" width="72" height="18" rx="4" fill="#9be22d"/><rect x="332" y="104" width="72" height="18" rx="4" fill="#9be22d"/><rect x="332" y="132" width="72" height="18" rx="4" fill="#38bdff"/></g>
+<circle cx="398" cy="182" r="6" fill="#9be22d"/>
+<text x="368" y="222" text-anchor="middle" font-size="15" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">GitHub Pages 服务器</text>
+<text x="368" y="240" text-anchor="middle" font-size="12" font-weight="800" fill="#5b5275" font-family="PingFang SC,sans-serif">24 小时开着</text>
+<path d="M160 120 H310" stroke="#a46bff" stroke-width="5" stroke-dasharray="6 8" stroke-linecap="round"/>
+<g class="fly" id="dFly" opacity="0"><rect x="150" y="98" width="30" height="36" rx="5" fill="#fff" stroke="#1f1640" stroke-width="3"/><rect x="160" y="108" width="30" height="36" rx="5" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/></g>
+<g class="shw" id="dUrl"><rect x="170" y="16" width="276" height="32" rx="16" fill="#fff" stroke="#1f1640" stroke-width="3"/><text x="308" y="37" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f1640" font-family="ui-monospace,Menlo,monospace">xiaoming.github.io/space-game/</text><path d="M368 48 V60" stroke="#1f1640" stroke-width="3"/></g>
+<g class="shw" id="dSign"><path d="M232 200 L320 170" stroke="#1f1640" stroke-width="3"/><rect x="176" y="196" width="128" height="40" rx="10" fill="#ff7a1a" stroke="#1f1640" stroke-width="4" transform="rotate(-4 240 216)"/><text x="240" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#1f1640" font-family="ui-monospace,Menlo,monospace" transform="rotate(-4 240 216)">xiaoming.fun</text></g>
+</svg></div>
+<div class="row"><button class="btn blu" id="dDeploy">① 部署</button><button class="btn lem" id="dBind" disabled>② 绑定域名</button><button class="btn" id="dReset">重来</button></div>
+<div class="say" id="dSay" style="margin-top:12px">先点"① 部署"，看看文件去了哪里。</div></div>
+<div class="kid"><p><b>部署</b>：把作品文件<b>搬到一台一直开着的服务器</b>上，并且"开门营业"，于是得到一个公开网址。用 GitHub Pages 时，在仓库的 Settings → Pages 里选好分支，等一会儿就有网址了。</p><p><b>绑定域名</b>：给这个网址换一块<b>好记的门牌</b>。先买一个域名（要请大人帮忙），在域名那边添加一条 DNS 记录，指向你的 GitHub Pages，再在 Pages 设置里填上这个域名。</p><p>我们这门课就部署在 GitHub Pages 上：<b>siliconlabcn-lab.github.io/luckycampus-basic-course/</b></p><p class="big disp">记住：部署是搬家开门，域名是挂门牌。</p></div></div></article>
+
+<article class="q" id="q12-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">模型收藏网站怎样组织内容？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:8px">这是一个模型网站的样子（示意图），点黄色数字看看每一块是干嘛的：</p>
+<div class="site" id="site">
+<div class="sb">模型小站<span class="sq">搜索模型……</span><b data-hs="0"></b></div>
+<div class="cats"><b data-hs="1"></b><span>全部</span><span>玩具</span><span>工具</span><span>收纳</span><span>装饰</span></div>
+<div class="grid" id="siteGrid"></div>
+</div>
+<div class="say" id="hsSay" style="margin-top:12px">点一个黄色数字。</div></div>
+<div class="kid"><p>常见的 3D 模型网站有 <b>MakerWorld</b>（拓竹出的，能直接在 Bambu Studio 里打开）、<b>Printables</b>、<b>Thingiverse</b>。</p><p>它们都像一个大图书馆：模型按<b>分类</b>放好，每个模型一张<b>模型卡</b>，上面有图片、名字、作者、<b>标签</b>、点赞和下载数，还有<b>许可证</b>，告诉你能不能拿去改、要不要写上作者名字。</p><p class="big disp">记住：先看分类和标签，下载前看许可证。</p></div></div></article>
+
+<article class="q" id="q12-7"><div class="qh"><span class="no disp">7</span><h2 class="disp">搜索和筛选有什么区别？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="fbar">
+<input id="sQ" type="search" placeholder="搜索：试试输入 恐龙、支架、龙……" aria-label="搜索模型">
+<div class="row" id="sCat"></div>
+<div class="row"><button class="pc2" id="fNs" aria-pressed="false" style="--s:var(--lime)">只看免支撑</button><button class="pc2" id="fFast" aria-pressed="false" style="--s:var(--lime)">1 小时内打完</button><button class="btn" id="sClr" style="min-height:38px">清空</button></div></div>
+<p class="cnt" id="sCnt"></p>
+<div class="gal" id="gal"></div>
+<div class="chal" id="chal"></div></div>
+<div class="kid"><p><b>搜索</b>：你<b>说出一个词</b>，网站在所有模型的名字和标签里找这个词。适合"我知道我要什么"。</p><p><b>筛选</b>：按<b>条件</b>把不符合的先拿掉，比如分类、免支撑、打印时间。适合"我有要求，但还没想好具体要哪个"。</p><p>两个一起用最快：先搜"支架"，再筛"免支撑"。</p><p class="big disp">记住：搜索找词，筛选过条件。</p></div></div></article>
+
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--violet)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../11/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../13/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'浏览器网页网站'],[10,'点链接之后'],[10,'URL 去哪里'],[10,'别人打不开'],0,[15,'部署和域名'],[10,'模型网站'],[15,'搜索 vs 筛选']],'q12-');
+
+/* 1 浏览器 / 网页 / 网站 */
+const W=[['hzBrowser','浏览器：看网页用的软件。','它就像阅读机，本身不装内容，你给它一个网址，它去把网页拿来给你看。Chrome、Edge、Safari 都是浏览器。'],
+['hzPage','网页：浏览器里正在看的这一页。','一个网址打开一页，比如"第 12 课"这一页。它是用 HTML、CSS 这些文件做出来的。'],
+['hzSite','网站：一大摞网页装订成一本书。','同一个域名下的很多网页，用链接连在一起，就是一个网站。Lucky Campus 课程网站有首页，还有 20 课的页面。']];
+$$('.pick3 .btn').forEach(b=>b.onclick=()=>{const w=W[+b.dataset.w];$$('.pick3 .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#q12-1 .hz').forEach(h=>h.classList.toggle('on',h.id===w[0]));$('#wSay').innerHTML=`${w[1]}<small>${w[2]}</small>`});
+
+/* 2 点链接的旅程 */
+const IC={click:'<path d="M18 10 L18 38 L25 31 L30 42 L35 40 L30 29 L39 29 Z" fill="#fff" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>',
+br:'<rect x="6" y="10" width="38" height="30" rx="5" fill="#14d3c0" stroke="#1f1640" stroke-width="3"/><rect x="11" y="18" width="28" height="17" rx="2" fill="#fff"/>',
+dns:'<rect x="10" y="6" width="30" height="38" rx="4" fill="#ffd21f" stroke="#1f1640" stroke-width="3"/><path d="M16 16 H34 M16 24 H34 M16 32 H28" stroke="#1f1640" stroke-width="3" stroke-linecap="round"/>',
+srv:'<rect x="12" y="6" width="26" height="38" rx="4" fill="#1f1640"/><rect x="16" y="12" width="18" height="6" rx="2" fill="#9be22d"/><rect x="16" y="22" width="18" height="6" rx="2" fill="#9be22d"/><rect x="16" y="32" width="18" height="6" rx="2" fill="#38bdff"/>',
+file:'<path d="M12 6 H30 L40 16 V44 H12 Z" fill="#ff8fc8" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M18 26 H34 M18 34 H30" stroke="#1f1640" stroke-width="3" stroke-linecap="round"/>',
+page:'<rect x="6" y="8" width="38" height="34" rx="5" fill="#fff" stroke="#1f1640" stroke-width="3"/><rect x="11" y="14" width="18" height="6" rx="3" fill="#ff3ea5"/><rect x="11" y="25" width="12" height="12" rx="2" fill="#38bdff"/><rect x="27" y="25" width="12" height="12" rx="2" fill="#9be22d"/>'};
+const RT=[['click','你点链接','你点了"第 12 课"这个链接。链接里藏着一个网址：https://siliconlabcn-lab.github.io/luckycampus-basic-course/lessons/12/'],
+['br','浏览器读网址','浏览器读网址：要用 https 加锁去走，要去的楼叫 siliconlabcn-lab.github.io，要拿的房间是 /luckycampus-basic-course/lessons/12/。'],
+['dns','DNS 查地址','浏览器问 DNS（网上的电话本）："这个域名住在哪？" DNS 回答一串数字地址，叫 IP 地址。'],
+['srv','敲服务器的门','浏览器按 IP 地址找到 GitHub 的服务器，说："请给我 /luckycampus-basic-course/lessons/12/ 这个网页。"'],
+['file','送回文件','服务器找到 index.html，连同样式、图片一起送回来。要是找不到，就回一个"404 找不到"。'],
+['page','画出网页','浏览器把这些文件一层层"画"出来：文字、颜色、按钮……你就看到这一页啦！']];
+let rs=-1;function rtDraw(){$('#route').innerHTML=RT.map((r,k)=>`<div class="st${k===rs?' on':k<rs?' done':''}"><div class="dot"><svg viewBox="0 0 50 50">${IC[r[0]]}</svg></div>${r[1]}</div>`).join('');
+ $('#rSay').textContent=rs<0?'点"出发"，跟着一个链接去旅行。':`第 ${rs+1} 站：${RT[rs][2]}`;$('#rGo').textContent=rs<0?'出发':rs>=RT.length-1?'到站啦':'下一站';$('#rGo').disabled=rs>=RT.length-1}
+$('#rGo').onclick=()=>{rs++;rtDraw()};$('#rBack').onclick=()=>{rs=-1;rtDraw()};rtDraw();
+
+/* 3 URL 拆解 */
+const UP=[['https://','#9be22d','协议：用什么方式走。','https 的 s 是 secure（安全），路上的数据加了锁，别人偷看不到。'],
+['siliconlabcn-lab.github.io','#38bdff','域名：去哪一台服务器（哪栋楼）。','这一段决定去哪里！github.io 是 GitHub Pages 的大楼，siliconlabcn-lab 是楼里一位"住户"的名字。'],
+['/luckycampus-basic-course/lessons/12/','#ff8fc8','路径：楼里的哪个房间（哪个文件）。','先进 luckycampus-basic-course 这个仓库，再进 lessons 文件夹里的 12 号文件夹，拿里面的 index.html。'],
+['#q12-3','#ffd21f','井号后面：直接跳到页面里的哪一段。','它不会去新地方，只是在这一页里跳到 id 是 q12-3 的那张卡片，就是你正在看的这张！']];
+$('#url').innerHTML=UP.map((u,k)=>`<button class="up" style="--u:${u[1]}" data-u="${k}" aria-pressed="false">${u[0]}</button>`).join('');
+$$('#url .up').forEach(b=>b.onclick=()=>{const k=+b.dataset.u,u=UP[k];$$('#url .up').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#q12-3 .hz').forEach(h=>h.classList.toggle('on',h.id==='uz'+k));$('#uSay').innerHTML=`${u[2]}<small>${u[3]}</small>`});
+
+/* 4 本地 vs 公开 */
+const AD=[['file:///Users/xiaoming/Desktop/space-game/index.html','本地文件',0,'同桌看到："找不到文件"。这条路径指向小明电脑的桌面，可同桌的电脑桌面上没有这个游戏。'],
+['http://localhost:8000','本地小服务器',0,'同桌看到："无法访问此网站"。localhost 就是"我自己这台电脑"，在同桌那里，它指的是同桌自己的电脑。'],
+['https://xiaoming.github.io/space-game/','公开网址',1,'同桌打开啦，游戏开始！文件放在 GitHub Pages 的服务器上，谁在哪儿都能找到。']];
+$('#addr').innerHTML=AD.map((a,k)=>`<div class="ad"><code>${a[0]}</code><span class="tag" style="background:${a[2]?'var(--sky)':'var(--lemon)'}">${a[1]}</span> <span class="note">小明自己：能打开</span><div class="row"><button class="btn hot" data-a="${k}">发给同桌</button></div><div class="out2" hidden></div></div>`).join('');
+$$('#addr [data-a]').forEach(b=>b.onclick=()=>{const a=AD[+b.dataset.a],o=b.closest('.ad').querySelector('.out2');o.hidden=false;o.className='out2 '+(a[2]?'yes':'no');o.textContent=a[3];b.disabled=true});
+
+/* 5 部署和域名 */
+let dStage=0;function dDraw(msg){$('#dUrl').classList.toggle('on',dStage>=1);$('#dSign').classList.toggle('on',dStage>=2);$('#dDeploy').disabled=dStage>=1;$('#dBind').disabled=dStage!==1;$('#dSay').innerHTML=msg}
+$('#dDeploy').onclick=()=>{const f=$('#dFly');f.setAttribute('opacity','1');f.style.transform='translateX(0)';requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.transform='translateX(170px)'));
+ setTimeout(()=>{f.setAttribute('opacity','0');f.style.transition='none';f.style.transform='translateX(0)';f.offsetWidth;f.style.transition='';dStage=1;
+ dDraw('部署完成！文件搬到了 GitHub Pages 的服务器上，得到公开网址：<b>xiaoming.github.io/space-game/</b><small>服务器 24 小时开着，小明关了电脑，大家也能打开。</small>')},calm?0:1000)};
+$('#dBind').onclick=()=>{dStage=2;dDraw('绑定成功！现在输入 <b>xiaoming.fun</b> 也能打开同一个游戏。<small>文件没有搬家，只是多挂了一块好记的门牌：DNS 记录把这个域名指向了 GitHub Pages。</small>')};
+$('#dReset').onclick=()=>{dStage=0;dDraw('先点"① 部署"，看看文件去了哪里。')};dDraw('先点"① 部署"，看看文件去了哪里。');
+
+/* 模型缩略图 */
+const SH={dino:'<path d="M20 64 Q22 40 40 38 L52 22 Q60 14 66 22 L62 30 L56 30 L56 44 Q78 46 82 64 Z" fill="var(--c2)" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>',
+stand:'<path d="M24 64 H76 L70 56 H52 L62 20 L54 18 L42 56 H30 Z" fill="var(--c2)" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>',
+box:'<rect x="24" y="30" width="52" height="34" rx="4" fill="var(--c2)" stroke="#1f1640" stroke-width="3"/><path d="M20 30 H80 V22 H20 Z" fill="#fff" stroke="#1f1640" stroke-width="3"/>',
+star:'<path d="M50 12 l10 20 l22 3 l-16 15 l4 22 l-20 -11 l-20 11 l4 -22 l-16 -15 l22 -3 z" fill="var(--c2)" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>',
+rocket:'<path d="M50 10 Q66 26 64 52 H36 Q34 26 50 10 Z" fill="var(--c2)" stroke="#1f1640" stroke-width="3"/><circle cx="50" cy="32" r="6" fill="#fff" stroke="#1f1640" stroke-width="3"/><path d="M36 52 L28 64 H40 Z M64 52 L72 64 H60 Z" fill="#ff7a1a" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>',
+hook:'<path d="M50 12 V44 Q50 60 36 60 Q24 60 24 48" fill="none" stroke="var(--c2)" stroke-width="10" stroke-linecap="round"/><path d="M50 12 V44 Q50 60 36 60 Q24 60 24 48" fill="none" stroke="#1f1640" stroke-width="2"/>',
+dragon:'<path d="M14 58 Q30 30 50 44 Q66 54 84 30 L80 44 Q70 66 46 62 Q28 58 14 58 Z" fill="var(--c2)" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M44 46 L52 26 L58 48" fill="#fff" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/>',
+pot:'<path d="M28 34 H72 L66 64 H34 Z" fill="var(--c2)" stroke="#1f1640" stroke-width="3" stroke-linejoin="round"/><path d="M50 34 Q44 18 34 16 M50 34 Q56 16 68 18" stroke="#2fa84f" stroke-width="5" fill="none" stroke-linecap="round"/>'};
+const thumb=(s,c)=>`<svg viewBox="0 0 100 72" style="--c2:${c}"><rect width="100" height="72" fill="#f7f5ff"/>${SH[s]}</svg>`;
+
+/* 6 模型网站结构 */
+$('#siteGrid').innerHTML=[['dino','#9be22d','会动的小恐龙','by 小豆','玩具','免支撑'],['stand','#38bdff','手机支架','by 阿杰','工具','实用'],['pot','#ff8fc8','小多肉花盆','by 糖糖','装饰','送礼']].map((m,k)=>`<div class="mc">${k?'':'<b data-hs="2"></b>'}${thumb(m[0],m[1])}<p>${m[2]}${k?'':'<b data-hs="3"></b>'}<small>${m[3]} · ♥ 1.2k · ↓ 3.4k${k?'':'<b data-hs="4"></b>'}</small></p><div class="tg2"><i>#${m[4]}</i><i>#${m[5]}</i>${k?'':'<b data-hs="5"></b>'}</div><div class="lic">许可证 CC BY${k?'':'<b data-hs="6"></b>'}</div></div>`).join('');
+const HS=[['6%','2%','搜索框','输入一个词，在所有模型里找名字或标签带这个词的。'],['3%','18%','分类','像图书馆的书架：玩具一架、工具一架。先选分类，范围一下就小了。'],['14%','36%','缩略图','模型的照片或渲染图。先看图，一眼就知道是不是你想要的。'],['40%','66%','名字和作者','谁做的模型。用的时候要记得作者，这是对创作者的尊重。'],['70%','66%','点赞和下载数','很多人喜欢、很多人打印过，通常说明它比较靠谱。'],['74%','86%','标签','作者贴的关键词，比如 #免支撑 #送礼。搜索时也会搜到标签。'],['88%','40%','许可证','每个模型页面都会写许可证，比如 CC BY（要写作者名字）、CC BY-NC（不能拿去卖钱）。下载前看一眼！']];
+$$('#site [data-hs]').forEach(e=>{const k=+e.dataset.hs,h=HS[k];e.outerHTML=`<button class="hs${k===2?' abs':''}" data-h="${k}" aria-pressed="false" aria-label="${h[2]}">${k+1}</button>`});
+$$('#site .hs').forEach(b=>b.onclick=()=>{const h=HS[+b.dataset.h];$$('#site .hs').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#hsSay').innerHTML=`${b.textContent}. ${h[2]}<small>${h[3]}</small>`});
+
+/* 7 搜索 vs 筛选 */
+const MODELS=[['会动的小恐龙','玩具',['恐龙','关节'],1,45,'dino','#9be22d'],['恐龙化石摆件','装饰',['恐龙','摆件'],0,180,'dino','#ffd21f'],['手机支架','工具',['支架','手机'],1,50,'stand','#38bdff'],['平板折叠支架','工具',['支架','平板'],0,120,'stand','#a46bff'],
+['笔筒收纳盒','收纳',['收纳','文具'],1,90,'box','#ff7a1a'],['抽屉分隔格','收纳',['收纳','抽屉'],1,40,'box','#14d3c0'],['五角星挂件','装饰',['星星','挂件'],1,20,'star','#ffd21f'],['火箭存钱罐','玩具',['火箭','存钱罐'],0,200,'rocket','#ff3ea5'],
+['挂钩','工具',['挂钩','墙'],1,25,'hook','#ff8fc8'],['会摇头的龙','玩具',['龙','关节'],1,70,'dragon','#9be22d'],['小多肉花盆','装饰',['花盆','送礼'],1,55,'pot','#ff8fc8'],['耳机挂架','收纳',['挂架','耳机'],0,95,'hook','#38bdff']];
+const CATS=['全部','玩具','工具','收纳','装饰'];let cat='全部',ns=false,fast=false;
+$('#sCat').innerHTML=CATS.map(c=>`<button class="pc2" data-cat="${c}" aria-pressed="${c===cat}" style="--s:var(--lemon)">${c}</button>`).join('');
+function gal(){const q=$('#sQ').value.trim();const r=MODELS.filter(m=>(!q||m[0].includes(q)||m[2].some(t=>t.includes(q)))&&(cat==='全部'||m[1]===cat)&&(!ns||m[3])&&(!fast||m[4]<=60));
+ const how=[q&&`搜索"${q}"`,cat!=='全部'&&`分类=${cat}`,ns&&'免支撑',fast&&'1 小时内'].filter(Boolean);
+ $('#sCnt').textContent=`一共 ${MODELS.length} 个模型，${how.length?how.join(' + ')+' 后':''}剩下 ${r.length} 个`;
+ $('#gal').innerHTML=r.length?r.map(m=>`<div class="mc">${thumb(m[5],m[6])}<p>${m[0]}<small>${m[1]} · ${m[4]} 分钟${m[3]?' · 免支撑':''}</small></p></div>`).join(''):'<p class="note">一个都没有……换个词，或者少选一个条件。</p>'}
+$('#sQ').oninput=gal;
+$$('#sCat .pc2').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$$('#sCat .pc2').forEach(x=>x.setAttribute('aria-pressed',x===b));gal()});
+$('#fNs').onclick=()=>{ns=!ns;$('#fNs').setAttribute('aria-pressed',ns);gal()};$('#fFast').onclick=()=>{fast=!fast;$('#fFast').setAttribute('aria-pressed',fast);gal()};
+$('#sClr').onclick=()=>{$('#sQ').value='';cat='全部';ns=fast=false;$$('#sCat .pc2').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat==='全部'));$('#fNs').setAttribute('aria-pressed','false');$('#fFast').setAttribute('aria-pressed','false');gal()};
+const CH=[['小挑战 1：我想要一只恐龙。','用搜索！输入"恐龙"，2 个就出来了。你知道要找的东西叫什么，搜索最快。'],['小挑战 2：我也不知道要什么，只要下课前能打完的。','用筛选！点"1 小时内打完"。你只有条件、没有具体名字，筛选最合适。'],['小挑战 3：要一个手机支架，而且打印时不用加支撑。','两个一起用：先搜"支架"，再点"只看免支撑"，只剩"手机支架"一个。']];
+$('#chal').innerHTML=CH.map((c,k)=>`<div class="ch">${c[0]} <button class="btn lem" data-ch="${k}" style="min-height:34px;padding:2px 14px">看答案</button><p hidden>${c[1]}</p></div>`).join('');
+$$('#chal [data-ch]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
+gal();
+
+/* 游戏：网址拼装机 */
+const ROUNDS=[{t:'打开 Lucky Campus 课程的第 12 课',p:['https://','file://','htps://'],d:['siliconlabcn-lab.github.io','silicon1abcn-lab.github.io','localhost:8000'],a:['/luckycampus-basic-course/lessons/12/','/lessons/12/','/luckycampus-basic-course/lessons/21/']},
+{t:'打开 Lucky Campus 的课程目录（首页）',p:['https://','file://','htps://'],d:['siliconlabcn-lab.github.io','siliconlabcn-lab.githud.io','localhost:8000'],a:['/luckycampus-basic-course/','/luckycampus/','/Desktop/']},
+{t:'小明部署了游戏：GitHub 用户名 xiaoming，仓库叫 space-game',p:['https://','file://','htps://'],d:['xiaoming.github.io','space-game.github.io','localhost:8000'],a:['/space-game/','/xiaoming/','/space game/']},
+{t:'小明给游戏绑定了域名 xiaoming.fun，打开首页',p:['https://','file://','htps://'],d:['xiaoming.fun','xiaoming.fun.github','localhost:8000'],a:['/','/Users/xiaoming/Desktop/','/space-game/index.htm']},
+{t:'直接跳到第 11 课的第 5 题（id 是 q11-5）',p:['https://','file://','htps://'],d:['siliconlabcn-lab.github.io','siliconlabcn-lab.github.oi','localhost:8000'],a:['/luckycampus-basic-course/lessons/11/#q11-5','/luckycampus-basic-course/lessons/11/q11-5','/luckycampus-basic-course/#lessons-11']},
+{t:'把作品发给远方的笔友，让他也能打开',p:['https://','file://','htps://'],d:['xiaoming.github.io','localhost:8000','192.168.1.5:8000'],a:['/space-game/','/Users/xiaoming/space-game/','/space-game/草稿/']}];
+const SN=['协议','域名','路径'],SC=['#9be22d','#38bdff','#ff8fc8'];
+const WHY={p:{'file://':'file:// 只能打开你自己电脑里的文件，别人用不了。','htps://':'"htps" 少了一个 t，浏览器不认识这种走法。'},
+d:{'localhost:8000':'localhost 是"我自己这台电脑"，别人那里找不到你的作品。','192.168.1.5:8000':'这是家里局域网的地址，出了家门就找不到。'},
+dt:'这个域名拼错了一个字母，DNS 查不到这栋楼。',a:'这栋楼里没有这个房间：404 找不到页面。'};
+const G=$('#game');let gr,gi,gsc,gch,gdone;
+function gStart(){gr=rnd(ROUNDS).map(r=>({...r,o:[rnd(r.p),rnd(r.d),rnd(r.a)]}));gi=0;gsc=0;gNew()}
+function gNew(){gch=[-1,-1,-1];gdone=false;gDraw()}
+function gHead(){return `<div class="gh"><div><h2 class="disp">游戏 · 网址拼装机</h2><p>每一段选一块，拼出正确的网址，再点"出发"看浏览器能不能打开。</p></div><div class="score"><span>第 ${Math.min(gi+1,gr.length)} / ${gr.length} 关</span><span>得分 ${gsc}</span></div></div>`}
+function gDraw(){if(gi>=gr.length)return gEnd();const r=gr[gi],keys=['p','d','a'];
+ const url=gch.map((c,k)=>c<0?`<span style="background:#ece8ff">${SN[k]}?</span>`:`<span style="background:${SC[k]}">${r.o[k][c]}</span>`).join('');
+ G.innerHTML=gHead()+`<div class="gb"><div class="prog">${gr.map((x,k)=>`<i class="${k<gi?(x.ok?'y':'n'):k===gi?'c':''}"></i>`).join('')}</div>
+ <div class="card"><p class="sub">任务</p><p class="tx">${r.t}</p></div>
+ <div class="slots">${keys.map((key,k)=>`<div class="slot" style="--s:${SC[k]}"><h3><i></i>${SN[k]}</h3><div class="pieces">${r.o[k].map((o,j)=>`<button class="pc2" data-s="${k}" data-o="${j}" aria-pressed="${gch[k]===j}" ${gdone?'disabled':''} style="font-family:ui-monospace,Menlo,monospace">${o}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="ubox">${url}</div>
+ <div class="bw"><div class="bt"><i></i><i></i><i></i>&nbsp;浏览器</div><div class="bc" id="gOut">拼好以后点"出发"</div></div>
+ <div class="row"><button class="btn hot" id="gGo" ${gdone?'hidden':''}>出发！</button><button class="btn hot" id="gNx" ${gdone?'':'hidden'}>${gi>=gr.length-1?'看成绩':'下一关'}</button></div></div>`;
+ $$('.pc2',G).forEach(b=>b.onclick=()=>{gch[+b.dataset.s]=+b.dataset.o;gDraw()});
+ $('#gGo').onclick=gGo;$('#gNx').onclick=()=>{gi++;gNew()}}
+function gGo(){const r=gr[gi];const out=$('#gOut');if(gch.some(c=>c<0)){out.className='bc bad';out.textContent='还有一段没选哦！三段都要拼上。';return}
+ const v=gch.map((c,k)=>r.o[k][c]),ok=[v[0]===r.p[0],v[1]===r.d[0],v[2]===r.a[0]];r.ok=ok.every(Boolean);if(r.ok)gsc++;gdone=true;gDraw();
+ const o2=$('#gOut');if(r.ok){o2.className='bc ok';o2.textContent='打开啦！网址完全正确。'}else{o2.className='bc bad';
+ o2.textContent=!ok[0]?WHY.p[v[0]]:!ok[1]?(WHY.d[v[1]]||WHY.dt):WHY.a;
+ o2.insertAdjacentHTML('beforeend',`<br><small style="font-weight:700">正确的是：${r.p[0]}${r.d[0]}${r.a[0]}</small>`)}}
+function gEnd(){const st=gsc>=gr.length?3:gsc>=gr.length*.6?2:1;
+ G.innerHTML=gHead()+`<div class="gb"><div class="end card"><div class="stars" aria-label="${st} 颗星">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p class="tx">${['网址学徒：再看看第 3、4 张卡片，回来再拼！','网址小能手：大部分网址你都拼对了。','网址大师：协议、域名、路径一个字母都不错！'][st-1]}</p><p class="sub">拼对 ${gsc} / ${gr.length} 个网址</p><button class="btn hot" id="gAgain">再玩一次</button></div></div>`;
+ $('#gAgain').onclick=gStart}
+gStart();
+}
+</script>
+</body></html>

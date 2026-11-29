@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 NN 课 · 课题 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 本课专用样式写这里；颜色只用 lc.css 里的变量：--pink --orange --lemon --lime --blue --violet --aqua --sky --ink --soft --dk --well */
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="PREV_URL"><b>‹</b>第 PP 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="NEXT_URL"><b>›</b>第 XX 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-NN" style="--c:var(--lime)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 NN 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">孩子看得懂的课题大标题</h1>
+<p class="lead">两三句话：今天我们要弄清楚什么。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="插画描述">
+<rect width="500" height="400" fill="#ffe14d"/>
+<!-- 高饱和平涂插画，#1f1640 4px 描边；可以用 <use href="#bChat|#bCode|#bAgent" .../> 放角色 -->
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+<!-- 每道题一张卡：id = qNN-序号；图左（.box 可视化/可互动装置）文右（.kid 孩子语言 + .big 一句口诀） -->
+<article class="q" id="qNN-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">提纲里的问题原文？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+  <!-- 可视化：SVG 图、能点的小装置。答案类内容默认隐藏，点按钮后才出现 -->
+  <div class="row" style="margin-top:12px"><button class="btn hot" id="demoBtn">点一下看看</button><span class="note">提示</span></div>
+</div>
+<div class="kid"><p>用 7–15 岁能懂的话解释，<b>重点词加粗</b>。</p><p class="big disp">记住：一句口诀。</p></div></div></article>
+<!-- 全宽卡用 <div class="qb one">…</div> -->
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--orange)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="PREV_URL"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="NEXT_URL"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'短名'],[15,'短名'],[15,'短名'],0,[10,'短名'],[15,'短名'],[15,'短名']],'qNN-');
+
+/* 小装置脚本… */
+
+quiz($('#game'),{title:'游戏 · 名字',sub:'一句玩法说明',ask:'这张卡该选……',
+opts:[{k:'a',t:'选项 A',c:'#9be22d'},{k:'b',t:'选项 B',c:'#ff8fa3'}],
+badge:['1 星评语','2 星评语','3 星评语'],
+cards:[{q:'情境卡片',a:'a',why:'一句原因。'}]});
+}
+</script>
+</body></html>

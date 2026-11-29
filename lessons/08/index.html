@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 08 课 · 认识 Blender 与 Python · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 08 课专用 */
+.guess{font-weight:800;background:#fff;border-radius:18px;padding:10px 14px;margin-bottom:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--q) 50%,#fff)}
+.rv{animation:popIn .35s ease-out}
+.viz{display:block;width:100%;height:auto;background:#fff;border-radius:20px}
+.axb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.axb .btn{padding:6px 8px}
+.axb .bx{--b:#ff8f8f}.axb .by{--b:#8fe36b}.axb .bz{--b:#8fb4ff}
+.vd{margin-top:10px;border-radius:18px;padding:11px 15px;background:#fff;font-weight:800;min-height:48px}
+.vd.ok{background:var(--lime)}.vd.bad{background:#ffc2cf}
+.prims{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.prim{font:inherit;font-weight:900;font-size:15px;border:0;border-radius:18px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 10px;display:grid;justify-items:center;gap:2px;min-width:74px;box-shadow:0 4px 0 #e2dcf7;transition:transform .12s}
+.prim svg{width:40px;height:40px}
+.prim:hover{transform:translateY(-3px)}
+.code{background:#1d1235;color:#efeaff;border-radius:20px;padding:12px 14px;font:15px/1.65 ui-monospace,Menlo,monospace;box-shadow:6px 6px 0 var(--blue);white-space:pre;overflow-x:auto;margin:0}
+.code span{display:block;border-radius:6px;padding:0 6px}
+.code span.on{background:#ff3ea5;color:#fff}
+.code .k{color:#ff8fd0}.code .n{color:#ffd21f}.code .c{color:#a99fd0}
+.py{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.readout{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.readout span{background:#fff;border-radius:999px;padding:4px 12px;font-weight:900;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--pink);height:30px}
+.mini{font-size:13px;max-height:220px;overflow:auto}
+.tgl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.target{border-radius:24px;background:#fff;padding:14px;text-align:center}
+.target h3{font-size:26px}
+.knob{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.knob .btn{min-height:40px;padding:4px 12px}
+.knob b{min-width:3.2em;text-align:center;font:900 20px ui-monospace,Menlo,monospace;background:#fff;border-radius:12px;padding:4px 8px}
+@media(max-width:720px){.py,.tgl{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../07/"><b>‹</b>第 07 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../09/"><b>›</b>第 09 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-08" style="--c:var(--aqua)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 08 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">在电脑里搭积木：Blender 和 Python</h1>
+<p class="lead">Blender 是一个能在屏幕里做立体模型的工具，我们先学会分清前后、左右、上下，用方块、圆柱、圆锥搭出小房子。然后认识 Python：一行一行写清楚，电脑就会照着画。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="三根彩色坐标轴旁边有一座用方块和圆锥搭成的小房子，一条绿色小蛇举着代码">
+<rect width="500" height="400" fill="#c9b3ff"/>
+<polygon points="20,300 250,214 480,300 250,392" fill="#fff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/>
+<g stroke="#d9d3ee" stroke-width="2"><path d="M77 279 L307 365 M135 257 L365 343 M192 236 L422 322 M77 321 L307 235 M135 343 L365 257 M192 364 L422 278"/></g>
+<g stroke-width="7" stroke-linecap="round"><path d="M250 300 L372 344" stroke="#ff4d5e"/><path d="M250 300 L336 238" stroke="#2fb34a"/><path d="M250 300 L250 170" stroke="#2f6bff"/></g>
+<g font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#1f1640"><text x="378" y="358">X</text><text x="340" y="232">Y</text><text x="240" y="160">Z</text></g>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<polygon points="96,270 150,290 150,230 96,210" fill="#ffd21f"/>
+<polygon points="150,290 196,266 196,206 150,230" fill="#ffa25e"/>
+<polygon points="96,210 150,230 196,206 142,186" fill="#ffe680"/>
+<polygon points="92,212 150,232 200,206 146,128" fill="#ff3ea5"/>
+<polygon points="150,232 200,206 146,128" fill="#e0007f"/>
+</g>
+<g transform="translate(330 60)"><rect width="150" height="76" rx="18" fill="#1d1235" stroke="#1f1640" stroke-width="4"/><text x="14" y="32" font-family="Menlo,monospace" font-size="15" font-weight="700" fill="#ff8fd0">for i in</text><text x="14" y="58" font-family="Menlo,monospace" font-size="15" font-weight="700" fill="#ffd21f">range(3):</text></g>
+<path d="M392 236 C432 236 446 206 420 192 C396 178 376 198 396 214 C420 232 456 222 462 190 L456 150" fill="none" stroke="#1f1640" stroke-width="22" stroke-linecap="round"/>
+<path d="M392 236 C432 236 446 206 420 192 C396 178 376 198 396 214 C420 232 456 222 462 190 L456 150" fill="none" stroke="#9be22d" stroke-width="14" stroke-linecap="round"/>
+<ellipse cx="452" cy="140" rx="22" ry="17" fill="#9be22d" stroke="#1f1640" stroke-width="4"/><circle cx="446" cy="134" r="4" fill="#1f1640"/><circle cx="460" cy="134" r="4" fill="#1f1640"/><path d="M452 157 l-4 10 m4 -10 l4 10" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/>
+<use href="#bChat" x="20" y="40" width="96" height="112"/>
+<g fill="#ffd21f" stroke="#1f1640" stroke-width="3"><circle cx="440" cy="370" r="10"/><rect x="200" y="40" width="18" height="18" rx="4" transform="rotate(20 209 49)"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q08-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">屏幕上的前后、左右、上下怎么算？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<svg class="viz" viewBox="0 0 340 260" id="axSvg" role="img" aria-label="三根坐标轴和一个小方块，还有一颗要去的星星"></svg>
+<div class="axb">
+<button class="btn bx" data-m="x,-1">X −1</button><button class="btn by" data-m="y,-1">Y −1</button><button class="btn bz" data-m="z,-1">Z −1</button>
+<button class="btn bx" data-m="x,1">X +1</button><button class="btn by" data-m="y,1">Y +1</button><button class="btn bz" data-m="z,1">Z +1</button></div>
+<div class="readout"><span id="axPos">小方块在 (0, 0, 0)</span><button class="btn lem" id="axNew" style="min-height:36px;padding:2px 14px">换一颗星星</button></div>
+<div class="vd" id="axVd">按按钮移动小方块，把它送到星星那里！</div></div>
+<div class="kid"><p class="guess">先猜一猜：红、绿、蓝三根线，分别管哪个方向？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>在 Blender 里，空间有三根<b>坐标轴</b>：红色 <b>X</b> 管左右，绿色 <b>Y</b> 管前后，蓝色 <b>Z</b> 管上下。</p>
+<p>每个东西的位置都能写成三个数 <b>(x, y, z)</b>，像一个“地址”。(0, 0, 0) 是正中间的<b>原点</b>。</p>
+<p>按住鼠标中键拖动，能<b>转着看</b>；从不同方向看，东西的地址不会变。</p>
+<p class="big disp">记住：红 X 左右，绿 Y 前后，蓝 Z 上下。</p></div></div></div></article>
+
+<article class="q" id="q08-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">用哪些基本形能搭出小房子？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<svg class="viz" viewBox="0 0 320 240" role="img" aria-label="一座待搭建的小房子，虚线是还没放上去的部分">
+<g fill="none" stroke="#b9b2cc" stroke-width="3" stroke-dasharray="7 6"><rect x="196" y="62" width="22" height="44"/><polygon points="76,122 244,122 160,56"/><rect x="90" y="120" width="140" height="90"/><rect x="146" y="160" width="30" height="50"/><rect x="262" y="160" width="14" height="50"/><circle cx="269" cy="146" r="26"/></g>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<rect id="hp2" x="196" y="62" width="22" height="44" fill="#a46bff" style="display:none"/>
+<rect id="hp0" x="90" y="120" width="140" height="90" fill="#ffd21f" style="display:none"/>
+<polygon id="hp1" points="76,122 244,122 160,56" fill="#ff3ea5" style="display:none"/>
+<rect id="hp3" x="146" y="160" width="30" height="50" rx="4" fill="#38bdff" style="display:none"/>
+<rect id="hp4" x="262" y="160" width="14" height="50" fill="#c0703a" style="display:none"/>
+<circle id="hp5" cx="269" cy="146" r="26" fill="#9be22d" style="display:none"/></g>
+<rect x="10" y="210" width="300" height="12" rx="4" fill="#9be22d" stroke="#1f1640" stroke-width="3"/>
+</svg>
+<p style="font-weight:900;margin-top:10px" id="hAsk"></p>
+<div class="prims" id="prims"></div>
+<div class="vd" id="hVd">挑一个基本形放上去。</div></div>
+<div class="kid"><p class="guess">先猜一猜：一座小房子，最少要几种基本形才能搭出来？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>再复杂的模型，也常常是<b>简单形状拼起来</b>的。Blender 里按 <b>Shift + A</b>，在“网格”里能加：立方体、圆柱、圆锥、球……</p>
+<p>放进来以后用三个键改它：<b>G 移动</b>、<b>R 旋转</b>、<b>S 缩放</b>。墙是拉长的<b>立方体</b>，屋顶是 4 条边的<b>圆锥</b>，树是<b>圆柱</b>加<b>球</b>。</p>
+<p class="big disp">记住：复杂的东西 = 简单形状拼起来。</p></div></div></div></article>
+
+<article class="q" id="q08-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">顶点、边、面怎样改变外形？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row" id="selBtns"><button class="btn" data-s="v" aria-pressed="true">1 · 顶点</button><button class="btn" data-s="e" aria-pressed="false">2 · 边</button><button class="btn" data-s="f" aria-pressed="false">3 · 面</button></div>
+<svg class="viz" viewBox="0 0 320 260" id="cubeSvg" role="img" aria-label="一个可以拉动顶点、边或面的立方体" style="margin-top:10px"></svg>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="pullBtn">把选中的往上拉</button><button class="btn" id="resetBtn">复原</button><button class="btn lem" id="countBtn">数一数</button></div>
+<div class="vd" id="cubeVd">粉色是选中的部分。选一种，再往上拉看看。</div></div>
+<div class="kid"><p class="guess">先猜一猜：一个立方体有几个顶点、几条边、几个面？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p>模型是由<b>顶点</b>（小点）、<b>边</b>（连接两个点的线）、<b>面</b>（围起来的一块）组成的。立方体有 <b>8 个顶点、12 条边、6 个面</b>。</p>
+<p>按 <b>Tab</b> 进入编辑模式，按 <b>1、2、3</b> 选择点、边、面。动一个点，只有一个角变；动一个面，整块跟着走。</p>
+<p class="big disp">记住：点连成边，边围成面。</p></div></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="q08-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">Python 怎样指挥电脑画形状？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="row" id="progBtns" style="margin-bottom:10px"><button class="btn" data-p="0" aria-pressed="true">程序 A</button><button class="btn" data-p="1" aria-pressed="false">程序 B</button><button class="btn" data-p="2" aria-pressed="false">程序 C</button></div>
+<div class="py"><pre class="code mini" id="tCode"></pre>
+<svg class="viz" viewBox="0 0 240 240" id="tSvg" role="img" aria-label="小海龟画出的图形"></svg></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="tRun">运行</button><span class="note" id="tNote">先猜猜这段程序会画出什么，再按运行。</span></div></div>
+<div class="kid"><p class="guess">先猜一猜：电脑看到 <code>t.forward(100)</code> 会做什么？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p><b>Python</b> 是一种写给电脑看的语言。每一行是一句<b>命令</b>，电脑<b>从上往下、一行一行</b>照着做。</p>
+<p>小海龟程序里：<b>forward(100)</b> 是向前走 100 步，<b>left(90)</b> 是向左转 90 度。电脑不会猜你的心思，少写一行，形状就画不完。</p>
+<p>Blender 里也能写 Python，用命令一下子加出模型。</p>
+<p class="big disp">记住：电脑一行一行照着做。</p></div></div></div></article>
+
+<article class="q" id="q08-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">什么是变量和参数？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="ctl"><span>改变量 size（边长）：<b id="szN">80</b></span><input type="range" id="sz" min="30" max="140" step="10" value="80" aria-label="边长 size"></div>
+<div class="ctl"><span>改变量 color（颜色）</span><div class="row" id="colBtns"><button class="btn" data-c="orange" aria-pressed="true">orange</button><button class="btn" data-c="blue" aria-pressed="false">blue</button><button class="btn" data-c="green" aria-pressed="false">green</button></div></div>
+<div class="py"><pre class="code mini" id="vCode"></pre>
+<svg class="viz" viewBox="0 0 240 240" id="vSvg" role="img" aria-label="按变量画出的正方形"></svg></div>
+<div class="vd" id="vVd">拖一拖滑块，看看代码和图形哪里跟着变了。</div></div>
+<div class="kid"><p class="guess">先猜一猜：只改最上面一个数字，下面四条边会怎样？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p><b>变量</b>像一个<b>贴了名字的盒子</b>：<code>size = 80</code> 就是把 80 放进叫 size 的盒子。后面写 size，电脑就去盒子里拿数。改一次盒子，<b>所有用到它的地方一起变</b>。</p>
+<p><b>参数</b>是写在括号里、交给命令的要求：<code>forward(size)</code> 里的 size 告诉它走多远。Blender 里 <code>primitive_cube_add(size=2)</code> 的 size=2 也是参数。</p>
+<p class="big disp">记住：变量是有名字的盒子，参数是交给命令的要求。</p></div></div></div></article>
+
+<article class="q" id="q08-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">循环怎样少写重复指令？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="ctl"><span>要几座小房子？<b id="nhN">3</b></span><input type="range" id="nh" min="1" max="8" value="3" aria-label="房子数量"></div>
+<div class="py"><div><p class="note" style="font-weight:900">不用循环</p><pre class="code mini" id="noLoop"></pre></div>
+<div><p class="note" style="font-weight:900">用循环</p><pre class="code mini" id="yesLoop"></pre></div></div>
+<svg class="viz" viewBox="0 0 340 130" id="houses" role="img" aria-label="一排小房子" style="margin-top:10px"></svg>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="lRun">运行循环</button><button class="btn lem" id="lCount">数一数要写几行</button></div>
+<div class="readout" id="lStat"></div></div>
+<div class="kid"><p class="guess">先猜一猜：要画 100 座一样的小房子，难道要写 200 行吗？</p><button class="btn lem rvb">揭晓答案</button><div class="rv" hidden>
+<p><b>循环</b>就是告诉电脑：“下面这几行，<b>重复做 n 遍</b>。”<code>for i in range(5):</code> 就是做 5 遍。</p>
+<p>要重复的行要往里<b>缩进</b>（前面空 4 格），电脑才知道哪些是要重复的。房子从 3 座变 100 座，只要改一个数字。</p>
+<p>Blender 里：<code>for i in range(5): primitive_cube_add(location=(i*3, 0, 0))</code> 一下子排出 5 个方块。</p>
+<p class="big disp">记住：重复的事，交给循环。</p></div></div></div></article>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--lime)" id="game">
+<div class="gh"><div><h2 class="disp">游戏 · 小海龟闯关</h2><p>改两个数字，让小海龟画出目标形状！</p></div><div class="score"><span id="gLv">第 1 关</span><span id="gSc">过关 0</span></div></div>
+<div class="gb" id="gPlay"><div class="prog" id="gProg"></div>
+<div class="tgl"><div class="target"><p class="note">这一关的目标</p><h3 class="disp" id="gName"></h3><p class="note" id="gTip" style="margin-top:6px"></p>
+<pre class="code" id="gCode" style="text-align:left;margin-top:12px"></pre>
+<div class="knob"><span style="font-weight:900">重复次数</span><button class="btn" data-k="n,-1">−</button><b id="gN">2</b><button class="btn" data-k="n,1">＋</button></div>
+<div class="knob"><span style="font-weight:900">每次左转</span><button class="btn" data-k="a,-10">−10</button><button class="btn" data-k="a,-1">−1</button><b id="gA">10</b><button class="btn" data-k="a,1">＋1</button><button class="btn" data-k="a,10">＋10</button></div></div>
+<svg class="viz" viewBox="0 0 240 240" id="gSvg" role="img" aria-label="小海龟画图区，虚线是目标形状"></svg></div>
+<div class="fb" id="gFb" role="status"></div>
+<div class="row"><button class="btn hot" id="gRun">运行</button><button class="btn" id="gHint">给点提示</button><button class="btn" id="gSkip">跳过这关</button><button class="btn mnt" id="gNext" hidden>下一关</button></div></div>
+<div class="gb" id="gEnd" hidden></div></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../07/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../09/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'前后左右上下'],[15,'基本形'],[15,'点边面'],0,[10,'Python 画图'],[15,'变量参数'],[15,'循环']],'q08-');
+const ink='#1f1640';
+$$('.rvb').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.hidden=true});
+
+/* 斜着看的立体投影：X 向右下，Y 向右上（往里），Z 向上 */
+function P(x,y,z,k,ox,oy){return [ox+(x*0.95+y*0.5)*k,oy+(x*0.32-y*0.42-z)*k]}
+const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+
+/* 8-1 坐标轴 */
+const pos={x:0,y:0,z:0},STARS=[[2,1,1],[-1,2,0],[1,-2,2],[2,2,1],[-2,1,2]];let star=STARS[0],si=0;
+const K=26,OX=120,OY=150,pa=(x,y,z)=>P(x,y,z,K,OX,OY);
+function box(x,y,z,c){const v=(a,b,d)=>pa(x+a-.5,y+b-.5,z+d);
+return `<polygon points="${pts([v(0,0,0),v(1,0,0),v(1,0,1),v(0,0,1)])}" fill="${c[0]}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><polygon points="${pts([v(1,0,0),v(1,1,0),v(1,1,1),v(1,0,1)])}" fill="${c[1]}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><polygon points="${pts([v(0,0,1),v(1,0,1),v(1,1,1),v(0,1,1)])}" fill="${c[2]}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`}
+function drawAx(){let g='';for(let i=-3;i<=3;i++){const a=pa(i,-3,0),b=pa(i,3,0),c=pa(-3,i,0),d=pa(3,i,0);g+=`<path d="M${a}L${b}M${c}L${d}" stroke="#e2dcf7" stroke-width="2"/>`}
+const o=pa(0,0,0),ex=pa(3.4,0,0),ey=pa(0,3.4,0),ez=pa(0,0,3.6);
+g+=`<g stroke-width="5" stroke-linecap="round"><path d="M${o}L${ex}" stroke="#ff4d5e"/><path d="M${o}L${ey}" stroke="#2fb34a"/><path d="M${o}L${ez}" stroke="#2f6bff"/></g><g font-family="Fredoka,sans-serif" font-weight="700" font-size="18"><text x="${ex[0]+4}" y="${ex[1]+6}" fill="#ff4d5e">X</text><text x="${ey[0]+4}" y="${ey[1]}" fill="#2fb34a">Y</text><text x="${ez[0]-6}" y="${ez[1]-6}" fill="#2f6bff">Z</text></g>`;
+const sf=pa(star[0],star[1],0),sp=pa(star[0],star[1],star[2]+.5);
+const starSvg=`<ellipse cx="${sf[0]}" cy="${sf[1]}" rx="12" ry="5" fill="#1f164033"/><path d="M${sf}L${sp}" stroke="#a46bff" stroke-width="2" stroke-dasharray="4 4"/><path transform="translate(${sp[0]} ${sp[1]})" d="M0 -14 L4 -4 L14 -4 L6 3 L9 13 L0 7 L-9 13 L-6 3 L-14 -4 L-4 -4 Z" fill="#ffd21f" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const cubeSvg=box(pos.x,pos.y,pos.z,['#ffa25e','#ff7a1a','#ffd0a8']);
+const cd=pos.x-pos.y+pos.z,sd=star[0]-star[1]+star[2];
+g+=cd>=sd?starSvg+cubeSvg:cubeSvg+starSvg;
+$('#axSvg').innerHTML=g;$('#axPos').textContent=`小方块在 (${pos.x}, ${pos.y}, ${pos.z})`}
+$$('.axb .btn').forEach(b=>b.onclick=()=>{const [a,d]=b.dataset.m.split(',');pos[a]=Math.max(a==='z'?0:-3,Math.min(3,pos[a]+ +d));drawAx();
+const v=$('#axVd'),hit=pos.x===star[0]&&pos.y===star[1]&&pos.z===star[2];
+v.className='vd'+(hit?' ok':'');v.textContent=hit?`送到啦！星星的地址就是 (${star.join(', ')})：向右 ${star[0]}、向里 ${star[1]}、向上 ${star[2]}。`:({x:'X 动了：小方块在左右方向走。',y:'Y 动了：小方块在前后方向走。',z:'Z 动了：小方块在上下方向走。'})[a]});
+$('#axNew').onclick=()=>{si=(si+1)%STARS.length;star=STARS[si];$('#axVd').className='vd';$('#axVd').textContent='新星星出现了！再把小方块送过去。';drawAx()};drawAx();
+
+/* 8-2 搭小房子 */
+const PR={cube:['立方体','<path d="M20 4 L36 12 L36 28 L20 36 L4 28 L4 12 Z" fill="#ffd21f" stroke="#1f1640" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 12 L20 20 L36 12 M20 20 V36" fill="none" stroke="#1f1640" stroke-width="2.5"/>'],
+cyl:['圆柱','<ellipse cx="20" cy="31" rx="13" ry="5" fill="#a46bff" stroke="#1f1640" stroke-width="2.5"/><rect x="7" y="9" width="26" height="22" fill="#a46bff"/><path d="M7 9 V31 M33 9 V31" stroke="#1f1640" stroke-width="2.5"/><ellipse cx="20" cy="9" rx="13" ry="5" fill="#d3bcff" stroke="#1f1640" stroke-width="2.5"/>'],
+cone:['圆锥','<path d="M20 4 L34 31 A14 5 0 0 1 6 31 Z" fill="#ff3ea5" stroke="#1f1640" stroke-width="2.5" stroke-linejoin="round"/>'],
+ball:['球','<circle cx="20" cy="20" r="15" fill="#9be22d" stroke="#1f1640" stroke-width="2.5"/><path d="M11 14 Q14 9 20 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'],
+ring:['圆环','<ellipse cx="20" cy="22" rx="16" ry="9" fill="#38bdff" stroke="#1f1640" stroke-width="2.5"/><ellipse cx="20" cy="21" rx="6" ry="3" fill="#fff" stroke="#1f1640" stroke-width="2.5"/>']};
+const PARTS=[['墙身',['cube'],'对！拉长的立方体当墙。Blender 里：Shift + A → 网格 → 立方体，再按 S 缩放。','墙方方正正的，像哪个形状？'],
+['尖尖的屋顶',['cone'],'对！圆锥的边数改成 4，就变成四棱锥屋顶。','屋顶下面宽、上面尖……'],
+['烟囱',['cyl','cube'],'可以！细细的圆柱或小立方体都能当烟囱。','烟囱是细细长长的柱子。'],
+['门',['cube'],'对！一个压扁的立方体就是门。','门是一块扁扁的长方体。'],
+['树干',['cyl'],'对！细细的圆柱当树干。','树干是圆圆的柱子。'],
+['树冠',['ball'],'对！一个球就是圆滚滚的树冠。','树冠圆滚滚的。']];
+let hp=0;
+function drawHouse(){$('#hAsk').textContent=hp<PARTS.length?`第 ${hp+1} 块：「${PARTS[hp][0]}」用哪个基本形？`:'小房子搭好啦！一共只用了 4 种基本形。';
+PARTS.forEach((p,i)=>$('#hp'+i).style.display=i<hp?'':'none');
+$('#prims').innerHTML=hp<PARTS.length?Object.keys(PR).map(k=>`<button class="prim" data-k="${k}"><svg viewBox="0 0 40 40">${PR[k][1]}</svg>${PR[k][0]}</button>`).join(''):'<button class="btn hot" id="hAgain">再搭一次</button>';
+$$('#prims .prim').forEach(b=>b.onclick=()=>{const p=PARTS[hp],v=$('#hVd');if(p[1].includes(b.dataset.k)){v.className='vd ok';v.textContent=p[2];hp++;drawHouse()}else{v.className='vd bad';v.textContent=`「${PR[b.dataset.k][0]}」不太像哦。提示：${p[3]}`}});
+const ag=$('#hAgain');if(ag)ag.onclick=()=>{hp=0;$('#hVd').className='vd';$('#hVd').textContent='挑一个基本形放上去。';drawHouse()}}
+drawHouse();
+
+/* 8-3 顶点、边、面 */
+const CK=78,COX=70,COY=190,cp=(x,y,z)=>P(x,y,z,CK,COX,COY);
+let sel='v',lift=0;
+const V=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
+const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+const SELV={v:[5],e:[4,5],f:[4,5,6,7]};
+function drawCube(){const up=SELV[sel],pv=V.map((p,i)=>cp(p[0],p[1],p[2]+(up.includes(i)?lift*0.35:0)));
+const face=(ids,c)=>`<polygon points="${pts(ids.map(i=>pv[i]))}" fill="${c}" stroke="none"/>`;
+let g=face([0,1,5,4],'#ffd21f')+face([1,2,6,5],'#ffb020')+face([4,5,6,7],sel==='f'?'#ff3ea5':'#ffe680');
+E.forEach(([a,b])=>{const hid=a===3||b===3,on=sel==='e'&&((a===4&&b===5)||(a===5&&b===4));
+g+=`<line x1="${pv[a][0]}" y1="${pv[a][1]}" x2="${pv[b][0]}" y2="${pv[b][1]}" stroke="${on?'#ff3ea5':ink}" stroke-width="${on?8:hid?2:4}" ${hid?'stroke-dasharray="6 6" opacity=".5"':''} stroke-linecap="round"/>`});
+pv.forEach((p,i)=>{const on=sel==='v'&&i===5;g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${on?10:sel==='v'?6:4}" fill="${on?'#ff3ea5':'#fff'}" stroke="${ink}" stroke-width="3" ${i===3?'opacity=".5"':''}/>`});
+$('#cubeSvg').innerHTML=g}
+const SAY={v:['只动了 1 个顶点：一个角尖尖地翘起来，旁边的边和面被拉歪了。','这个角越拉越尖，像小山尖！'],e:['动了 1 条边（它的 2 个顶点一起动）：顶面斜了，像个坡屋顶。','坡越来越陡！'],f:['动了 1 个面（4 个顶点一起动）：整个方块长高了，形状还是方方的。','越拉越高，像一座小塔！']};
+$$('#selBtns .btn').forEach(b=>b.onclick=()=>{sel=b.dataset.s;lift=0;$$('#selBtns .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cubeVd').className='vd';$('#cubeVd').textContent='粉色是选中的部分。往上拉看看。';drawCube()});
+$('#pullBtn').onclick=()=>{lift=Math.min(3,lift+1);$('#cubeVd').className='vd ok';$('#cubeVd').textContent=SAY[sel][lift>1?1:0];drawCube()};
+$('#resetBtn').onclick=()=>{lift=0;$('#cubeVd').className='vd';$('#cubeVd').textContent='复原了，又是一个方方正正的立方体。';drawCube()};
+$('#countBtn').onclick=()=>{$('#cubeVd').className='vd ok';$('#cubeVd').textContent='数好了：立方体有 8 个顶点、12 条边、6 个面（虚线是藏在后面的）。'};
+drawCube();
+
+/* 小海龟：命令 -> 路径 */
+function walk(cmds,x,y){let a=0;const out=[[x,y]];cmds.forEach(c=>{if(c[0]==='f'){x+=Math.cos(a*Math.PI/180)*c[1];y-=Math.sin(a*Math.PI/180)*c[1];out.push([x,y])}else a+=c[1]});return out}
+const turtle=(x,y,a,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${-a})"><ellipse cx="-2" cy="0" rx="11" ry="9" fill="${c||'#2fb34a'}" stroke="${ink}" stroke-width="2.5"/><circle cx="12" cy="0" r="5" fill="#9be22d" stroke="${ink}" stroke-width="2.5"/></g>`;
+
+/* 8-4 Python 画图 */
+const PG=[{name:'正方形',x:70,y:175,c:[['f',100],['l',90],['f',100],['l',90],['f',100],['l',90],['f',100],['l',90]]},
+{name:'三角形',x:60,y:180,c:[['f',120],['l',120],['f',120],['l',120],['f',120],['l',120]]},
+{name:'五角星',x:45,y:140,c:[['f',150],['l',144],['f',150],['l',144],['f',150],['l',144],['f',150],['l',144],['f',150],['l',144]]}];
+let pg=0,tt;
+function codeOf(p){return ['<span class="c">import turtle</span>','<span>t = turtle.Turtle()</span>',...p.c.map(c=>`<span>t.${c[0]==='f'?'forward':'left'}(${c[1]})</span>`)].join('')}
+function showProg(n){const p=PG[pg];$('#tCode').innerHTML=codeOf(p);const path=walk(p.c,p.x,p.y);let a=0,k=0,seg=[path[0]];
+for(let i=0;i<n;i++){const c=p.c[i];if(c[0]==='f'){k++;seg.push(path[k])}else a+=c[1]}
+const cur=seg[seg.length-1];$('#tSvg').innerHTML=`<path d="M${pts(seg).replace(/ /g,' L')}" fill="none" stroke="#ff7a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`+turtle(cur[0],cur[1],a);
+$$('#tCode span').forEach((s,i)=>s.classList.toggle('on',n>0&&i===n+1))}
+$$('#progBtns .btn').forEach(b=>b.onclick=()=>{clearInterval(tt);pg=+b.dataset.p;$$('#progBtns .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#tNote').textContent='先猜猜这段程序会画出什么，再按运行。';showProg(0)});
+$('#tRun').onclick=()=>{clearInterval(tt);const p=PG[pg],done=()=>{$('#tNote').textContent=`画出来是：${p.name}！一共 ${p.c.length} 行命令。`};
+if(calm){showProg(p.c.length);done();return}let n=0;showProg(0);tt=setInterval(()=>{n++;showProg(n);if(n>=p.c.length){clearInterval(tt);done()}},450)};
+showProg(0);
+
+/* 8-5 变量和参数 */
+const COL={orange:'#ff7a1a',blue:'#2f6bff',green:'#2fb34a'};let vc='orange',vTouched=false;
+function drawVar(){const s=+$('#sz').value;$('#szN').textContent=s;
+$('#vCode').innerHTML=`<span><span class="k" style="display:inline;padding:0">size</span> = <span class="n" style="display:inline;padding:0">${s}</span></span><span><span class="k" style="display:inline;padding:0">color</span> = "${vc}"</span><span>t.color(color)</span>`+Array(4).fill('<span>t.forward(size)</span><span>t.left(90)</span>').join('');
+const x=120-s/2,y=120+s/2,p=walk([['f',s],['l',90],['f',s],['l',90],['f',s],['l',90],['f',s]],x,y);
+$('#vSvg').innerHTML=`<path d="M${pts(p).replace(/ /g,' L')}Z" fill="${COL[vc]}33" stroke="${COL[vc]}" stroke-width="5" stroke-linejoin="round"/>`+turtle(x,y,0)+`<text x="120" y="${y+22}" text-anchor="middle" font-size="14" font-weight="900" fill="#5b5275" font-family="PingFang SC,sans-serif">边长 ${s}</text>`;
+if(vTouched){$('#vVd').className='vd ok';$('#vVd').textContent='你只改了最上面的盒子，下面 4 行 forward(size) 全都跟着变了！'}}
+$('#sz').oninput=()=>{vTouched=true;drawVar()};
+$$('#colBtns .btn').forEach(b=>b.onclick=()=>{vc=b.dataset.c;vTouched=true;$$('#colBtns .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));drawVar()});drawVar();
+
+/* 8-6 循环 */
+let shown=0,lt,counted=false;
+function house(x){return `<g stroke="${ink}" stroke-width="3" stroke-linejoin="round"><rect x="${x}" y="70" width="30" height="34" fill="#ffd21f"/><polygon points="${x-4},72 ${x+34},72 ${x+15},46" fill="#ff3ea5"/><rect x="${x+11}" y="86" width="9" height="18" fill="#38bdff" stroke-width="2"/></g>`}
+function drawLoop(){const n=+$('#nh').value;$('#nhN').textContent=n;
+$('#noLoop').innerHTML=Array(n).fill('<span>draw_house()</span><span>t.forward(40)</span>').join('');
+$('#yesLoop').innerHTML=`<span><span class="k" style="display:inline;padding:0">for</span> i <span class="k" style="display:inline;padding:0">in</span> range(<span class="n" style="display:inline;padding:0">${n}</span>):</span><span>    draw_house()</span><span>    t.forward(40)</span>`;
+let g=`<rect x="4" y="104" width="332" height="10" rx="4" fill="#9be22d" stroke="${ink}" stroke-width="3"/>`;for(let i=0;i<Math.min(shown,n);i++)g+=house(14+i*40);
+$('#houses').innerHTML=g;
+if(counted)$('#lStat').innerHTML=`<span>不用循环：${2*n} 行</span><span>用循环：3 行</span><span>${n>1?'省了 '+(2*n-3)+' 行':'只有 1 座时差不多'}</span>`}
+$('#nh').oninput=()=>{shown=0;clearInterval(lt);drawLoop()};
+$('#lRun').onclick=()=>{clearInterval(lt);const n=+$('#nh').value;if(calm){shown=n;drawLoop();return}shown=0;drawLoop();lt=setInterval(()=>{shown++;drawLoop();$$('#yesLoop > span').forEach((s,i)=>s.classList.toggle('on',i>0&&shown<=n));if(shown>=n){clearInterval(lt);setTimeout(()=>$$('#yesLoop > span').forEach(s=>s.classList.remove('on')),400)}},450)};
+$('#lCount').onclick=()=>{counted=true;drawLoop()};drawLoop();
+
+/* 游戏：小海龟闯关 */
+const LV=[['三角形',3,120],['正方形',4,90],['五边形',5,72],['六边形',6,60],['八边形',8,45],['五角星',5,144],['十二边形',12,30]];
+let lv=0,gn=2,ga=10,score=0,res=[];
+function shapePath(n,a){const c=[];for(let i=0;i<n;i++){c.push(['f',100]);c.push(['l',a])}const p=walk(c,0,0);
+const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),w=Math.max(...xs)-Math.min(...xs)||1,h=Math.max(...ys)-Math.min(...ys)||1,s=180/Math.max(w,h);
+return p.map(q=>[20+(q[0]-Math.min(...xs))*s+(180-w*s)/2,20+(q[1]-Math.min(...ys))*s+(180-h*s)/2])}
+const dpath=p=>'M'+pts(p).replace(/ /g,' L');
+function gDraw(mine){const t=LV[lv];$('#gName').textContent=t[0];$('#gLv').textContent=`第 ${lv+1} / ${LV.length} 关`;$('#gSc').textContent=`过关 ${score}`;
+$('#gN').textContent=gn;$('#gA').textContent=ga;
+$('#gCode').innerHTML=`<span><span class="k" style="display:inline;padding:0">for</span> i <span class="k" style="display:inline;padding:0">in</span> range(<span class="n" style="display:inline;padding:0">${gn}</span>):</span><span>    t.forward(100)</span><span>    t.left(<span class="n" style="display:inline;padding:0">${ga}</span>)</span>`;
+$('#gProg').innerHTML=LV.map((x,k)=>`<i class="${k<res.length?(res[k]?'y':'n'):k===lv?'c':''}"></i>`).join('');
+let g=`<path d="${dpath(shapePath(t[1],t[2]))}" fill="none" stroke="#b9b2cc" stroke-width="4" stroke-dasharray="8 7" stroke-linejoin="round"/>`;
+if(mine)g+=`<path id="gLine" d="${dpath(shapePath(gn,ga))}" fill="none" stroke="#ff7a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+$('#gSvg').innerHTML=g;
+if(mine&&!calm){const l=$('#gLine'),L=l.getTotalLength();l.style.strokeDasharray=L;l.style.strokeDashoffset=L;l.getBoundingClientRect();l.style.transition='stroke-dashoffset 1.2s ease-out';l.style.strokeDashoffset=0}}
+function gReset(){gn=2;ga=10;$('#gTip').textContent='';$('#gSkip').hidden=false;$('#gFb').className='fb';$('#gNext').hidden=true;$('#gRun').disabled=false;gDraw(false)}
+$$('#game [data-k]').forEach(b=>b.onclick=()=>{const [k,d]=b.dataset.k.split(',');if(k==='n')gn=Math.max(1,Math.min(20,gn+ +d));else ga=Math.max(1,Math.min(359,ga+ +d));gDraw(false)});
+$('#gHint').onclick=()=>{const t=LV[lv];$('#gTip').textContent=t[0]==='五角星'?'星星要绕 2 圈：重复次数 × 角度 = 720。':`它有 ${t[1]} 条边；重复次数 × 角度 = 360（转一整圈）。`};
+$('#gRun').onclick=()=>{const t=LV[lv],ok=gn===t[1]&&(ga===t[2]||ga===360-t[2]);gDraw(true);const f=$('#gFb');
+if(ok){score++;res.push(true);f.className='fb on fy';f.textContent=`过关！range(${gn}) 加 left(${ga})，${gn} × ${ga} = ${gn*ga}，正好画出${t[0]}。`;$('#gRun').disabled=true;$('#gSkip').hidden=true;$('#gNext').hidden=false;$('#gNext').textContent=lv===LV.length-1?'看成绩':'下一关';gDraw(true);$('#gSc').textContent=`过关 ${score}`}
+else{f.className='fb on fn';f.textContent=gn!==t[1]?`差一点！数一数目标有几条边（几个尖），重复次数要一样。`:`边数对了！角度再调一调：转的总度数要${t[0]==='五角星'?'是 720':'是 360'}。`}};
+function gGo(){lv++;if(lv>=LV.length){const st=score>=7?3:score>=4?2:1;$('#gPlay').hidden=true;const e=$('#gEnd');e.hidden=false;e.innerHTML=`<div class="end card"><div class="stars" aria-label="${st} 颗星">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p class="tx">${['再看看第 5、6 题，小海龟等你回来！','画得不错，再试一次争取全过！','小海龟大师！循环和角度你都会了！'][st-1]}</p><p class="sub">过了 ${score} / ${LV.length} 关</p><button class="btn hot" id="gAgain">再玩一次</button></div>`;
+$('#gAgain').onclick=()=>{lv=0;score=0;res=[];e.hidden=true;$('#gPlay').hidden=false;gReset()};return}gReset()}
+$('#gNext').onclick=gGo;
+$('#gSkip').onclick=()=>{res.push(false);gGo()};
+gReset();
+}
+</script>
+</body></html>

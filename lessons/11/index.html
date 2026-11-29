@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 11 课 · Git 和 GitHub · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+/* 第 11 课：立项卡、拆任务、Git/GitHub 分拣、仓库文件树、本地↔云端、提交时间线、找回旧版本 */
+.ideas{display:flex;flex-wrap:wrap;gap:10px;min-height:120px;align-content:flex-start}
+.idea{background:#fff;border-radius:999px;padding:7px 16px;font-weight:800;box-shadow:0 4px 0 #e2dcf7;transform:rotate(var(--r,0deg))}
+.pcard{background:#fff;border-radius:24px;padding:16px 18px 18px;box-shadow:6px 6px 0 var(--orange);position:relative;animation:popIn .4s ease-out}
+.pcard h3{font-size:22px;margin-bottom:8px}
+.pcard dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 10px;font-size:16px}
+.pcard dt{font-weight:900;background:var(--lemon);border-radius:10px;padding:1px 8px;text-align:center;align-self:start}
+.pcard dd{margin:0;font-weight:700}
+.pcard .stamp{bottom:12px;right:12px;font-size:24px}
+.bigjob{border-radius:24px;padding:16px;background:var(--orange);color:var(--dk);font-weight:900;font-size:21px;text-align:center;box-shadow:0 6px 0 color-mix(in srgb,var(--orange) 60%,#1d1235)}
+.bits{display:grid;gap:8px;margin-top:12px}
+.bit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:9px 12px;box-shadow:0 4px 0 #e2dcf7;animation:popIn .35s ease-out}
+.bit b.n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--lemon);font-size:15px}
+.bit small{display:block;color:var(--soft);font-weight:700;font-size:14px}
+.bit .whom{display:flex;align-items:center;gap:4px;font-weight:900;font-size:14px}.bit .whom svg{width:30px;height:34px}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.gcol{border-radius:22px;padding:12px;min-height:170px;background:#fff}
+.gcol h3{display:flex;align-items:center;gap:8px;font-size:19px;margin-bottom:8px}
+.gcol h3 svg{width:46px;height:40px;flex:none}
+.gcol ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gcol li{border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;animation:popIn .35s ease-out}
+.gcol li small{display:block;font-weight:700;color:var(--soft)}
+.gcol.git li{background:color-mix(in srgb,var(--orange) 25%,#fff)}.gcol.hub li{background:color-mix(in srgb,var(--sky) 28%,#fff)}
+.jobs{display:flex;flex-wrap:wrap;gap:8px}
+.tree{display:grid;gap:6px;background:#fff;border-radius:22px;padding:12px}
+.fi{font:inherit;display:flex;align-items:center;gap:10px;border:0;background:transparent;text-align:left;padding:6px 10px;border-radius:14px;cursor:pointer;font-weight:800;font-size:17px;color:var(--ink);margin-left:calc(var(--d,0)*26px)}
+.fi:hover{background:var(--well)}
+.fi[aria-pressed=true]{background:var(--lemon)}
+.fi i{flex:none;width:34px;height:28px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;color:var(--dk);background:var(--k,#ddd);border:3px solid #1f1640}
+.fi i.fold{border-radius:4px 10px 7px 7px}
+.fi.hid{opacity:.7;font-style:italic}
+.info{margin-top:12px;border-radius:20px;padding:12px 16px;background:#fff;font-weight:700;min-height:84px;box-shadow:4px 4px 0 var(--lime)}
+.info h4{margin:0 0 2px;font-size:18px}
+.sync svg{width:100%;height:auto;display:block}
+.sync .pkt{transition:transform .9s ease-in-out,opacity .3s}
+.sync .broke{opacity:0;transition:opacity .3s}.sync.dead .broke{opacity:1}
+.sync.dead .lap{opacity:.35}
+.msgs{display:flex;flex-wrap:wrap;gap:8px}
+.cline{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding:14px 4px 6px;min-height:118px}
+.cn{flex:none;width:112px;text-align:center;position:relative;font-size:13px;font-weight:800;animation:popIn .35s ease-out}
+.cn:before{content:"";position:absolute;top:19px;left:-50%;right:50%;border-top:6px solid var(--violet);z-index:0}
+.cn:first-child:before{display:none}
+.cn .dot{position:relative;z-index:1;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--k,var(--lemon));border:4px solid #1f1640;display:grid;place-items:center;font-size:13px;font-weight:900}
+.cn.warn .dot{background:#ffc2cf}.cn.warn em{color:#d4006f}
+.cn em{display:block;font-style:normal;font-size:12px;color:var(--soft)}
+.cn.cur .dot{box-shadow:0 0 0 5px var(--pink)}
+.cn button{font:inherit;font-size:12px;font-weight:900;border:0;border-radius:999px;background:#fff;padding:3px 10px;margin-top:4px;cursor:pointer;box-shadow:0 3px 0 #e2dcf7}
+.cn button[aria-pressed=true]{background:var(--lemon)}
+.mini{border-radius:20px;overflow:hidden;background:#fff;border:4px solid #1f1640;box-shadow:5px 5px 0 var(--sky)}
+.mini .bar0{background:#1f1640;color:#fff;font:13px ui-monospace,Menlo,monospace;padding:4px 10px}
+.mini svg{display:block;width:100%;height:auto}
+.term.small{font-size:13px;padding:10px 14px;margin-top:12px}
+.term.small div{display:block}
+@media(max-width:600px){.gg{grid-template-columns:minmax(0,1fr)}.pcard dl{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../10/"><b>‹</b>第 10 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../12/"><b>›</b>第 12 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-11" style="--c:var(--orange)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">第 11 课 / 20 · 2 课时 · 80 分钟</span>
+<h1 class="disp">给作品装一台时光机：Git 和 GitHub</h1>
+<p class="lead">做一个作品之前，先把它"立项"、拆成小事；做的时候，每走一步就拍一张版本快照，再放到网上的仓库里。今天学会这一套，改坏了也不怕，随时能找回昨天那个好好的版本。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="电脑里的作品一格一格存成版本快照，再上传到云朵上的仓库，小码在旁边举着相机">
+<rect width="500" height="400" fill="#7fd8ff"/>
+<circle cx="70" cy="64" r="34" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4"><path d="M300 120 Q296 70 344 74 Q360 36 404 52 Q446 40 456 82 Q492 88 484 122 Z" fill="#fff" stroke-linejoin="round"/>
+<rect x="352" y="88" width="80" height="44" rx="8" fill="#a46bff"/><rect x="352" y="80" width="80" height="16" rx="6" fill="#ffd21f"/><rect x="384" y="96" width="16" height="14" rx="3" fill="#ffd21f"/></g>
+<text x="392" y="152" text-anchor="middle" font-size="18" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">GitHub 仓库</text>
+<rect x="0" y="318" width="500" height="82" fill="#9be22d" stroke="#1f1640" stroke-width="4"/>
+<g stroke="#1f1640" stroke-width="4"><rect x="34" y="196" width="150" height="100" rx="12" fill="#1f1640"/><rect x="46" y="208" width="126" height="76" rx="6" fill="#ff7cbd"/><path d="M20 296 H198 L186 316 H32 Z" fill="#ffd21f" stroke-linejoin="round"/></g>
+<rect x="60" y="222" width="70" height="10" rx="5" fill="#fff"/><rect x="60" y="240" width="96" height="8" rx="4" fill="#fff" opacity=".7"/><rect x="60" y="256" width="50" height="8" rx="4" fill="#fff" opacity=".7"/>
+<path d="M150 190 Q200 110 300 112" fill="none" stroke="#1f1640" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/><path d="M286 98 L304 112 L284 124" fill="none" stroke="#1f1640" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="40" y1="356" x2="300" y2="356" stroke="#1f1640" stroke-width="6" stroke-linecap="round"/>
+<g stroke="#1f1640" stroke-width="4" font-family="Fredoka,sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+<circle cx="60" cy="356" r="18" fill="#ff3ea5"/><circle cx="130" cy="356" r="18" fill="#ff7a1a"/><circle cx="200" cy="356" r="18" fill="#ffd21f"/><circle cx="270" cy="356" r="18" fill="#14d3c0"/></g>
+<g font-family="Fredoka,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1f1640"><text x="60" y="361">v1</text><text x="130" y="361">v2</text><text x="200" y="361">v3</text><text x="270" y="361">v4</text></g>
+<use href="#bCode" x="330" y="180" width="130" height="152"/>
+<g stroke="#1f1640" stroke-width="4"><rect x="300" y="240" width="56" height="40" rx="8" fill="#ff3ea5"/><circle cx="328" cy="260" r="11" fill="#fff"/><rect x="312" y="232" width="18" height="10" rx="3" fill="#ffd21f"/></g>
+<g fill="#ffd21f" stroke="#1f1640" stroke-width="3"><path d="M250 40 l6 12 l13 2 l-10 9 l3 13 l-12 -7 l-12 7 l3 -13 l-10 -9 l13 -2 z"/><circle cx="470" cy="250" r="9" fill="#ff7a1a"/></g>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="q11-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">什么是项目，为什么先立项？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">小明脑子里的点子到处乱飞：</p>
+<div class="ideas" id="ideas"></div>
+<div class="pcard" id="pcard" hidden><h3 class="disp">立项卡 · 太空接星星</h3><dl>
+<dt>做什么</dt><dd>一个网页小游戏：用方向键开飞船接星星</dd>
+<dt>给谁用</dt><dd>我们班同学，课间玩</dd>
+<dt>做到哪天</dt><dd>两周后的班会上展示</dd>
+<dt>怎样算完成</dt><dd>能玩、会计分、同学用网址就能打开</dd>
+<dt>先不做</dt><dd>排行榜、联网对战（以后再说）</dd></dl>
+<span class="stamp disp" id="pstamp">已立项</span></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="pBtn">帮他立项！</button><span class="note">把乱飞的点子收进一张卡</span></div></div>
+<div class="kid"><p><b>项目</b>就是：有一个清楚的目标，要分几步、花一段时间才能做完的一件事。比如做一个小游戏、办一次班级展览。</p><p><b>立项</b>就是开工前先写下：做什么、给谁用、哪天做完、怎样算完成，还有<b>哪些先不做</b>。</p><p>不立项，点子越想越多，永远做不完；立了项，大家朝同一个方向使劲。</p><p class="big disp">记住：先想清楚，再动手。</p></div></div></article>
+
+<article class="q" id="q11-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">怎样把项目拆成能接手的小事？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="bigjob disp">太空接星星小游戏（太大了，一口吃不下）</div>
+<div class="bits" id="bits"></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="splitBtn">拆一块下来</button><button class="btn" id="splitReset">重来</button><span class="note" id="splitNote">一共能拆成 5 块</span></div></div>
+<div class="kid"><p>大项目要<b>拆成小事</b>，像把一整块蛋糕切成小块，一块一块吃。</p><p>一件好的小事有三个特点：</p><ul class="steps"><li><i style="background:var(--lemon)">小</i>一个人一次就能做完</li><li><i style="background:var(--pink)">清楚</i>写明"做完是什么样子"</li><li><i style="background:var(--sky)">能接手</i>换一个同学拿到，也知道该干嘛</li></ul><p>"把游戏做好"就太大了，谁也接不住。</p><p class="big disp">记住：小到能做完，清楚到能接手。</p></div></div></article>
+
+<article class="q" id="q11-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">Git 和 GitHub 各负责什么？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:8px">这些活儿归谁？点一张，它会自己跑到正确的一边：</p>
+<div class="jobs" id="jobs"></div>
+<div class="gg"><div class="gcol git"><h3><svg viewBox="0 0 46 40"><rect x="3" y="4" width="40" height="26" rx="5" fill="#1f1640"/><rect x="8" y="9" width="30" height="16" rx="3" fill="#ff7a1a"/><path d="M0 32 H46 L42 38 H4 Z" fill="#ffd21f" stroke="#1f1640" stroke-width="2"/></svg>Git（在你的电脑里）</h3><ul id="gitList"></ul></div>
+<div class="gcol hub"><h3><svg viewBox="0 0 46 40"><path d="M8 32 Q2 32 3 24 Q4 17 12 18 Q14 6 26 8 Q36 8 37 18 Q45 18 44 26 Q43 32 36 32 Z" fill="#fff" stroke="#1f1640" stroke-width="3"/><rect x="16" y="18" width="14" height="10" rx="2" fill="#a46bff" stroke="#1f1640" stroke-width="2"/></svg>GitHub（在网上）</h3><ul id="hubList"></ul></div></div>
+<p class="res" id="jobRes"></p></div>
+<div class="kid"><p><b>Git 是一个软件</b>，装在你的电脑里，像一台"时光相机"：帮你给作品拍版本快照，记住每次改了什么。没网也能用。</p><p><b>GitHub 是一个网站</b>，像网上的"作品仓库大楼"：把你的仓库放到网上保存，让别人看到、一起改，还能把作品变成网址给大家看。</p><p>它们是好搭档：Git 在电脑上记录，GitHub 在网上存放和分享。</p><p class="big disp">记住：Git 管"记"，GitHub 管"放上网"。</p></div></div></article>
+
+<article class="q" id="q11-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">仓库里装着什么？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:8px">打开"太空接星星"的仓库，点每一样看看它是干嘛的：</p>
+<div class="tree" id="tree"></div>
+<div class="info" id="treeInfo"><h4>点左边的文件试试</h4>每个文件都有自己的工作。</div></div>
+<div class="kid"><p><b>仓库（repository，简称 repo）</b>就是一个项目的大文件夹，里面装着做这个作品需要的<b>所有文件</b>：网页、样式、代码、图片、说明书。</p><p>它和普通文件夹最大的不同：里面藏着一个 <b>.git</b> 小文件夹，存着这个项目<b>所有的历史版本</b>。</p><p>一个项目一个仓库，别把好几个作品塞进同一个仓库。</p><p class="big disp">记住：仓库 = 作品的全部文件 + 全部历史。</p></div></div></article>
+
+<article class="q" id="q11-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">本地保存和上传有什么区别？</h2><span class="min">10 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="sync" id="sync"><svg viewBox="0 0 480 230" role="img" aria-label="左边是电脑，右边是云端仓库，中间是一个可以飞过去的文件包">
+<g class="lap" stroke="#1f1640" stroke-width="4"><rect x="20" y="60" width="160" height="104" rx="12" fill="#1f1640"/><rect x="32" y="72" width="136" height="80" rx="6" fill="#fff"/><path d="M6 164 H194 L182 184 H18 Z" fill="#ffd21f" stroke-linejoin="round"/></g>
+<text x="100" y="212" text-anchor="middle" font-size="17" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">我的电脑（本地）</text>
+<text id="locV" x="100" y="110" text-anchor="middle" font-size="30" font-weight="700" fill="#ff3ea5" font-family="Fredoka,sans-serif">v1</text>
+<text id="locS" x="100" y="138" text-anchor="middle" font-size="14" font-weight="900" fill="#5b5275" font-family="PingFang SC,sans-serif">已保存</text>
+<g class="broke" stroke="#ff4d5e" stroke-width="10" stroke-linecap="round"><line x1="50" y1="78" x2="150" y2="150"/><line x1="150" y1="78" x2="50" y2="150"/></g>
+<path d="M296 150 Q280 150 282 130 Q284 110 306 112 Q312 76 352 80 Q384 76 392 108 Q420 106 420 130 Q420 150 400 150 Z" fill="#fff" stroke="#1f1640" stroke-width="4" stroke-linejoin="round"/>
+<text x="350" y="212" text-anchor="middle" font-size="17" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">GitHub（网上）</text>
+<text id="cloV" x="350" y="136" text-anchor="middle" font-size="30" font-weight="700" fill="#2f6bff" font-family="Fredoka,sans-serif">v1</text>
+<path d="M200 112 H270" stroke="#a46bff" stroke-width="5" stroke-dasharray="6 8" stroke-linecap="round"/>
+<g class="pkt" id="pkt" opacity="0"><rect x="196" y="92" width="34" height="40" rx="6" fill="#9be22d" stroke="#1f1640" stroke-width="3"/><path d="M204 106 H222 M204 116 H218" stroke="#1f1640" stroke-width="3" stroke-linecap="round"/></g>
+</svg></div>
+<div class="row"><button class="btn lem" id="sEdit">改一改作品</button><button class="btn mnt" id="sSave">本地保存并提交</button><button class="btn blu" id="sPush">上传 push</button><button class="btn hot" id="sBoom">电脑坏了！</button><button class="btn" id="sReset">重来</button></div>
+<div class="say" id="sSay" style="margin-top:12px">先点"改一改作品"，再试试别的按钮，看看两边的版本号怎么变。</div></div>
+<div class="kid"><p><b>本地保存</b>：作品存在<b>你自己的电脑</b>里。快，没网也行；可电脑丢了、坏了，作品就跟着没了，别人也看不到。</p><p><b>上传（push）</b>：把电脑里已经提交好的版本，复制一份送到 <b>GitHub 网上的仓库</b>。换台电脑、电脑坏了，都还在；同学也能看到。</p><p>只保存不上传，网上还是旧的；还没保存的东西，也传不上去。</p><p class="big disp">记住：保存在身边，上传到云端。</p></div></div></article>
+
+<article class="q" id="q11-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">什么是一次提交？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="slots">
+<div class="slot" style="--s:var(--orange)"><h3><i></i>① 我刚改了什么？</h3><div class="pieces" id="chgs"></div></div>
+<div class="slot" style="--s:var(--sky)"><h3><i></i>② 给这张快照写一句说明</h3><div class="msgs pieces" id="msgs"><span class="note">先选上面改了什么</span></div></div></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="cBtn" disabled>咔嚓！提交</button><span class="note">每提交一次，时间线上多一个点</span></div>
+<div class="cline" id="cline"></div>
+<div class="term small" id="cTerm"><p class="wait"><span class="dim">$</span> 还没有新提交<span class="cur"></span></p></div></div>
+<div class="kid"><p><b>一次提交（commit）</b>就是给作品<b>拍一张版本快照</b>，再写<b>一句说明</b>：这次改了什么。</p><p>Git 会记住这一刻所有文件的样子，还有你写的那句话、时间和作者。</p><p>说明要写清楚："加上计分板"一看就懂；"改了改"过几天连自己都看不懂。</p><p>什么时候提交？<b>完成一件小事、作品还能正常运行</b>的时候，就拍一张。</p><p class="big disp">记住：一件小事，一次提交，一句说明。</p></div></div></article>
+
+<article class="q" id="q11-7"><div class="qh"><span class="no disp">7</span><h2 class="disp">改错以后怎样找回？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:4px">糟糕！v4 换了新颜色以后，飞船和星星都不见了。点时间线上的点，找到好的那版：</p>
+<div class="cline" id="rline"></div>
+<div class="mini"><div class="bar0" id="rBar">正在看：v4（现在）</div><svg viewBox="0 0 400 170" id="rPrev" role="img" aria-label="游戏画面预览"></svg></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="rBtn" disabled>回到这一版</button><span class="note" id="rNote">先选一个旧版本看看</span></div>
+<div class="term small" id="rTerm"><p class="wait"><span class="dim">$</span> 等你找回…<span class="cur"></span></p></div></div>
+<div class="kid"><p>因为每次都<b>提交</b>过，Git 手里有一整排照片。改坏了，不用哭着重写：</p><ul class="steps"><li><i style="background:var(--lemon)">看</i>翻开历史（git log），读每一条说明</li><li><i style="background:var(--pink)">比</i>一版一版预览，找到最后一个好的</li><li><i style="background:var(--lime)">回</i>让文件回到那一版，再提交一次</li></ul><p>找回以后，坏掉的 v4 <b>也还留在历史里</b>，没有被删掉，以后还能回去看。</p><p>注意：从来没提交过的改动，Git 没拍到，就找不回来。</p><p class="big disp">记住：常提交，不怕改坏。</p></div></div></article>
+
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--lime)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../10/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../12/"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline,quiz,B}=LC;
+timeline($('[data-tl]'),[[10,'什么是项目'],[10,'拆成小事'],[10,'Git 和 GitHub'],[10,'仓库里有啥'],0,[10,'保存 vs 上传'],[15,'一次提交'],[15,'找回旧版']],'q11-');
+
+/* 1 立项 */
+const IDEAS=['做个游戏！','背景要是太空','要有排行榜','还能联网对战？','给同学玩','什么时候做完？','飞船接星星','会计分'];
+$('#ideas').innerHTML=IDEAS.map(t=>`<span class="idea" style="--r:${(Math.random()*10-5).toFixed(1)}deg">${t}</span>`).join('');
+$('#pBtn').onclick=()=>{const done=!$('#pcard').hidden;$('#ideas').hidden=!done;$('#pcard').hidden=done;$('#pstamp').classList.remove('on');
+ $('#pBtn').textContent=done?'帮他立项！':'回到乱飞的点子';if(!done)setTimeout(()=>$('#pstamp').classList.add('on'),350)};
+
+/* 2 拆任务 */
+const BITS=[['画好飞船和星星的图片','做完：images 文件夹里有两张图','bChat','我'],['写出网页骨架 index.html','做完：打开能看到黑色太空背景','bCode','小码帮忙'],['让飞船能左右移动','做完：按方向键，飞船会动','bCode','小码帮忙'],['星星往下掉，接到加 1 分','做完：左上角分数会变','bCode','小码帮忙'],['请 3 位同学试玩','做完：一张写着问题的清单','bChat','我']];
+let bi=0;function drawBits(){$('#bits').innerHTML=BITS.slice(0,bi).map((b,k)=>`<div class="bit"><b class="n">${k+1}</b><div>${b[0]}<small>${b[1]}</small></div><span class="whom"><svg viewBox="0 0 120 140"><use href="#${b[2]}"/></svg>${b[3]}</span></div>`).join('');
+ $('#splitBtn').disabled=bi>=BITS.length;$('#splitNote').textContent=bi>=BITS.length?'拆完啦！每块都小、清楚、能接手。':`还能再拆 ${BITS.length-bi} 块`}
+$('#splitBtn').onclick=()=>{bi++;drawBits()};$('#splitReset').onclick=()=>{bi=0;drawBits()};drawBits();$('#splitNote').textContent='一共能拆成 5 块';
+
+/* 3 Git / GitHub 分拣 */
+const JOBS=[['给作品拍版本快照','git','这就是"提交"'],['记住每次改了什么','git','历史藏在 .git 里'],['没有网也能用','git','它装在你电脑上'],['把仓库放到网上保存','hub','电脑坏了也不怕'],['让同学看到、一起改','hub','网上大家都能来'],['把作品变成网址给大家看','hub','GitHub Pages']];
+let jl=rnd(JOBS),jn=0;function drawJobs(){$('#jobs').innerHTML=jl.map((j,k)=>`<button class="pc2" data-j="${k}" style="--s:var(--lemon)">${j[0]}</button>`).join('');$('#gitList').innerHTML='';$('#hubList').innerHTML='';jn=0;$('#jobRes').textContent='';
+ $$('#jobs .pc2').forEach(b=>b.onclick=()=>{const j=jl[+b.dataset.j];b.remove();jn++;$(j[1]==='git'?'#gitList':'#hubList').insertAdjacentHTML('beforeend',`<li>${j[0]}<small>${j[2]}</small></li>`);
+ if(jn===jl.length){$('#jobRes').innerHTML='全部分好啦！ <button class="btn" id="jobAgain">再来一次</button>';$('#jobAgain').onclick=()=>{jl=rnd(JOBS);drawJobs()}}})}
+drawJobs();
+
+/* 4 仓库文件树 */
+const TREE=[[0,'fold','#ffd21f','space-game/','仓库本身','这一整个大文件夹就是仓库。名字最好用英文小写和短横线，网址里会用到它。'],
+[1,'','#ff7a1a','index.html','网页的骨架','浏览器打开网站时，最先找的就是它。页面上有哪些文字、按钮、图片，都写在这里。'],
+[1,'','#38bdff','style.css','网页的衣服','管颜色、大小、位置。想把背景换成太空黑，就改它。'],
+[1,'','#9be22d','game.js','网页的动作','让飞船动起来、星星掉下来、分数增加，都是它的工作。'],
+[1,'fold','#ffd21f','images/','图片收纳盒','飞船、星星这些图片放在这里，网页再去"拿"。'],
+[2,'','#ff3ea5','ship.png','一张图片','飞船的样子。名字别用中文和空格，网址里会出问题。'],
+[1,'','#a46bff','README.md','项目说明书','告诉别人：这是什么、怎么玩、谁做的。GitHub 会把它显示在仓库首页。'],
+[1,'fold','#ece8ff','.git/','时光机（平时看不见）','Git 把所有提交过的版本都存在这里。名字前面有个点，所以平时被藏起来了。千万别删它！']];
+$('#tree').innerHTML=TREE.map((t,k)=>`<button class="fi${t[3]==='.git/'?' hid':''}" style="--d:${t[0]}" data-t="${k}" aria-pressed="false"><i class="${t[1]}" style="--k:${t[2]}">${t[1]?'':t[3].split('.').pop().toUpperCase().slice(0,4)}</i>${t[3]}</button>`).join('');
+$$('#tree .fi').forEach(b=>b.onclick=()=>{const t=TREE[+b.dataset.t];$$('#tree .fi').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#treeInfo').innerHTML=`<h4>${t[3]} · ${t[4]}</h4>${t[5]}`});
+
+/* 5 本地 vs 上传 */
+let L=1,saved=true,C=1,commitV=1,dead=false;const sy=$('#sync');
+function sDraw(msg){$('#locV').textContent=dead?'?':'v'+L;$('#locS').textContent=dead?'':saved?'已保存':'没保存！';$('#cloV').textContent='v'+C;sy.classList.toggle('dead',dead);$('#sSay').textContent=msg;
+ ['#sEdit','#sSave','#sPush'].forEach(s=>$(s).disabled=dead)}
+$('#sEdit').onclick=()=>{if(saved)L++;saved=false;sDraw(`你在电脑上改出了 v${L}，但还没保存。现在停电的话，这次改动就没了。`)};
+$('#sSave').onclick=()=>{if(saved){sDraw('已经保存过了，先改一改再来。');return}saved=true;commitV=L;sDraw(`v${L} 存进了你的电脑（也提交成了一个版本）。可是看看右边：GitHub 上还是 v${C}，同学看到的还是旧的。`)};
+$('#sPush').onclick=()=>{if(!saved){sDraw('还有没保存的改动！先保存、提交，才能上传。');return}if(C===commitV){sDraw(`网上已经是最新的 v${C} 了，不用再传。`);return}
+ const p=$('#pkt');p.setAttribute('opacity','1');p.style.transform='translateX(0)';requestAnimationFrame(()=>requestAnimationFrame(()=>p.style.transform='translateX(110px)'));
+ setTimeout(()=>{p.setAttribute('opacity','0');p.style.transition='none';p.style.transform='translateX(0)';p.offsetWidth;p.style.transition='';C=commitV;sDraw(`上传成功！GitHub 上也是 v${C} 了。换一台电脑、给同学看，拿到的都是最新版。`)},calm?0:950)};
+$('#sBoom').onclick=()=>{dead=true;sDraw(C===L&&saved?`电脑坏了……别慌！GitHub 上有 v${C}，换台电脑下载回来就能接着做。`:`电脑坏了……GitHub 上只有 v${C}，比 v${L} 旧，没上传的那部分丢了。下次记得常上传！`)};
+$('#sReset').onclick=()=>{L=1;saved=true;C=1;commitV=1;dead=false;sDraw('先点"改一改作品"，再试试别的按钮，看看两边的版本号怎么变。')};
+
+/* 6 一次提交 */
+const CHG=[['加上计分板',['加上计分板：接到星星 +1 分','改了改','asdf']],['飞船改成红色',['飞船颜色从白色改成红色','更新','改东西了']],['修好飞船卡在墙边',['修复：飞船走到左边不再卡住','修bug','111']],['写好 README 说明书',['README：写上玩法和作者','文档','弄好了']]];
+const COLS=['#ff3ea5','#ff7a1a','#ffd21f','#9be22d','#38bdff','#a46bff','#14d3c0'];
+let commits=[['v1','页面骨架',0]],cc=-1,cm=-1;
+function drawLine(){$('#cline').innerHTML=commits.map((c,k)=>`<div class="cn${c[2]?' warn':''}${k===commits.length-1?' cur':''}" style="--k:${COLS[k%7]}"><div class="dot">${c[0]}</div>${c[1]}${c[2]?'<em>以后看不懂这次改了啥</em>':''}</div>`).join('');const cl=$('#cline');cl.scrollLeft=cl.scrollWidth}
+$('#chgs').innerHTML=CHG.map((c,k)=>`<button class="pc2" data-c="${k}" aria-pressed="false">${c[0]}</button>`).join('');
+$$('#chgs .pc2').forEach(b=>b.onclick=()=>{cc=+b.dataset.c;cm=-1;$$('#chgs .pc2').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const ms=rnd(CHG[cc][1].map((m,j)=>[m,j]));$('#msgs').innerHTML=ms.map(m=>`<button class="pc2" data-m="${m[1]}" aria-pressed="false">${m[0]}</button>`).join('');$('#cBtn').disabled=true;
+ $$('#msgs .pc2').forEach(x=>x.onclick=()=>{cm=+x.dataset.m;$$('#msgs .pc2').forEach(y=>y.setAttribute('aria-pressed',y===x));$('#cBtn').disabled=false})});
+$('#cBtn').onclick=()=>{if(cc<0||cm<0)return;const msg=CHG[cc][1][cm];commits.push(['v'+(commits.length+1),msg,cm>0]);drawLine();
+ const id=Math.random().toString(16).slice(2,9);$('#cTerm').innerHTML=`<div><span class="dim">$</span> git add .</div><div><span class="dim">$</span> git commit -m "${msg}"</div><div><span class="ok">✓</span> [main ${id}] ${msg}</div>`+(cm>0?'<div><span class="dim">小码：</span>这句说明太模糊啦，下次写清楚改了什么。</div>':'<div><span class="ok">✓</span> 说明写得很清楚！</div>');
+ cc=cm=-1;$$('#chgs .pc2').forEach(x=>x.setAttribute('aria-pressed','false'));$('#msgs').innerHTML='<span class="note">再选一件改动，继续提交</span>';$('#cBtn').disabled=true};
+drawLine();
+
+/* 7 找回 */
+const VERS=[['v1','页面骨架','c41d',{bg:'#1f1640',ship:0,stars:0,score:0}],['v2','加上飞船','8e2a',{bg:'#1f1640',ship:1,stars:0,score:0}],['v3','星星会掉下来','a3f9',{bg:'#1f1640',ship:1,stars:1,score:1}],['v4','换了新颜色','f07b',{bg:'#1f1640',ship:0,stars:0,score:0,broken:1}]];
+let hist=VERS.slice(),sel=-1;
+function scene(v){let s=`<rect width="400" height="170" fill="${v.broken?'#ffd21f':v.bg}"/>`;
+ if(v.broken)s+=`<rect x="0" y="0" width="400" height="170" fill="#ff3ea5" opacity=".55"/><text x="200" y="92" text-anchor="middle" font-size="26" font-weight="900" fill="#1f1640" font-family="PingFang SC,sans-serif">飞船和星星都不见了！</text>`;
+ else{for(let k=0;k<14;k++)s+=`<circle cx="${(k*67)%390+8}" cy="${(k*41)%160+6}" r="2" fill="#fff" opacity=".7"/>`;
+  if(v.stars)s+=[[80,40],[200,70],[310,30]].map(p=>`<path d="M${p[0]} ${p[1]-12} l4 8 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1 z" fill="#ffd21f" stroke="#1f1640" stroke-width="2"/>`).join('');
+  if(v.ship)s+=`<path d="M200 118 L222 156 H178 Z" fill="#ff3ea5" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="194" y="156" width="12" height="8" fill="#ff7a1a"/>`;
+  if(v.score)s+=`<text x="14" y="26" font-size="18" font-weight="700" fill="#9be22d" font-family="Fredoka,sans-serif">分数 3</text>`;
+  if(!v.ship&&!v.stars)s+=`<text x="200" y="92" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="PingFang SC,sans-serif">（只有一片太空背景）</text>`}
+ $('#rPrev').innerHTML=s}
+function rDraw(){const cur=hist.length-1;$('#rline').innerHTML=hist.map((h,k)=>`<div class="cn${h[3].broken?' warn':''}${k===cur?' cur':''}" style="--k:${COLS[k%7]}"><div class="dot">${h[0]}</div>${h[1]}<em>${h[2]}</em><button data-v="${k}" aria-pressed="${k===sel}">看看</button></div>`).join('');
+ $$('#rline button').forEach(b=>b.onclick=()=>{sel=+b.dataset.v;const h=hist[sel];scene(h[3]);$('#rBar').textContent=`正在看：${h[0]} · ${h[1]}${sel===hist.length-1?'（现在）':''}`;
+  const isCur=sel===hist.length-1;$('#rBtn').disabled=isCur;$('#rNote').textContent=isCur?'这就是现在的样子':h[3].broken?'这版是坏的，再往前找找':h[3].stars?'这版飞船和星星都在！':'这版能用，但东西还不全';rDraw()});
+ const cl=$('#rline');cl.scrollLeft=cl.scrollWidth}
+$('#rBtn').onclick=()=>{if(sel<0)return;const h=hist[sel],n='v'+(hist.length+1),id=Math.random().toString(16).slice(2,6);
+ $('#rTerm').innerHTML=`<div><span class="dim">$</span> git log --oneline</div>${hist.slice().reverse().map(x=>`<div>&nbsp;&nbsp;${x[2]} ${x[1]}</div>`).join('')}<div><span class="dim">$</span> git checkout ${h[2]} -- .</div><div><span class="dim">$</span> git commit -m "回到${h[0]}：${h[1]}"</div><div><span class="ok">✓</span> 找回啦！坏掉的那版也还在历史里。</div>`;
+ hist.push([n,'回到'+h[0],id,h[3]]);sel=hist.length-1;scene(h[3]);$('#rBar').textContent=`正在看：${n} · 回到${h[0]}（现在）`;$('#rBtn').disabled=true;$('#rNote').textContent='历史多了一个点，什么都没丢';rDraw()};
+scene(VERS[3][3]);rDraw();
+
+quiz($('#game'),{title:'游戏 · 小项目值日生',sub:'看看情境，这时候最该做哪一步？',ask:'这时候应该……',
+opts:[{k:'a',t:'立项 / 拆小事',c:'#ffd21f'},{k:'b',t:'提交一个版本',c:'#ff8fc8'},{k:'c',t:'上传到 GitHub',c:'#7fd8ff'},{k:'d',t:'找回旧版本',c:'#9be22d'}],
+badge:['项目新手：再看看上面的卡片，回来再挑战！','靠谱组员：大部分时候你都知道下一步。','项目队长：立项、提交、上传、找回，全都拿得稳！'],
+cards:[{q:'刚想到要做一个"班级图书角网站"，可还不知道要做哪些页面。',a:'a',why:'先立项，想清楚做什么、给谁用、怎样算完成，再拆成小事。'},
+{q:'三个同学一起做项目，谁也不知道自己该干什么。',a:'a',why:'把项目拆成小事，每件写清"做完是什么样子"，大家就能分头接手。'},
+{q:'老师问："这个作品做完是什么样子？给谁用？哪天交？"',a:'a',why:'这些正是立项卡要写的内容。'},
+{q:'首页标题终于做好了，效果很棒，你想留住这一刻。',a:'b',why:'完成一件小事、作品还能正常运行，就提交一个版本。'},
+{q:'你修好了"按钮点了没反应"的问题。',a:'b',why:'修好一个问题就是一件小事，提交并写清楚"修复：按钮能点了"。'},
+{q:'README 说明书写好了玩法和作者。',a:'b',why:'说明书也是作品的一部分，写好就提交。'},
+{q:'你已经提交了 3 次，想让在家的同桌打开 GitHub 就能看到。',a:'c',why:'提交只存在你电脑里，上传（push）后网上的仓库才会更新。'},
+{q:'电脑明天要送去修，你担心作品会丢。',a:'c',why:'上传到 GitHub，网上就有一份，电脑坏了也能找回来。'},
+{q:'改了颜色以后整个页面全乱了，而上一次提交时还好好的。',a:'d',why:'翻开历史，回到上一个好的版本，坏的那版也还留着。'},
+{q:'不小心删掉了 images 文件夹，好在上一次提交里还有它。',a:'d',why:'提交过的东西 Git 都记得，可以把它找回来。'}]});
+}
+</script>
+</body></html>
