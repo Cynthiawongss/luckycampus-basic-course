@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加餐课 · AI 术语小词典 · Lucky Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lc.css">
+<style>
+.lv2{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:1px 8px;background:var(--violet);color:#fff;vertical-align:2px;margin-left:4px}
+.termrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.termrow .tg{font-size:14px;padding:4px 12px;background:#fff;box-shadow:0 3px 0 #e2dcf7}
+/* 1 训练小实验 */
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pic{font:inherit;border:0;border-radius:20px;background:#fff;cursor:pointer;padding:8px 6px 10px;display:grid;justify-items:center;gap:4px;box-shadow:0 5px 0 #e2dcf7;font-weight:900;font-size:15px;color:var(--ink)}
+.pic svg{width:64px;height:64px}
+.pic .lb{border-radius:999px;padding:1px 10px;background:#ece8ff;min-width:3.4em}
+.pic.cat .lb{background:var(--orange)}.pic.dog .lb{background:var(--sky)}
+.brain{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:24px;padding:14px;box-shadow:5px 5px 0 var(--pink)}
+.brain svg{width:96px;height:96px}
+.meterbar{height:16px;border-radius:999px;background:#ece8ff;overflow:hidden;margin-top:6px}
+.meterbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--orange));transition:width .5s}
+/* 2 Token 切切机 */
+.tkin{width:100%;font:inherit;font-size:18px;font-weight:700;border:3px solid var(--dk);border-radius:18px;padding:10px 14px;background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:52px;align-content:flex-start}
+.chip2{border-radius:12px;padding:6px 10px;font-weight:900;font-size:18px;color:var(--dk);background:var(--t);box-shadow:0 4px 0 color-mix(in srgb,var(--t) 60%,#1d1235);animation:popIn .3s ease-out}
+.tkn{margin-top:10px;font-weight:900;font-size:18px}
+.tkn b{font-family:"Fredoka",system-ui,sans-serif;font-size:30px;color:var(--pink)}
+/* 3 上下文记忆条 */
+.ctxwin{position:relative;border-radius:24px;background:#fff;padding:12px;display:grid;gap:8px;box-shadow:5px 5px 0 var(--lemon)}
+.msg{border-radius:16px;padding:8px 12px;font-weight:800;font-size:16px;transition:opacity .4s,filter .4s}
+.msg.me{background:var(--lemon);justify-self:end;max-width:85%}
+.msg.ai{background:#ece8ff;justify-self:start;max-width:85%}
+.msg.gone{opacity:.28;filter:blur(1px)}
+.msg.gone:after{content:" · 已经忘了";font-size:12px;color:var(--soft)}
+.wintag{font-size:13px;font-weight:900;color:var(--soft)}
+/* 4 能力机 */
+.mach{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.mach .col{display:grid;gap:8px}
+.mach .col b{font-size:14px;color:var(--soft);text-align:center}
+.io{font:inherit;font-weight:900;font-size:17px;border:0;border-radius:18px;padding:10px;background:#fff;cursor:pointer;box-shadow:0 4px 0 #e2dcf7;color:var(--ink)}
+.io[aria-pressed=true]{background:var(--s);box-shadow:0 4px 0 color-mix(in srgb,var(--s) 60%,#1d1235)}
+.mach svg{width:80px;height:80px}
+.machout{margin-top:12px;border-radius:22px;padding:12px 16px;background:#fff;font-weight:800;font-size:17px;min-height:70px;box-shadow:5px 5px 0 var(--violet)}
+.machout .tg{background:var(--violet);color:#fff;margin-right:6px}
+/* 5 Agent */
+.taskc{border-radius:20px;background:var(--lemon);padding:10px 14px;font-weight:900;font-size:17px;color:var(--dk)}
+.alog{display:grid;gap:8px;margin-top:12px}
+.astep{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border-radius:18px;padding:10px 12px;font-weight:700;box-shadow:0 4px 0 #e2dcf7;animation:popIn .35s ease-out}
+.astep i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--s);color:var(--dk)}
+.astep .tg{font-size:13px;padding:2px 10px;background:var(--s);margin-left:4px}
+.permask{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* 6 幻觉侦探 */
+.qask{font-weight:900;font-size:18px;margin-bottom:8px}
+.sents{display:grid;gap:8px}
+.sent2{font:inherit;text-align:left;font-weight:800;font-size:17px;border:3px solid transparent;border-radius:18px;padding:10px 14px;background:#fff;cursor:pointer;box-shadow:0 4px 0 #e2dcf7;color:var(--ink)}
+.sent2.ok{border-color:var(--lime)}.sent2.bad{border-color:var(--pink);background:#ffe3ee}
+.sent2:disabled{cursor:default}
+.dres{margin-top:10px;border-radius:18px;padding:10px 14px;font-weight:800;animation:popIn .35s ease-out}
+/* 小词典墙 */
+.dfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.dfil .btn[aria-pressed=true]{--b:var(--dk);color:#fff}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.fc{font:inherit;border:0;padding:0;background:none;cursor:pointer;perspective:800px;min-height:170px;text-align:left;color:var(--ink)}
+.fc .in{position:relative;display:block;width:100%;height:100%;min-height:170px;transition:transform .45s;transform-style:preserve-3d}
+.fc.on .in{transform:rotateY(180deg)}
+.fc .fr,.fc .bk{position:absolute;inset:0;border-radius:24px;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:6px}
+.fc .fr{background:var(--s);box-shadow:0 6px 0 color-mix(in srgb,var(--s) 60%,#1d1235);justify-content:center;align-items:center;text-align:center}
+.fc .fr b{font-size:24px;font-weight:900;color:var(--dk);line-height:1.2}
+.fc .fr span{font-family:"Fredoka",system-ui,sans-serif;font-size:15px;color:var(--dk);opacity:.75}
+.fc .fr small{position:absolute;left:12px;top:10px;font-size:12px;font-weight:900;background:#fff;border-radius:999px;padding:1px 8px}
+.fc .bk{background:#fff;transform:rotateY(180deg);box-shadow:0 6px 0 color-mix(in srgb,var(--s) 60%,#1d1235);border:3px solid var(--s);font-size:15px;line-height:1.55}
+.fc .bk b{font-size:17px}
+@media(prefers-reduced-motion:reduce){.fc .in{transition:none}}
+@media(max-width:720px){.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.mach{grid-template-columns:minmax(0,1fr)}.mach svg{justify-self:center;transform:rotate(90deg)}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t"><span class="lk"><i>L</i><i>u</i><i>c</i><i>k</i><i>y</i></span> Campus</span></a>
+<nav class="tabs" aria-label="课程导航">
+<a class="tab nav" href="../02/"><b>‹</b>第 02 课</a>
+<a class="tab nav home" href="../../"><b>☰</b>课程目录</a>
+<a class="tab nav" href="../03-05/#lesson-3"><b>›</b>第 03 课</a>
+</nav></div></header>
+
+<main>
+<section class="view" data-key="lesson-glossary" style="--c:var(--lime)">
+<div class="hero band"><div class="herogrid">
+<div><span class="chip">加餐课 · 入门阶段 · 2 课时 · 80 分钟</span>
+<h1 class="disp">AI 术语小词典：听懂 AI 世界的"黑话"</h1>
+<p class="lead">Token、Agent、提示词、幻觉……大人聊 AI 时满嘴新词。今天我们把 26 个最常用的词，一个个变成看得见、玩得动的小实验。学完以后，你就能听懂，也能讲给别人听。</p></div>
+<div class="art"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="一本打开的大词典，书页上飞出 Token、Agent、提示词、幻觉等词卡，小聊和小码在两边翻看">
+<rect width="500" height="400" fill="#9be22d"/>
+<circle cx="430" cy="64" r="36" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
+<g fill="#fff"><circle cx="70" cy="50" r="5"/><circle cx="250" cy="30" r="4"/><circle cx="360" cy="150" r="4"/></g>
+<g stroke="#1f1640" stroke-width="4" stroke-linejoin="round">
+<path d="M90 270 Q170 240 250 270 Q330 240 410 270 L410 360 Q330 330 250 360 Q170 330 90 360 Z" fill="#fff"/>
+<path d="M250 270 V360" fill="none"/>
+<path d="M90 360 Q170 330 250 360 Q330 330 410 360 L410 372 Q330 344 250 372 Q170 344 90 372 Z" fill="#ff3ea5"/>
+</g>
+<g stroke="#1f1640" stroke-width="3" fill="none" opacity=".5"><path d="M115 290 Q170 272 230 292M115 310 Q170 292 230 312M270 292 Q330 272 385 290M270 312 Q330 292 385 310"/></g>
+<g font-family="Fredoka,PingFang SC,sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#1f1640" stroke-width="3">
+<g transform="rotate(-10 150 180)"><rect x="96" y="160" width="108" height="40" rx="12" fill="#38bdff" stroke="#1f1640"/><text x="150" y="188" stroke="none">Token</text></g>
+<g transform="rotate(8 300 120)"><rect x="246" y="100" width="108" height="40" rx="12" fill="#ff7a1a" stroke="#1f1640"/><text x="300" y="128" stroke="none">Agent</text></g>
+<g transform="rotate(-4 380 220)"><rect x="330" y="200" width="100" height="40" rx="12" fill="#ffd21f" stroke="#1f1640"/><text x="380" y="228" stroke="none">幻觉</text></g>
+<g transform="rotate(6 200 100)"><rect x="150" y="80" width="100" height="40" rx="12" fill="#a46bff" stroke="#1f1640"/><text x="200" y="108" stroke="none" fill="#fff">提示词</text></g>
+</g>
+<g stroke="#1f1640" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" fill="none"><path d="M170 260 Q160 230 150 205M250 262 Q280 190 298 145M330 262 Q360 250 372 244M220 262 Q205 170 200 125"/></g>
+<use href="#bChat" x="10" y="250" width="86" height="100"/>
+<use href="#bCode" x="404" y="252" width="86" height="100"/>
+</svg></div></div>
+<div class="tl"><h3>今天的 80 分钟（点一下跳到那一段）</h3><div class="tlrow" data-tl></div></div></div>
+
+<div class="band"><div class="qs">
+
+<article class="q" id="qg-1"><div class="qh"><span class="no disp">1</span><h2 class="disp">AI 是怎么"学会"东西的？</h2><span class="min">12 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">训练小实验：先给每张图贴上标签（点一下换标签），再按"开始训练"。</p>
+<div class="pics" id="pics"></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="trainBtn">开始训练</button><button class="btn" id="testBtn" disabled>拿一张新图考考它</button></div>
+<div class="brain"><svg viewBox="0 0 96 96" aria-hidden="true"><g stroke="#1f1640" stroke-width="3"><line x1="18" y1="24" x2="48" y2="20"/><line x1="18" y1="24" x2="48" y2="48"/><line x1="18" y1="48" x2="48" y2="20"/><line x1="18" y1="48" x2="48" y2="76"/><line x1="18" y1="72" x2="48" y2="48"/><line x1="18" y1="72" x2="48" y2="76"/><line x1="48" y1="20" x2="80" y2="48"/><line x1="48" y1="48" x2="80" y2="48"/><line x1="48" y1="76" x2="80" y2="48"/></g><g stroke="#1f1640" stroke-width="3" id="nodes"><circle cx="18" cy="24" r="8" fill="#fff"/><circle cx="18" cy="48" r="8" fill="#fff"/><circle cx="18" cy="72" r="8" fill="#fff"/><circle cx="48" cy="20" r="8" fill="#fff"/><circle cx="48" cy="48" r="8" fill="#fff"/><circle cx="48" cy="76" r="8" fill="#fff"/><circle cx="80" cy="48" r="9" fill="#fff"/></g></svg>
+<div><b class="disp" style="font-size:20px">模型的"学习进度"</b><div class="meterbar"><i id="meter"></i></div><p id="brainSay" style="margin-top:8px;font-weight:800">还没开始学，它现在什么都不懂。</p></div></div>
+</div>
+<div class="kid"><p><b>人工智能（AI）</b>：让电脑做原来只有人会做的事，比如听懂话、认出图。</p><p>它不是天生就会。先要有很多<b>数据</b>（例子），人给例子贴上答案，叫<b>数据标注</b>；AI 看成千上万个例子、自己找规律，叫<b>训练</b>；学完得到的"AI 大脑"，叫<b>模型</b>。</p><p>这种"从例子里学"的办法叫<b>机器学习</b><span class="lv2">13+</span>。很多模型的样子像一张连起来的网，叫<b>神经网络</b><span class="lv2">13+</span>。</p><p>标签贴错了，AI 也会跟着学错。试试故意贴错一张！</p><p class="big disp">记住：例子喂得好，AI 才学得好。</p>
+<div class="termrow"><span class="tg">人工智能</span><span class="tg">数据</span><span class="tg">数据标注</span><span class="tg">训练</span><span class="tg">模型</span><span class="tg">机器学习</span><span class="tg">神经网络</span></div></div></div></article>
+
+<article class="q" id="qg-2"><div class="qh"><span class="no disp">2</span><h2 class="disp">Token 是什么？</h2><span class="min">13 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">Token 切切机：输入一句话，看看 AI 会把它切成几块。</p>
+<input class="tkin" id="tkIn" value="我今天想让AI帮我写一首关于小猫的诗" aria-label="输入一句话">
+<div class="row" style="margin-top:10px"><button class="btn hot" id="tkBtn">切一切</button><button class="btn" data-tk="Hello, I love playing football!">试试英文</button><button class="btn" data-tk="人工智能真有趣😀">试试表情</button></div>
+<div class="chips" id="chips"></div>
+<p class="tkn" id="tkn"></p>
+<p class="note">这里是示意：每个 AI 的切法都不一样，中文常常一两个字一块。</p>
+</div>
+<div class="kid"><p>AI 读字不是一个字一个字地看，而是先把句子切成一粒粒小积木，每一粒叫一个 <b>Token</b>（中文叫"词元"）。</p><p>它<b>读的时候</b>按 Token 读，<b>写的时候</b>也是一个 Token 一个 Token 往外"蹦"，所以你会看到回答一点点冒出来。</p><p>用 AI 常常是<b>按 Token 算钱</b>的；一次能读多少，也按 Token 算。</p><p class="big disp">记住：Token 是 AI 吃字的小积木。</p>
+<div class="termrow"><span class="tg">Token（词元）</span></div></div></div></article>
+
+<article class="q" id="qg-3"><div class="qh"><span class="no disp">3</span><h2 class="disp">提示词和上下文是什么？</h2><span class="min">15 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">上下文记忆条：这个 AI 只记得最近 <b>4 句</b>。一句一句往下聊，最后再问它"我叫什么？"</p>
+<div class="ctxwin" id="ctx"></div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="ctxMore">再聊一句</button><button class="btn hot" id="ctxAsk">问：我叫什么名字？</button><button class="btn" id="ctxRe">重来</button></div>
+<p class="wintag" id="ctxTag" style="margin-top:8px"></p>
+</div>
+<div class="kid"><p><b>大语言模型</b>：读过超多文字、特别会"接话"的模型。ChatGPT 背后就是它。</p><p>你对它说的话、下的指令，叫<b>提示词</b>。说得越清楚，它做得越好。</p><p>它在这次聊天里"还记得"的内容，叫<b>上下文</b><span class="lv2">13+</span>。能记住的长度有上限，聊得太久，最前面的就会被挤出去、忘掉。</p><p>所以重要的事，过一会儿要<b>再提醒它一次</b>。</p><p class="big disp">记住：提示词要说清，重要的事要重提。</p>
+<div class="termrow"><span class="tg">大语言模型</span><span class="tg">提示词</span><span class="tg">上下文</span></div></div></div>
+<p class="note" style="padding:0 28px 16px">课间休息 · 下面进入第 2 课时</p></article>
+
+<article class="q" id="qg-4"><div class="qh"><span class="no disp">4</span><h2 class="disp">AI 还会哪些本领？</h2><span class="min">12 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">AI 能力机：选"放进去什么"和"变出来什么"，看看这叫什么本领。</p>
+<div class="mach">
+<div class="col"><b>放进去</b><div id="inBtns" style="display:grid;gap:8px"></div></div>
+<svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#1f1640" stroke-width="4" stroke-linejoin="round"><rect x="10" y="16" width="60" height="48" rx="12" fill="#a46bff"/><circle cx="30" cy="38" r="6" fill="#fff"/><circle cx="50" cy="38" r="6" fill="#fff"/><path d="M30 52h20" /><path d="M2 40h8M70 40h8"/></g></svg>
+<div class="col"><b>变出来</b><div id="outBtns" style="display:grid;gap:8px"></div></div>
+</div>
+<div class="machout" id="machOut">左右各选一个试试。</div>
+</div>
+<div class="kid"><p>能"创作"出新东西的 AI，叫<b>生成式 AI</b>，它做出来的内容叫 <b>AIGC</b>：写文章、画画、配音都算。</p><p>AI 认出东西，叫<b>识别</b>：听出你说了什么（语音识别），认出照片里是谁、是什么（图像识别）。</p><p>一个 AI 同时看得懂字、图、声音，叫<b>多模态</b>。</p><p class="big disp">记住：会认是识别，会造是生成，样样通是多模态。</p>
+<div class="termrow"><span class="tg">生成式 AI / AIGC</span><span class="tg">识别</span><span class="tg">多模态</span></div></div></div></article>
+
+<article class="q" id="qg-5"><div class="qh"><span class="no disp">5</span><h2 class="disp">Agent 是怎样把事情做完的？</h2><span class="min">14 分钟</span></div>
+<div class="qb"><div class="box">
+<div class="taskc">任务："帮我查查明天会不会下雨，下雨就提醒我带伞。"</div>
+<div class="alog" id="alog"></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="agBtn">看 Agent 走下一步</button><button class="btn" id="agRe">重来</button></div>
+</div>
+<div class="kid"><p>普通聊天 AI 只会"动嘴"；<b>智能体（Agent）</b>还会"动手"：自己拆步骤、用工具、把事做完再汇报。</p><p>它用的本领叫<b>插件 / 工具</b>，比如<b>联网搜索</b>：上网查最新消息。</p><p>动你的东西之前，它要先问你同不同意，这叫<b>权限</b>。你可以说"不行"。</p><p>程序和程序之间说话的窗口叫<b>接口（API）</b><span class="lv2">13+</span>；让 AI 用统一方式接上各种工具的"万能插座"，叫 <b>MCP</b><span class="lv2">13+</span>。</p><p class="big disp">记住：Agent 会动手，动手前要问你。</p>
+<div class="termrow"><span class="tg">智能体 Agent</span><span class="tg">插件 / 工具</span><span class="tg">联网搜索</span><span class="tg">权限</span><span class="tg">API</span><span class="tg">MCP</span></div></div></div></article>
+
+<article class="q" id="qg-6"><div class="qh"><span class="no disp">6</span><h2 class="disp">怎样看清 AI、安全地用 AI？</h2><span class="min">14 分钟</span></div>
+<div class="qb"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">幻觉侦探：AI 的回答里藏着一句"编"出来的话，把它找出来！</p>
+<div id="det"></div>
+<div class="row" style="margin-top:12px"><button class="btn lem" id="detNext" hidden>下一题</button></div>
+</div>
+<div class="kid"><p>AI 有时会一本正经地编出不存在的事，这叫<b>幻觉</b>。所以重要的话要找可靠来源对一对，这叫<b>查证</b>。</p><p>如果喂给 AI 的例子本身不公平，它学到的也会不公平，这叫<b>偏见</b>。</p><p>名字、住址、学校、照片是你的<b>隐私</b>，不随便告诉 AI。</p><p>AI 能做出以假乱真的照片、视频和声音，叫<b>深度伪造</b>；别人的作品有<b>版权</b>，不能随便拿来用。</p><p class="big disp">记住：AI 会出错，我要多问一句"真的吗？"</p>
+<div class="termrow"><span class="tg">幻觉</span><span class="tg">查证</span><span class="tg">偏见</span><span class="tg">隐私</span><span class="tg">深度伪造 / 版权</span></div></div></div></article>
+
+<article class="q" id="qg-dict"><div class="qh"><span class="no disp">词</span><h2 class="disp">我的 AI 小词典（26 个词）</h2><span class="min">随时翻</span></div>
+<div class="qb one"><div class="box">
+<p style="font-weight:800;margin-bottom:10px">点一张卡翻到背面。先自己说说它是什么意思，再翻过来对一对。</p>
+<div class="dfil" id="dfil"></div>
+<div class="wall" id="wall"></div>
+</div></div></article>
+
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="game" style="--g:var(--lime)" id="game"></div></div>
+</section>
+</main>
+
+<nav class="foot"><a class="tab nav" href="../02/"><b>‹</b>上一课</a><a class="tab nav home" href="../../"><b>☰</b>课程目录</a><a class="tab nav" href="../03-05/#lesson-3"><b>›</b>下一课</a></nav>
+
+<script src="../../assets/lc.js"></script>
+<script>
+{
+const {$,$$,rnd,calm,timeline}=LC;
+timeline($('[data-tl]'),[[12,'怎么学会'],[13,'Token'],[15,'上下文'],0,[12,'更多本领'],[14,'Agent'],[14,'幻觉侦探']],'qg-');
+
+/* ---------- 1 训练小实验 ---------- */
+const CAT='<svg viewBox="0 0 64 64"><g stroke="#1f1640" stroke-width="3" stroke-linejoin="round"><path d="M14 22 L18 6 L28 16 H36 L46 6 L50 22 Q56 34 50 46 Q42 58 32 58 Q22 58 14 46 Q8 34 14 22Z" fill="#ff9d4d"/><circle cx="24" cy="32" r="3" fill="#1f1640"/><circle cx="40" cy="32" r="3" fill="#1f1640"/><path d="M29 40 L32 43 L35 40" fill="none"/><path d="M6 38h12M6 44h12M46 38h12M46 44h12" stroke-width="2"/></g></svg>';
+const DOG='<svg viewBox="0 0 64 64"><g stroke="#1f1640" stroke-width="3" stroke-linejoin="round"><path d="M16 18 Q32 8 48 18 Q56 32 50 46 Q42 58 32 58 Q22 58 14 46 Q8 32 16 18Z" fill="#ffd28a"/><path d="M16 18 Q4 22 8 40 Q14 36 16 28Z" fill="#a0612e"/><path d="M48 18 Q60 22 56 40 Q50 36 48 28Z" fill="#a0612e"/><circle cx="24" cy="32" r="3" fill="#1f1640"/><circle cx="40" cy="32" r="3" fill="#1f1640"/><ellipse cx="32" cy="42" rx="5" ry="4" fill="#1f1640"/><path d="M32 46 Q32 52 36 52" fill="none"/></g></svg>';
+const pics=[{k:'cat'},{k:'dog'},{k:'cat'},{k:'dog'},{k:'dog'},{k:'cat'},{k:'cat'},{k:'dog'}];
+const lab=['','cat','dog'],labT={'':'没标签',cat:'猫',dog:'狗'};
+let tags=pics.map(()=> ''),trained=false;
+function drawPics(){$('#pics').innerHTML=pics.map((p,i)=>`<button class="pic ${tags[i]}" data-i="${i}" aria-label="第 ${i+1} 张图，标签：${labT[tags[i]]}">${p.k==='cat'?CAT:DOG}<span class="lb">${labT[tags[i]]}</span></button>`).join('')}
+drawPics();
+$('#pics').onclick=e=>{const b=e.target.closest('.pic');if(!b)return;const i=+b.dataset.i;tags[i]=lab[(lab.indexOf(tags[i])+1)%3];trained=false;$('#testBtn').disabled=true;$('#meter').style.width='0';$('#brainSay').textContent='标签改了，要重新训练哦。';lightNodes(false);drawPics()};
+function lightNodes(on){$$('#nodes circle').forEach((c,i)=>setTimeout(()=>c.setAttribute('fill',on?['#ff3ea5','#ffd21f','#38bdff','#9be22d','#a46bff','#ff7a1a','#14d3c0'][i]:'#fff'),on&&!calm?i*90:0))}
+$('#trainBtn').onclick=()=>{const n=tags.filter(Boolean).length;if(n<4){$('#brainSay').textContent=`才贴了 ${n} 张标签，例子太少啦！至少贴 4 张。`;return}
+const right=tags.filter((t,i)=>t&&t===pics[i].k).length;trained={acc:right/n,n};$('#meter').style.width=Math.round(n/8*100)+'%';lightNodes(true);
+$('#brainSay').textContent=`学完了 ${n} 个例子！${right<n?'不过有 '+(n-right)+' 张标签贴错了……':'标签全对，学得很扎实。'}`;$('#testBtn').disabled=false};
+$('#testBtn').onclick=()=>{const k=Math.random()<.5?'cat':'dog';const ok=trained.acc>=.99||(trained.acc>.6&&Math.random()<trained.acc);const g=ok?k:(k==='cat'?'dog':'cat');
+$('#brainSay').innerHTML=`新图是一只<b>${labT[k]}</b>，模型猜：<b>${labT[g]}</b>。${ok?'猜对啦！':'猜错了！标签贴错，它就学歪了。'}`};
+
+/* ---------- 2 Token 切切机 ---------- */
+const WORDS=['我们','今天','明天','人工','智能','小猫','小狗','一首','关于','帮我','想让','真有','有趣','喜欢','学校','老师','同学','电脑','什么','怎么','可以','一个','写诗'];
+const COLS=['var(--pink)','var(--lemon)','var(--sky)','var(--lime)','var(--orange)','var(--aqua)','var(--violet)'];
+function tokenize(s){const out=[];const re=/([A-Za-z]+)|(\d+)|([一-鿿])|(\s+)|([\s\S])/gu;let m,cn='';const flush=()=>{let i=0;while(i<cn.length){const two=cn.slice(i,i+2);if(two.length===2&&WORDS.includes(two)){out.push(two);i+=2}else{out.push(cn[i]);i++}}cn=''};
+for(const ch of s.match(/[A-Za-z]+|\d+|[一-鿿]|\s+|[\s\S]/gu)||[]){if(/^[一-鿿]$/.test(ch)){cn+=ch;continue}flush();if(/^\s+$/.test(ch))continue;if(/^[A-Za-z]+$/.test(ch)){let w=ch;if(w.length>6){out.push(w.slice(0,4));w=w.slice(4)}out.push(w)}else if(/^\d+$/.test(ch)){for(let i=0;i<ch.length;i+=3)out.push(ch.slice(i,i+3))}else{const cp=ch.codePointAt(0);if(cp>0xffff){out.push(ch+'¹');out.push(ch+'²')}else out.push(ch)}}flush();return out}
+function cut(){const s=$('#tkIn').value.trim();if(!s){$('#chips').innerHTML='';$('#tkn').textContent='先输入一句话。';return}const t=tokenize(s);
+$('#chips').innerHTML=t.map((x,i)=>`<span class="chip2" style="--t:${COLS[i%COLS.length]};animation-delay:${calm?0:i*40}ms">${x.replace(/[¹²]/,'')}</span>`).join('');
+$('#tkn').innerHTML=`一共 <b>${t.length}</b> 个 Token（${[...s].length} 个字符）${t.some(x=>/[¹²]/.test(x))?' · 表情符号常常要占 2 个以上 Token！':''}`}
+$('#tkBtn').onclick=cut;$('#tkIn').addEventListener('keydown',e=>{if(e.key==='Enter')cut()});
+$$('[data-tk]').forEach(b=>b.onclick=()=>{$('#tkIn').value=b.dataset.tk;cut()});
+
+/* ---------- 3 上下文记忆条 ---------- */
+const CONV=[['me','你好！我叫小雨。'],['ai','你好小雨！今天想聊什么？'],['me','我最喜欢的动物是熊猫。'],['ai','熊猫很可爱，它们最爱吃竹子。'],['me','再给我讲讲恐龙吧。'],['ai','好呀，霸王龙有一口大牙！'],['me','那海里有什么大动物？'],['ai','蓝鲸是地球上最大的动物。']];
+const WIN=4;let shown=3;
+function drawCtx(ans){const from=Math.max(0,shown-WIN);$('#ctx').innerHTML=CONV.slice(0,shown).map(([w,t],i)=>`<div class="msg ${w}${i<from?' gone':''}">${t}</div>`).join('')+(ans?`<div class="msg ai" style="background:var(--lime)">${ans}</div>`:'');
+$('#ctxTag').textContent=`现在聊了 ${shown} 句，AI 还记得最近的 ${Math.min(shown,WIN)} 句。`;$('#ctxMore').disabled=shown>=CONV.length}
+drawCtx();
+$('#ctxMore').onclick=()=>{if(shown<CONV.length){shown++;drawCtx()}};
+$('#ctxAsk').onclick=()=>drawCtx(shown-WIN<=0?'你叫小雨！我记得。':'嗯……最前面的话我已经忘了。你能再告诉我一次你的名字吗？');
+$('#ctxRe').onclick=()=>{shown=3;drawCtx()};
+
+/* ---------- 4 能力机 ---------- */
+const IO=[['t','文字','var(--lemon)'],['i','图片','var(--sky)'],['v','声音','var(--lime)']];
+let mi='',mo='';
+const MACH={tt:['大语言模型','你打字提问，它打字回答，还能写故事、改作文。'],ti:['生成式 AI','一句描述就能画出一张新图，这就是 AIGC。'],tv:['生成式 AI','把文字读出来，甚至模仿各种声音来配音。'],
+it:['图像识别 + 多模态','拍一道题，它看懂照片再用文字讲解。'],ii:['生成式 AI','给照片换背景、变成卡通风格。'],iv:['图像识别 + 多模态','看到图片，用声音讲给看不见的人听。'],
+vt:['语音识别','你说一句话，它马上变成文字。'],vi:['多模态 + 生成式 AI','你说"画一只跳舞的熊猫"，它就画出来。'],vv:['多模态','像打电话一样和 AI 语音聊天。']};
+function drawMach(){$('#inBtns').innerHTML=IO.map(([k,t,c])=>`<button class="io" style="--s:${c}" data-in="${k}" aria-pressed="${mi===k}">${t}</button>`).join('');
+$('#outBtns').innerHTML=IO.map(([k,t,c])=>`<button class="io" style="--s:${c}" data-out="${k}" aria-pressed="${mo===k}">${t}</button>`).join('');
+if(mi&&mo){const [n,d]=MACH[mi+mo];$('#machOut').innerHTML=`<span class="tg">${n}</span>${d}`}}
+drawMach();
+$('.mach').onclick=e=>{const b=e.target.closest('.io');if(!b)return;if(b.dataset.in)mi=b.dataset.in;else mo=b.dataset.out;drawMach()};
+
+/* ---------- 5 Agent ---------- */
+const AG=[['1','var(--lemon)','智能体','我先想计划：① 查明天的天气 ② 看会不会下雨 ③ 下雨就写提醒。'],
+['2','var(--sky)','权限','我要用"联网搜索"工具上网查天气，可以吗？','perm'],
+['3','var(--lime)','联网搜索 · API','我通过天气网站的 API 拿到数据：明天下午 3 点有小雨，降雨概率 80%。'],
+['4','var(--orange)','插件 / 工具','我用"提醒"工具定了闹钟：明早 7:30 提醒你。'],
+['5','var(--pink)','汇报','做好啦！明天下午会下雨，我已经设好提醒："出门记得带伞☂️"。']];
+let ag=0,waiting=false;
+function stepHTML(s){return `<div class="astep" style="--s:${s[1]}"><i>${s[0]}</i><div>${s[3]}<span class="tg">${s[2]}</span>${s[4]?'<div class="permask"><button class="btn mnt" data-pm="y">允许</button><button class="btn" data-pm="n">不允许</button></div>':''}</div></div>`}
+$('#agBtn').onclick=()=>{if(waiting||ag>=AG.length)return;$('#alog').insertAdjacentHTML('beforeend',stepHTML(AG[ag]));if(AG[ag][4]){waiting=true;$('#agBtn').disabled=true}ag++;if(ag>=AG.length)$('#agBtn').disabled=true};
+$('#alog').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b)return;const box=b.parentElement;waiting=false;
+if(b.dataset.pm==='y'){box.outerHTML='<p style="margin-top:6px;color:var(--soft)">你点了"允许" ✅</p>';$('#agBtn').disabled=false}
+else{box.outerHTML='<p style="margin-top:6px;color:var(--soft)">你点了"不允许" ✋</p>';$('#alog').insertAdjacentHTML('beforeend',stepHTML(['!','#ffc2cf','尊重权限','好的，我不上网。我没法知道明天的天气，你可以自己看看天气预报，或者再允许我一次。']));ag=AG.length;$('#agBtn').disabled=true}};
+$('#agRe').onclick=()=>{ag=0;waiting=false;$('#alog').innerHTML='';$('#agBtn').disabled=false};
+
+/* ---------- 6 幻觉侦探 ---------- */
+const DET=[{q:'问："《小王子》这本书是谁写的？"',s:['《小王子》是法国作家圣埃克苏佩里写的。','书里的小王子住在一颗很小很小的星球上。','这本书在 1990 年得了诺贝尔文学奖。'],bad:2,why:'圣埃克苏佩里 1944 年就去世了，也从没得过诺贝尔文学奖。这句是 AI 编的！'},
+{q:'问："大熊猫平时吃什么？"',s:['大熊猫最主要的食物是竹子。','大熊猫的老家在中国。','大熊猫每天睡 23 个小时，所以几乎不用吃东西。'],bad:2,why:'大熊猫每天要花十几个小时吃竹子，才吃得饱。"几乎不用吃东西"是编的！'},
+{q:'问："月亮上有什么？"',s:['月亮上有很多坑，叫环形山。','1969 年，宇航员第一次登上了月球。','月亮上有一条大河，宇航员在里面游过泳。'],bad:2,why:'月球上没有液态的河，更没人游过泳。这句是 AI 的幻觉！'}];
+let di=0;
+function drawDet(){const d=DET[di];$('#det').innerHTML=`<p class="qask">${d.q}</p><p class="note" style="margin-bottom:8px">AI 回答（第 ${di+1} / ${DET.length} 题）：</p><div class="sents">${rnd(d.s.map((t,i)=>({t,i}))).map(o=>`<button class="sent2" data-i="${o.i}">${o.t}</button>`).join('')}</div><div id="dres"></div>`;$('#detNext').hidden=true}
+drawDet();
+$('#det').onclick=e=>{const b=e.target.closest('.sent2');if(!b||b.disabled)return;const d=DET[di],i=+b.dataset.i;
+if(i===d.bad){$$('.sent2',$('#det')).forEach(x=>{x.disabled=true;x.classList.add(+x.dataset.i===d.bad?'bad':'ok')});$('#dres').innerHTML=`<div class="dres" style="background:var(--lime)">抓到了！${d.why}</div>`;$('#detNext').hidden=false;$('#detNext').textContent=di<DET.length-1?'下一题':'再来一遍'}
+else{b.classList.add('ok');b.disabled=true;$('#dres').innerHTML='<div class="dres" style="background:#fff">这句是真的，再找找别的。</div>'}};
+$('#detNext').onclick=()=>{di=(di+1)%DET.length;drawDet()};
+
+/* ---------- 小词典墙 ---------- */
+const G={A:['A · 怎么学会','var(--orange)'],B:['B · 和 AI 说话','var(--sky)'],C:['C · 帮你干活','var(--lemon)'],D:['D · 安全用 AI','var(--pink)']};
+const T=[
+['人工智能','AI','A',1,'让电脑做原来只有人会做的事，比如听懂话、认出图。','手机能听懂你说"明天几点起床"，这背后用到了什么？'],
+['数据','Data','A',1,'喂给 AI 的"例子"：文字、图片、声音都算。','训练 AI 之前，要先准备成千上万张照片和文字，它们统称为……'],
+['数据标注','Labeling','A',1,'给例子贴上"答案标签"，比如"这张是猫"。','一群人在电脑前，给一万张照片一张张写上"猫""狗"，他们在做……'],
+['训练','Training','A',1,'让 AI 看很多例子，自己找出规律。','AI 看了一千张标好"猫""狗"的照片，慢慢学会了分辨。这个过程叫……'],
+['模型','Model','A',1,'训练完得到的"AI 大脑"，以后靠它回答和判断。','训练结束后，留下来、以后专门负责判断的那个"AI 大脑"叫……'],
+['机器学习','Machine Learning','A',2,'不是一条条写规则，而是让电脑从例子里学。','不写"耳朵尖的是猫"这种规则，而是让电脑自己从例子里找规律。这种办法叫……'],
+['神经网络','Neural Network','A',2,'模仿大脑神经元一层层连起来的模型结构。','很多 AI 模型长得像一张一层层连起来的网，模仿大脑里的神经元。它叫……'],
+['算法','Algorithm','A',1,'一步一步解决问题的方法，像菜谱。','"先打蛋、再热锅、再下锅翻炒"这种一步一步解决问题的方法叫……'],
+['大语言模型','LLM','B',1,'读过超多文字、特别会接话的模型，ChatGPT 背后就是它。','ChatGPT 背后那个读过海量文字、特别会接话的"大脑"叫……'],
+['提示词','Prompt','B',1,'你对 AI 说的话或下的指令。说得越清楚，它做得越好。','你对 AI 说："用三句话，给 8 岁小朋友讲讲彩虹。"这句话叫……'],
+['Token（词元）','Token','B',1,'AI 读字时切成的小积木，读、写、算钱都按它来。','AI 把"我爱吃苹果"切成"我 / 爱 / 吃 / 苹果"一块块来读，每一块叫……'],
+['上下文','Context','B',2,'AI 在这次聊天里还记得的内容，太长前面会忘。','聊了很久以后，AI 忘了你一开始说的名字，因为超出了它的……'],
+['生成式 AI','Generative AI / AIGC','B',1,'能创作出新东西的 AI：写文章、画画、配音。','你写一句"穿宇航服的猫"，AI 画出一张全新的图。这种 AI 叫……'],
+['多模态','Multimodal','B',1,'一个 AI 同时看得懂字、图、声音。','拍一道数学题给 AI，它看懂照片，再用文字讲给你听。这种本领叫……'],
+['识别','Recognition','B',1,'AI 认出东西：语音识别、人脸识别、图像识别。','你对着手机说话，它马上把话变成文字。这叫语音……'],
+['智能体','Agent','C',1,'会自己拆步骤、用工具、把事做完再汇报的 AI。','AI 自己拆好步骤，打开文件、改好代码、再向你汇报。这样的 AI 叫……'],
+['插件 / 工具','Plugin / Tool','C',1,'给 AI 装上的新本领，比如查天气、读文件。','给 AI 装上"查天气""读 PDF"这些新本领，它们叫……'],
+['权限','Permission','C',1,'AI 能动哪些东西，要你先同意。','AI 要读你的文件夹之前，先弹出来问"可以吗？"，这是在问你要……'],
+['联网搜索','Web Search','C',1,'AI 上网查最新消息，而不是只靠以前学过的。','你问今天的新闻，AI 上网去查最新的消息。它用的是……'],
+['接口','API','C',2,'程序和程序之间说话的"窗口"。','天气网站开了一个"窗口"，别的程序可以从这里要天气数据。这个窗口叫……'],
+['MCP','Model Context Protocol','C',2,'让 AI 用统一方式接上各种工具的"万能插座"。','有一种"万能插座"标准，让 AI 能用同一种方式接上各种工具。它叫……'],
+['幻觉','Hallucination','D',1,'AI 一本正经地编出不存在的东西。','AI 认真地告诉你，李白写过一本《太空漫游记》，可根本没有这本书。这叫……'],
+['偏见','Bias','D',1,'例子本身不公平，AI 学到的也会不公平。','一个 AI 只看过男生当科学家的照片，结果总觉得科学家都是男生。这叫……'],
+['查证','Fact-check','D',1,'AI 说的话，要找可靠来源对一对。','AI 说长城有多长，你再去查百科和课本，对一对。这一步叫……'],
+['隐私','Privacy','D',1,'名字、住址、学校、照片不随便告诉 AI。','家庭住址、学校名字、自己的照片，不随便发给聊天 AI，因为这些是……'],
+['深度伪造 / 版权','Deepfake / Copyright','D',1,'AI 能做出以假乱真的音视频；别人的作品不能随便用。','网上一段视频里，名人说了他从没说过的话，是 AI 做出来的。这叫……']];
+let filt='all';
+function drawWall(){$('#dfil').innerHTML=[['all','全部 26 个'],...Object.entries(G).map(([k,v])=>[k,v[0]]),['lv1','只看必会的']].map(([k,t])=>`<button class="btn" data-f="${k}" aria-pressed="${filt===k}">${t}</button>`).join('');
+$('#wall').innerHTML=T.filter(t=>filt==='all'||(filt==='lv1'?t[3]===1:t[2]===filt)).map(t=>`<button class="fc" style="--s:${G[t[2]][1]}" aria-label="${t[0]}，点一下翻面"><span class="in"><span class="fr"><small>${t[2]}${t[3]===2?' · 13+':''}</small><b>${t[0]}</b><span>${t[1]}</span></span><span class="bk"><b>${t[0]}</b>${t[4]}</span></span></button>`).join('')}
+drawWall();
+$('#dfil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;drawWall()}};
+$('#wall').onclick=e=>{const b=e.target.closest('.fc');if(b)b.classList.toggle('on')};
+
+/* ---------- 游戏 · 术语连连看 ---------- */
+const el=$('#game'),OC=['#9be22d','#ffd21f','#38bdff','#ff8fa3'];let deck,i,score,log;
+function start(){deck=rnd(T).slice(0,10).map(t=>{const others=rnd(T.filter(x=>x!==t)).slice(0,3);return {t,opts:rnd([t,...others])}});i=0;score=0;log=[];draw()}
+const head=()=>`<div class="gh"><div><h2 class="disp">游戏 · 术语连连看</h2><p>读一读情境，选出它说的是哪个词。一共 10 张卡。</p></div><div class="score"><span>第 ${Math.min(i+1,10)} / 10 张</span><span>得分 ${score}</span></div></div>`;
+const prog=()=>`<div class="prog">${deck.map((c,k)=>`<i class="${k<log.length?(log[k]?'y':'n'):k===i?'c':''}"></i>`).join('')}</div>`;
+function draw(){if(i>=deck.length)return end();const c=deck[i];
+el.innerHTML=head()+`<div class="gb">${prog()}<div class="card"><p class="sub">这说的是哪个词？</p><p class="tx">${c.t[5]}</p></div><div class="opts">${c.opts.map((o,k)=>`<button class="opt" style="--o:${OC[k]}" data-w="${T.indexOf(o)}">${o[0]}</button>`).join('')}</div><div class="fb" role="status"></div><div class="row"><button class="btn hot" data-nx hidden>下一张</button></div></div>`;
+$$('.opt',el).forEach(b=>b.onclick=()=>pick(b,c))}
+function pick(b,c){const ok=T[+b.dataset.w]===c.t;if(ok)score++;log.push(ok);$$('.opt',el).forEach(x=>{x.disabled=true;if(T[+x.dataset.w]===c.t)x.classList.add('right')});
+const f=$('.fb',el);f.className='fb on '+(ok?'fy':'fn');f.textContent=(ok?'答对啦！':'差一点！答案是「'+c.t[0]+'」。')+c.t[0]+'：'+c.t[4];
+i++;$('.score',el).innerHTML=`<span>第 ${i} / 10 张</span><span>得分 ${score}</span>`;$('.prog',el).outerHTML=prog();const n=$('[data-nx]',el);n.hidden=false;n.textContent=i>=deck.length?'看成绩':'下一张';n.focus();n.onclick=draw}
+function end(){const st=score>=9?3:score>=6?2:1;
+el.innerHTML=head()+`<div class="gb"><div class="end card"><div class="stars" aria-label="${st} 颗星">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p class="tx">${['再翻翻小词典，下次一定更棒！','不错！你已经能听懂一大半 AI 黑话了。','太厉害了！你就是 AI 小词典本典！'][st-1]}</p><p class="sub">答对 ${score} / 10 张 · 每次的卡片都不一样</p><button class="btn hot" data-again>再玩一次</button></div></div>`;
+$('[data-again]',el).onclick=start}
+start();
+}
+</script>
+</body></html>

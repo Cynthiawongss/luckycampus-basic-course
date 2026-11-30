@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lucky Campus · 青少年 AI 基础课</title>
-<meta name="description" content="Lucky Campus 青少年 AI 基础课：20 节课 40 课时，从认识电脑到做出作品、上架发布。">
+<meta name="description" content="Lucky Campus 青少年 AI 基础课：20 节课 + 1 节加餐，从认识电脑到做出作品、上架发布。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lc.css">
@@ -47,7 +47,7 @@
 <div><span class="chip">青少年 AI 基础课 · 7–15 岁</span>
 <h1 class="disp">从会用电脑，到<em>做出作品</em>、发布上线</h1>
 <p class="lead">每节课 2 × 40 分钟。每道题都有能点、能玩的图解，每节课结尾还有一个小游戏。点一节课就能开始上课。</p>
-<div class="stats"><span class="stat" style="--s:var(--lemon)"><b>20</b>节课</span><span class="stat" style="--s:var(--sky)"><b>40</b>课时</span><span class="stat" style="--s:var(--lime)"><b>8</b>个阶段</span></div></div>
+<div class="stats"><span class="stat" style="--s:var(--lemon)"><b>21</b>节课</span><span class="stat" style="--s:var(--sky)"><b>42</b>课时</span><span class="stat" style="--s:var(--lime)"><b>8</b>个阶段</span></div></div>
 <div class="art"><svg viewBox="0 0 500 380" role="img" aria-label="小聊、小码和 Agent 沿着彩色的路往前走，路边是电脑、3D 打印机和奖杯">
 <rect width="500" height="380" fill="#38bdff"/>
 <circle cx="420" cy="70" r="40" fill="#ffd21f" stroke="#1f1640" stroke-width="4"/>
@@ -71,9 +71,10 @@
 <script>
 {
 const S=[
- ['入门','认识电脑和键盘','var(--lime)',[
+ ['入门','认识电脑、键盘和 AI 词汇','var(--lime)',[
   ['01','系统使用说明 · 计算机基础',['课程系统','程序与文件','文件夹']],
-  ['02','打字练习',['光标','中英切换','成对符号']]]],
+  ['02','打字练习',['光标','中英切换','成对符号']],
+  ['词','加餐 · AI 术语小词典',['Token','Agent','幻觉']]]],
  ['AI 小伙伴','认识 Agent，学会好好提问','var(--pink)',[
   ['03','认识 Agent：小聊和小码',['ChatGPT','Codex','验收']],
   ['04','认识 Agent / 提示词工程',['插件','权限','AI 判断']],
@@ -99,7 +100,7 @@ const S=[
  ['上架交付','让更多人用上','var(--lemon)',[
   ['19','认识 Xcode / App Store',['模拟器','商店页','隐私年龄']],
   ['20','Steam / GitHub README',['Steamworks','发布','README']]]]];
-const url=n=>['03','04','05'].includes(n)?`lessons/03-05/#lesson-${+n}`:`lessons/${n}/`;
+const url=n=>n==='词'?'lessons/glossary/':['03','04','05'].includes(n)?`lessons/03-05/#lesson-${+n}`:`lessons/${n}/`;
 LC.$('#road').innerHTML=S.map((s,k)=>`<section class="stage" style="--c:${s[2]}"><div class="sh"><span class="tag">阶段 ${k+1}</span><h2 class="disp">${s[0]}</h2><p>${s[1]}</p></div><div class="cards">${s[3].map(l=>`<a class="lc" href="${url(l[0])}"><span class="n">${l[0]}</span><h3>${l[1]}</h3><div class="ts">${l[2].map(t=>`<span>${t}</span>`).join('')}</div><span class="go" aria-hidden="true">→</span></a>`).join('')}</div></section>`).join('');
 }
 </script>

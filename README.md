@@ -1,6 +1,6 @@
 # Lucky Campus 基础课
 
-面向 7–15 岁孩子的 AI 入门课件：20 节课，40 课时。每节课 2 × 40 分钟，每道题都配有可以互动的图解，每节课结尾有一个小游戏。
+面向 7–15 岁孩子的 AI 入门课件：20 节课 + 1 节加餐（AI 术语小词典），共 42 课时。每节课 2 × 40 分钟，每道题都配有可以互动的图解，每节课结尾有一个小游戏。
 
 在线访问：https://siliconlabcn-lab.github.io/luckycampus-basic-course/
 
@@ -10,6 +10,7 @@
 |---|---|---|
 | 入门 | [01](lessons/01/) | 系统使用说明（体验课）/ 计算机基础 |
 | | [02](lessons/02/) | 打字练习 |
+| | [加餐](lessons/glossary/) | AI 术语小词典（26 个常用 AI 词） |
 | AI 小伙伴 | [03](lessons/03-05/#lesson-3) | 认识 Agent |
 | | [04](lessons/03-05/#lesson-4) | 认识 Agent / 提示词工程 |
 | | [05](lessons/03-05/#lesson-5) | 提示词工程 |
@@ -35,7 +36,7 @@
 index.html          课程目录主页
 assets/lc.css       公共样式（多巴胺配色、卡片、按钮、游戏）
 assets/lc.js        公共脚本（角色图、时间轴、问答游戏引擎）
-lessons/NN/         每节课一个页面（第 03–05 课合在 lessons/03-05/）
+lessons/NN/         每节课一个页面（第 03–05 课合在 lessons/03-05/，加餐课在 lessons/glossary/）
 lessons/_template.html  新课模板
 ```
 
