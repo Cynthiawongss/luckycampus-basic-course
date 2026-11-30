@@ -223,3 +223,7 @@ a.brand{text-decoration:none;color:inherit}
 .tab.nav[aria-disabled="true"]{opacity:.35;pointer-events:none}
 .foot{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 60px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
+
+/* ===== 右侧解释：先猜，点「揭晓答案」再出现 ===== */
+.kid .guess{font-weight:800;background:#fff;border-radius:18px;padding:10px 14px;margin-bottom:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--q) 50%,#fff)}
+.kid .kidrv{animation:popIn .35s ease-out}

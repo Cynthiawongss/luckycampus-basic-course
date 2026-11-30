@@ -39,5 +39,8 @@ $('[data-again]',el).onclick=start}
 start()}
 
 const B=id=>`<svg viewBox="0 0 120 140"><use href="#${id}"/></svg>`;
+/* 右侧解释默认藏起来：先猜一猜，点「揭晓答案」再出现（已自带按钮的卡片不动） */
+document.querySelectorAll('.kid').forEach(k=>{if(k.querySelector('.rvb'))return;const rv=document.createElement('div');rv.className='kidrv';rv.hidden=true;while(k.firstChild)rv.appendChild(k.firstChild);k.insertAdjacentHTML('afterbegin','<p class="guess">先自己想一想、说一说，再点开看答案。</p><button class="btn lem rvb">揭晓答案</button>');k.appendChild(rv)});
+document.addEventListener('click',e=>{const b=e.target.closest('.rvb');if(b&&b.nextElementSibling){b.nextElementSibling.hidden=false;b.hidden=true}});
 window.LC={$,$$,rnd,calm,router,timeline,quiz,B};
 })();

@@ -222,6 +222,10 @@ th:first-child{width:7.5em}
 @media(max-width:720px){.herogrid{grid-template-columns:minmax(0,1fr)}.art{transform:none;box-shadow:8px 8px 0 var(--c)}.trio,.lights,.det,.vs{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.route:before{display:none}.tlrow{flex-wrap:wrap}.seg{flex:1 1 30%}.brk{display:none}.rung{grid-template-columns:minmax(0,1fr) 7.5em}.q{box-shadow:6px 6px 0 var(--q)}.game{box-shadow:6px 6px 0 var(--g)}}
 @media(max-width:600px){.top{position:static}.brand{display:none}.tabs{flex-wrap:nowrap;width:100%}.tab{flex:1 1 0;font-size:13px;gap:4px;padding:5px 8px 5px 5px}.tab b{width:26px;height:26px;font-size:12px}body{font-size:16px}.kid{font-size:17px}.qh{flex-wrap:wrap}.min{margin-left:0}.no{width:44px;height:44px;font-size:22px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:6px}.stack td,.stack th{display:flex;flex-direction:column;padding:6px 12px;width:auto;border-radius:0}.stack tbody th{border-radius:14px 14px 0 0}.stack td:last-child{border-radius:0 0 14px 14px}.stack td::before{content:attr(data-l);font-size:13px;font-weight:900;color:var(--soft)}.plugs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* ===== 右侧解释：先猜，点「揭晓答案」再出现 ===== */
+.kid .guess{font-weight:800;background:#fff;border-radius:18px;padding:10px 14px;margin-bottom:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--q) 50%,#fff)}
+.kid .kidrv{animation:popIn .35s ease-out}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -584,5 +588,8 @@ function good(){const m=MS[mi];return ch.reduce((a,c,k)=>a+(c>=0&&m.s[k].opt[c][
 function upd(){const m=MS[mi];$('#mt').style.width=good()/m.s.length*100+'%';$('#pp').textContent=ch.every(c=>c<0)?'你的提示词会出现在这里':m.s.map((s,k)=>ch[k]<0?'……':s.opt[ch[k]][0]).join('；')+'。';$('#ai').textContent='先搭积木，再点"交给 AI"。'}
 function init(){MS[mi].s.forEach(s=>{if(!s.opt)s.opt=rnd(s.slice(2))});ch=MS[mi].s.map(()=>-1);lab()}init();
 }
+/* 右侧解释默认藏起来：先猜一猜，点「揭晓答案」再出现（已自带按钮的卡片不动） */
+document.querySelectorAll('.kid').forEach(k=>{if(k.querySelector('.rvb'))return;const rv=document.createElement('div');rv.className='kidrv';rv.hidden=true;while(k.firstChild)rv.appendChild(k.firstChild);k.insertAdjacentHTML('afterbegin','<p class="guess">先自己想一想、说一说，再点开看答案。</p><button class="btn lem rvb">揭晓答案</button>');k.appendChild(rv)});
+document.addEventListener('click',e=>{const b=e.target.closest('.rvb');if(b&&b.nextElementSibling){b.nextElementSibling.hidden=false;b.hidden=true}});
 </script>
 </body></html>
