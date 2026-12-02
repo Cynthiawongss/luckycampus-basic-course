@@ -2,7 +2,7 @@
 
 面向 7–15 岁孩子的 AI 入门课件：20 节课 + 1 节加餐（AI 术语小词典），共 42 课时。每节课 2 × 40 分钟，每道题都配有可以互动的图解，每节课结尾有一个小游戏。
 
-在线访问：https://siliconlabcn-lab.github.io/luckycampus-basic-course/
+在线访问：https://cynthiawongss.github.io/luckycampus-basic-course/
 
 ## 课程目录
 
